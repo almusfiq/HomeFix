@@ -23,7 +23,7 @@ export function RequireRole({
 
   if (authLoading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4 py-16 text-sm text-[#6B645E]">
+      <div className="min-h-[60vh] flex items-center justify-center px-4 py-16 text-sm text-[#475569]">
         Loading your workspace...
       </div>
     );
@@ -43,8 +43,8 @@ export function RequireRole({
           <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center mx-auto mb-4">
             <ShieldAlert className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-bold text-[#14110F]">Different Account Role</h1>
-          <p className="text-sm text-[#6B645E] mt-2">
+          <h1 className="text-xl font-bold text-[#0F172A]">Different Account Role</h1>
+          <p className="text-sm text-[#475569] mt-2">
             You are signed in as <strong>{user.name}</strong> ({ROLE_LABELS[user.role]}). This
             page belongs to <strong>{ROLE_LABELS[role]}</strong> accounts.
           </p>
@@ -52,7 +52,7 @@ export function RequireRole({
             <button
               type="button"
               onClick={() => navigate(`/dashboard/${user.role}`)}
-              className="w-full py-3 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors"
+              className="w-full py-3 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors"
             >
               Open My {ROLE_LABELS[user.role]} Dashboard
             </button>
@@ -62,11 +62,11 @@ export function RequireRole({
                 await logout();
                 navigate(role === 'admin' ? '/admin' : `/login?role=${role}`);
               }}
-              className="w-full py-2.5 rounded-full text-sm font-semibold text-[#14110F] border border-[#E8E2DA]"
+              className="w-full py-2.5 rounded-full text-sm font-semibold text-[#0F172A] border border-[#E2E8F0]"
             >
               Sign out & sign in as {ROLE_LABELS[role]}
             </button>
-            <Link to="/" className="text-xs font-semibold text-[#6B645E] hover:text-[#14110F] mt-1">
+            <Link to="/" className="text-xs font-semibold text-[#475569] hover:text-[#0F172A] mt-1">
               Back to Home
             </Link>
           </div>

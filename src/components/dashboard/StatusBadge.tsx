@@ -4,21 +4,21 @@ import { buildGoogleCalendarUrl, buildIcsContent, formatStatusLabel } from '../.
 import { Calendar, Check, Download } from 'lucide-react';
 
 const STATUS_STYLES: Record<BookingStatus, string> = {
-  CREATED: 'bg-[#F3E9DC] text-[#14110F] border-[#E8E2DA]',
+  CREATED: 'bg-[#EEF2F7] text-[#0F172A] border-[#E2E8F0]',
   SEARCHING: 'bg-amber-50 text-amber-900 border-amber-200',
-  NO_TECH_FOUND: 'bg-red-50 text-[#D92D20] border-red-200',
+  NO_TECH_FOUND: 'bg-red-50 text-[#DC2626] border-red-200',
   ASSIGNED: 'bg-sky-50 text-sky-900 border-sky-200',
   EN_ROUTE: 'bg-sky-50 text-sky-900 border-sky-200',
   ARRIVED: 'bg-indigo-50 text-indigo-900 border-indigo-200',
   DIAGNOSING: 'bg-amber-50 text-amber-900 border-amber-200',
-  QUOTE_SENT: 'bg-[#F2542D]/12 text-[#D94323] border-[#F2542D]/30',
-  QUOTE_APPROVED: 'bg-emerald-50 text-[#0F5132] border-emerald-200',
-  IN_PROGRESS: 'bg-emerald-50 text-[#0F5132] border-emerald-200',
-  COMPLETED: 'bg-[#0F5132] text-white border-[#0F5132]',
-  PAID: 'bg-[#0F5132] text-white border-[#0F5132]',
-  REVIEWED: 'bg-[#0F5132] text-white border-[#0F5132]',
-  CANCELLED: 'bg-neutral-100 text-[#6B645E] border-neutral-200',
-  DISPUTED: 'bg-red-50 text-[#D92D20] border-red-200',
+  QUOTE_SENT: 'bg-[#2563EB]/12 text-[#1D4ED8] border-[#2563EB]/30',
+  QUOTE_APPROVED: 'bg-emerald-50 text-[#047857] border-emerald-200',
+  IN_PROGRESS: 'bg-emerald-50 text-[#047857] border-emerald-200',
+  COMPLETED: 'bg-[#047857] text-white border-[#047857]',
+  PAID: 'bg-[#047857] text-white border-[#047857]',
+  REVIEWED: 'bg-[#047857] text-white border-[#047857]',
+  CANCELLED: 'bg-neutral-100 text-[#475569] border-neutral-200',
+  DISPUTED: 'bg-red-50 text-[#DC2626] border-red-200',
   WARRANTY_REVISIT: 'bg-purple-50 text-purple-900 border-purple-200',
 };
 
@@ -84,17 +84,17 @@ export function BookingProgressBar({ status }: { status: BookingStatus }) {
                 <span
                   className={`w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center transition-colors ${
                     isDone
-                      ? 'bg-[#0F5132] text-white'
+                      ? 'bg-[#047857] text-white'
                       : isCurrent
-                        ? 'bg-[#F2542D] text-white ring-4 ring-[#F2542D]/15'
-                        : 'bg-[#FAF8F5] text-[#6B645E] border border-[#E8E2DA]'
+                        ? 'bg-[#2563EB] text-white ring-4 ring-[#2563EB]/15'
+                        : 'bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0]'
                   }`}
                 >
                   {isDone ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : idx + 1}
                 </span>
                 <span
                   className={`text-[11px] text-center leading-tight truncate max-w-[68px] ${
-                    isDone || isCurrent ? 'font-semibold text-[#14110F]' : 'text-[#6B645E]'
+                    isDone || isCurrent ? 'font-semibold text-[#0F172A]' : 'text-[#475569]'
                   }`}
                 >
                   {step.label}
@@ -103,7 +103,7 @@ export function BookingProgressBar({ status }: { status: BookingStatus }) {
               {idx < PROGRESS_STEPS.length - 1 && (
                 <div
                   className={`flex-1 h-0.5 mb-4 rounded-full ${
-                    idx < activeIdx ? 'bg-[#0F5132]' : 'bg-[#E8E2DA]'
+                    idx < activeIdx ? 'bg-[#047857]' : 'bg-[#E2E8F0]'
                   }`}
                 />
               )}
@@ -235,7 +235,7 @@ export function SectionTabs<T extends string>({
   onChange: (id: T) => void;
 }) {
   return (
-    <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-white border border-[#E8E2DA]">
+    <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-white border border-[#E2E8F0]">
       {tabs.map((tab) => {
         const active = tab.id === value;
         return (
@@ -245,15 +245,15 @@ export function SectionTabs<T extends string>({
             onClick={() => onChange(tab.id)}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
               active
-                ? 'bg-[#14110F] text-white'
-                : 'text-[#6B645E] hover:text-[#14110F] hover:bg-[#FAF8F5]'
+                ? 'bg-[#0F172A] text-white'
+                : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
             }`}
           >
             <span>{tab.label}</span>
             {tab.badge !== undefined && tab.badge > 0 && (
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums ${
-                  active ? 'bg-[#F2542D] text-white' : 'bg-[#F3E9DC] text-[#14110F]'
+                  active ? 'bg-[#2563EB] text-white' : 'bg-[#EEF2F7] text-[#0F172A]'
                 }`}
               >
                 {tab.badge}
@@ -270,7 +270,7 @@ export function StatCard({
   label,
   value,
   hint,
-  accentClass = 'text-[#14110F]',
+  accentClass = 'text-[#0F172A]',
   actionLabel,
   onAction,
 }: {
@@ -282,19 +282,19 @@ export function StatCard({
   onAction?: () => void;
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-[#E8E2DA] p-5 flex flex-col justify-between gap-2">
+    <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex flex-col justify-between gap-2">
       <div>
-        <p className="text-xs font-medium text-[#6B645E]">{label}</p>
+        <p className="text-xs font-medium text-[#475569]">{label}</p>
         <p className={`text-2xl font-bold mt-1 tabular-nums ${accentClass}`}>{value}</p>
       </div>
       {(hint || actionLabel) && (
         <div className="flex items-center justify-between gap-2">
-          {hint ? <p className="text-xs text-[#6B645E]">{hint}</p> : <span />}
+          {hint ? <p className="text-xs text-[#475569]">{hint}</p> : <span />}
           {actionLabel && onAction && (
             <button
               type="button"
               onClick={onAction}
-              className="text-xs font-semibold text-[#F2542D] hover:underline whitespace-nowrap"
+              className="text-xs font-semibold text-[#2563EB] hover:underline whitespace-nowrap"
             >
               {actionLabel}
             </button>
@@ -315,21 +315,21 @@ export function BookingTimeline({ booking }: { booking: Booking }) {
             <div className="flex flex-col items-center">
               <span
                 className={`w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${
-                  isLast ? 'bg-[#F2542D]' : 'bg-[#0F5132]'
+                  isLast ? 'bg-[#2563EB]' : 'bg-[#047857]'
                 }`}
               />
-              {!isLast && <span className="w-px flex-1 bg-[#E8E2DA] my-1" />}
+              {!isLast && <span className="w-px flex-1 bg-[#E2E8F0] my-1" />}
             </div>
             <div className="pb-1 min-w-0">
-              <p className="text-xs font-bold text-[#14110F]">{formatStatusLabel(step.status)}</p>
-              <p className="text-[11px] text-[#6B645E] tabular-nums">
+              <p className="text-xs font-bold text-[#0F172A]">{formatStatusLabel(step.status)}</p>
+              <p className="text-[11px] text-[#475569] tabular-nums">
                 {step.by} ·{' '}
                 {new Date(step.at).toLocaleString('en-GB', {
                   dateStyle: 'medium',
                   timeStyle: 'short',
                 })}
               </p>
-              {step.note && <p className="text-xs text-[#14110F]/85 mt-0.5">{step.note}</p>}
+              {step.note && <p className="text-xs text-[#0F172A]/85 mt-0.5">{step.note}</p>}
             </div>
           </li>
         );
@@ -366,17 +366,17 @@ export function CalendarExportButtons({
         href={gcalUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-[#E8E2DA] bg-white text-[#14110F] hover:border-[#14110F]/40 transition-colors"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A]/40 transition-colors"
       >
-        <Calendar className="w-3.5 h-3.5 text-[#F2542D]" aria-hidden="true" />
+        <Calendar className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
         Google Calendar
       </a>
       <button
         type="button"
         onClick={handleDownloadIcs}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-[#E8E2DA] bg-white text-[#14110F] hover:border-[#14110F]/40 transition-colors"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A]/40 transition-colors"
       >
-        <Download className="w-3.5 h-3.5 text-[#6B645E]" aria-hidden="true" />
+        <Download className="w-3.5 h-3.5 text-[#475569]" aria-hidden="true" />
         .ics File
       </button>
     </div>

@@ -14,7 +14,7 @@ export function ToastContainer() {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className="pointer-events-auto bg-[#14110F] text-white rounded-2xl px-4 py-3 shadow-lg flex items-center justify-between gap-3 text-sm"
+          className="pointer-events-auto bg-[#0F172A] text-white rounded-2xl px-4 py-3 shadow-lg flex items-center justify-between gap-3 text-sm"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             {toast.tone === 'success' ? (
@@ -22,7 +22,7 @@ export function ToastContainer() {
             ) : toast.tone === 'error' ? (
               <AlertCircle className="w-4 h-4 text-[#F87171] shrink-0" aria-hidden="true" />
             ) : (
-              <Info className="w-4 h-4 text-[#F5A524] shrink-0" aria-hidden="true" />
+              <Info className="w-4 h-4 text-[#F59E0B] shrink-0" aria-hidden="true" />
             )}
             <span className="truncate">{toast.title}</span>
           </div>

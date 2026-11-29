@@ -26,7 +26,7 @@ export function AreaDetailPage() {
       <div className="hf-container">
         <Link
           to="/areas"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B645E] hover:text-[#14110F] mb-6"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] mb-6"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           All Dhaka areas
@@ -34,14 +34,14 @@ export function AreaDetailPage() {
 
         <div className="hf-card p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F2542D] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] mb-2">
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               {area.zone} Dhaka · {techs.length} technicians · {shops.length} shops
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#14110F]">
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">
               Home Repair Experts in {title}
             </h1>
-            <p className="text-base text-[#6B645E] mt-2 leading-relaxed">
+            <p className="text-base text-[#475569] mt-2 leading-relaxed">
               {lang === 'bn' ? area.descriptionBn : area.description}
             </p>
           </div>
@@ -50,13 +50,13 @@ export function AreaDetailPage() {
             <button
               type="button"
               onClick={() => openQuickBook({ mode: 'auto', areaId: area.id })}
-              className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors"
+              className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors"
             >
               Book in {area.name}
             </button>
             <Link
               to={`/explore?area=${area.id}`}
-              className="px-6 py-3 rounded-full text-sm font-semibold text-[#14110F] border border-[#E8E2DA] hover:border-[#14110F]/40"
+              className="px-6 py-3 rounded-full text-sm font-semibold text-[#0F172A] border border-[#E2E8F0] hover:border-[#0F172A]/40"
             >
               Filter in Explore
             </Link>
@@ -64,7 +64,7 @@ export function AreaDetailPage() {
         </div>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-[#14110F] mb-6">
+          <h2 className="text-2xl font-bold text-[#0F172A] mb-6">
             Available Technicians & Shops in {title} ({listings.length})
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -9,10 +9,10 @@ interface GuideCardProps {
 }
 
 const TONE_CLASSES: Record<FixGuide['accentTone'], string> = {
-  warm: 'bg-[#F3E9DC] text-[#14110F]',
-  forest: 'bg-[#E6EFEA] text-[#0F5132]',
-  slate: 'bg-[#ECEEEB] text-[#14110F]',
-  amber: 'bg-[#FBF1DF] text-[#7A4B00]',
+  warm: 'bg-[#EEF2F7] text-[#0F172A]',
+  forest: 'bg-[#ECFDF5] text-[#047857]',
+  slate: 'bg-[#F1F5F9] text-[#0F172A]',
+  amber: 'bg-[#FEF3C7] text-[#7A4B00]',
 };
 
 export function GuideCard({ guide }: GuideCardProps) {
@@ -28,7 +28,7 @@ export function GuideCard({ guide }: GuideCardProps) {
       className="group hf-card overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5"
     >
       {guide.coverUrl ? (
-        <div className="aspect-[16/10] bg-[#F3E9DC] overflow-hidden">
+        <div className="aspect-[16/10] bg-[#EEF2F7] overflow-hidden">
           <ImageWithFallback
             src={guide.coverUrl}
             alt={title}
@@ -49,26 +49,26 @@ export function GuideCard({ guide }: GuideCardProps) {
 
       <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-[#6B645E] mb-2">
-            <span className="font-medium text-[#14110F]">{category}</span>
+          <div className="flex items-center gap-2 text-xs text-[#475569] mb-2">
+            <span className="font-medium text-[#0F172A]">{category}</span>
             <span aria-hidden="true">·</span>
             <span>{areaLabel}</span>
           </div>
 
-          <h3 className="text-lg font-semibold text-[#14110F] group-hover:text-[#F2542D] transition-colors leading-snug">
+          <h3 className="text-lg font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors leading-snug">
             {title}
           </h3>
 
-          <p className="text-sm text-[#6B645E] mt-2 line-clamp-3 leading-relaxed">
+          <p className="text-sm text-[#475569] mt-2 line-clamp-3 leading-relaxed">
             {excerpt}
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[#E8E2DA] flex items-center justify-between text-xs text-[#6B645E] tabular-nums">
+        <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#475569] tabular-nums">
           <span>
             {guide.readMinutes} min read · {guide.publishedAt}
           </span>
-          <span className="inline-flex items-center gap-1 font-semibold text-[#14110F] group-hover:text-[#F2542D] transition-colors">
+          <span className="inline-flex items-center gap-1 font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
             Read
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </span>

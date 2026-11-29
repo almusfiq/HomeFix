@@ -47,7 +47,7 @@ export function ShopProfilePage() {
       <div className="hf-container">
         <Link
           to="/explore?type=shop"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B645E] hover:text-[#14110F] mb-6"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] mb-6"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           All verified repair shops
@@ -55,7 +55,7 @@ export function ShopProfilePage() {
 
         {/* Cover & Header */}
         <section className="hf-card overflow-hidden">
-          <div className="aspect-[21/8] min-h-[200px] bg-[#F3E9DC]">
+          <div className="aspect-[21/8] min-h-[200px] bg-[#EEF2F7]">
             <ImageWithFallback
               src={shop.coverUrl}
               alt={`${name} workshop in Dhaka`}
@@ -67,41 +67,41 @@ export function ShopProfilePage() {
           <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 text-xs mb-2">
-                <span className="font-semibold text-[#F2542D]">VERIFIED REPAIR SHOP</span>
+                <span className="font-semibold text-[#2563EB]">VERIFIED REPAIR SHOP</span>
                 {shop.isVerified && (
                   <>
-                    <span className="text-[#E8E2DA]" aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#0F5132]">
+                    <span className="text-[#E2E8F0]" aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#047857]">
                       <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                       Trade License Verified
                     </span>
                   </>
                 )}
-                <span className="text-[#E8E2DA]" aria-hidden="true">·</span>
-                <span className="text-[#6B645E]">Est. {shop.establishedYear}</span>
+                <span className="text-[#E2E8F0]" aria-hidden="true">·</span>
+                <span className="text-[#475569]">Est. {shop.establishedYear}</span>
               </div>
 
-              <h1 className="text-3xl font-bold text-[#14110F]">{name}</h1>
-              <p className="text-sm sm:text-base text-[#6B645E] mt-2 leading-relaxed">{about}</p>
+              <h1 className="text-3xl font-bold text-[#0F172A]">{name}</h1>
+              <p className="text-sm sm:text-base text-[#475569] mt-2 leading-relaxed">{about}</p>
 
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm tabular-nums">
-                <span className="inline-flex items-center gap-1 font-bold text-[#14110F]">
-                  <Star className="w-4 h-4 fill-[#F5A524] text-[#F5A524]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 font-bold text-[#0F172A]">
+                  <Star className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B]" aria-hidden="true" />
                   {shop.rating.toFixed(1)} ({shop.ratingCount})
                 </span>
-                <span className="text-[#6B645E]">{getPriceLevelSymbol(shop.priceLevel)}</span>
-                <span className="inline-flex items-center gap-1 text-[#6B645E]">
+                <span className="text-[#475569]">{getPriceLevelSymbol(shop.priceLevel)}</span>
+                <span className="inline-flex items-center gap-1 text-[#475569]">
                   <Users className="w-4 h-4" aria-hidden="true" />
                   {staff.length} verified staff
                 </span>
-                <span className="inline-flex items-center gap-1 text-[#6B645E]">
+                <span className="inline-flex items-center gap-1 text-[#475569]">
                   <Clock className="w-4 h-4" aria-hidden="true" />
                   {shop.hours}
                 </span>
               </div>
 
-              <p className="mt-3 text-xs text-[#6B645E] inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#F2542D]" aria-hidden="true" />
+              <p className="mt-3 text-xs text-[#475569] inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
                 {shop.address}
               </p>
             </div>
@@ -119,7 +119,7 @@ export function ShopProfilePage() {
                     areaId: shop.primaryAreaId,
                   })
                 }
-                className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors whitespace-nowrap"
+                className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
               >
                 Book This Shop
               </button>
@@ -127,15 +127,15 @@ export function ShopProfilePage() {
                 <button
                   type="button"
                   onClick={() => toggleSave(shop.id, name)}
-                  className="flex-1 px-4 py-2.5 rounded-full text-xs font-semibold border border-[#E8E2DA] bg-white text-[#14110F] inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 px-4 py-2.5 rounded-full text-xs font-semibold border border-[#E2E8F0] bg-white text-[#0F172A] inline-flex items-center justify-center gap-1.5"
                 >
-                  <Bookmark className={`w-3.5 h-3.5 ${saved ? 'fill-[#F2542D] text-[#F2542D]' : ''}`} aria-hidden="true" />
+                  <Bookmark className={`w-3.5 h-3.5 ${saved ? 'fill-[#2563EB] text-[#2563EB]' : ''}`} aria-hidden="true" />
                   {saved ? t('saved') : t('save')}
                 </button>
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="flex-1 px-4 py-2.5 rounded-full text-xs font-semibold border border-[#E8E2DA] bg-white text-[#14110F] inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 px-4 py-2.5 rounded-full text-xs font-semibold border border-[#E2E8F0] bg-white text-[#0F172A] inline-flex items-center justify-center gap-1.5"
                 >
                   <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                   {t('share')}
@@ -147,7 +147,7 @@ export function ShopProfilePage() {
 
         {/* Services Offered */}
         <section className="mt-10 hf-card p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-[#14110F] mb-4">Shop Services & Starting Rates</h2>
+          <h2 className="text-xl font-bold text-[#0F172A] mb-4">Shop Services & Starting Rates</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
             {shop.serviceIds.map((svcId) => {
               const svc = directoryService.getServiceById(svcId);
@@ -156,13 +156,13 @@ export function ShopProfilePage() {
                 <Link
                   key={svc.id}
                   to={`/services/${svc.slug}`}
-                  className="rounded-2xl border border-[#E8E2DA] bg-[#FAF8F5] p-4 hover:border-[#F2542D] transition-colors"
+                  className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 hover:border-[#2563EB] transition-colors"
                 >
-                  <div className="text-sm font-semibold text-[#14110F]">
+                  <div className="text-sm font-semibold text-[#0F172A]">
                     {lang === 'bn' ? svc.nameBn : svc.name}
                   </div>
-                  <div className="text-xs text-[#6B645E] mt-1">
-                    From <strong className="text-[#14110F]">{formatBDT(svc.basePrice)}</strong> · {svc.warrantyDays}d warranty
+                  <div className="text-xs text-[#475569] mt-1">
+                    From <strong className="text-[#0F172A]">{formatBDT(svc.basePrice)}</strong> · {svc.warrantyDays}d warranty
                   </div>
                 </Link>
               );
@@ -172,7 +172,7 @@ export function ShopProfilePage() {
 
         {/* Staff Roster */}
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-[#14110F] mb-6">
+          <h2 className="text-2xl font-bold text-[#0F172A] mb-6">
             Technicians at {name} ({staffListings.length})
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -185,22 +185,22 @@ export function ShopProfilePage() {
         {/* Shop Reviews */}
         {reviews.length > 0 && (
           <section className="mt-12 hf-card p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-[#14110F] mb-4">
+            <h2 className="text-xl font-bold text-[#0F172A] mb-4">
               Recent Shop Reviews ({reviews.length})
             </h2>
-            <div className="divide-y divide-[#E8E2DA]">
+            <div className="divide-y divide-[#E2E8F0]">
               {reviews.map((rev) => (
                 <div key={rev.id} className="py-4">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-semibold text-[#14110F]">
-                      {rev.customerName} · <span className="font-normal text-[#6B645E]">{rev.customerArea}</span>
+                    <span className="font-semibold text-[#0F172A]">
+                      {rev.customerName} · <span className="font-normal text-[#475569]">{rev.customerArea}</span>
                     </span>
                     <span className="inline-flex items-center gap-1 font-bold tabular-nums">
-                      <Star className="w-3.5 h-3.5 fill-[#F5A524] text-[#F5A524]" aria-hidden="true" />
+                      <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" aria-hidden="true" />
                       {rev.rating}.0
                     </span>
                   </div>
-                  <p className="text-sm text-[#6B645E] mt-1.5 leading-relaxed">{rev.comment}</p>
+                  <p className="text-sm text-[#475569] mt-1.5 leading-relaxed">{rev.comment}</p>
                 </div>
               ))}
             </div>

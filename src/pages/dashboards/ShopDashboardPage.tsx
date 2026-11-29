@@ -185,7 +185,7 @@ export function ShopDashboardPage() {
       headerAction={
         <Link
           to={`/shops/${shop.slug}`}
-          className="px-4 py-2 rounded-full text-xs font-semibold border border-[#E8E2DA] bg-white text-[#14110F] hover:border-[#14110F]/40 whitespace-nowrap"
+          className="px-4 py-2 rounded-full text-xs font-semibold border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A]/40 whitespace-nowrap"
         >
           Public Shop Page
         </Link>
@@ -194,19 +194,19 @@ export function ShopDashboardPage() {
       {/* 1. OVERVIEW & QUEUE */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-[#E8E2DA] p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <span className="w-11 h-11 rounded-2xl bg-[#334155] text-white flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </span>
               <div>
-                <h2 className="text-base font-bold text-[#14110F]">{shop.name}</h2>
-                <p className="text-xs text-[#6B645E]">
+                <h2 className="text-base font-bold text-[#0F172A]">{shop.name}</h2>
+                <p className="text-xs text-[#475569]">
                   {shop.address} · {baseStaff.length + extraStaff.length} Staff Technicians
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F5132]/12 text-[#0F5132] text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#047857]/12 text-[#047857] text-xs font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
               Trade License Verified
             </span>
@@ -222,7 +222,7 @@ export function ShopDashboardPage() {
               label="Unassigned Jobs"
               value={incomingRequests.length}
               hint={incomingRequests.length > 0 ? 'Assign below' : 'Queue clear'}
-              accentClass={incomingRequests.length > 0 ? 'text-[#F2542D]' : 'text-[#0F5132]'}
+              accentClass={incomingRequests.length > 0 ? 'text-[#2563EB]' : 'text-[#047857]'}
             />
             <StatCard
               label="Active Field Jobs"
@@ -240,17 +240,17 @@ export function ShopDashboardPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Inline Assignment Queue */}
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
+            <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
               <div>
-                <h3 className="text-sm font-bold text-[#14110F]">
+                <h3 className="text-sm font-bold text-[#0F172A]">
                   Incoming Bookings to Assign ({incomingRequests.length})
                 </h3>
-                <p className="text-xs text-[#6B645E]">
+                <p className="text-xs text-[#475569]">
                   Pick an available staff technician to dispatch immediately.
                 </p>
               </div>
               {incomingRequests.length === 0 ? (
-                <p className="text-xs text-[#0F5132] font-semibold py-4">
+                <p className="text-xs text-[#047857] font-semibold py-4">
                   All incoming shop bookings are assigned.
                 </p>
               ) : (
@@ -258,29 +258,29 @@ export function ShopDashboardPage() {
                   {incomingRequests.map((req) => (
                     <div
                       key={req.id}
-                      className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] space-y-3"
+                      className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-[#6B645E] tabular-nums">
+                            <span className="text-xs font-bold text-[#475569] tabular-nums">
                               {req.id}
                             </span>
                             <BookingStatusBadge status={req.status} />
                           </div>
-                          <p className="text-sm font-bold text-[#14110F] mt-1">
+                          <p className="text-sm font-bold text-[#0F172A] mt-1">
                             {servicesById[req.serviceId]?.name} · {areasById[req.address.areaId]?.name}
                           </p>
-                          <p className="text-xs text-[#6B645E]">
+                          <p className="text-xs text-[#475569]">
                             {req.customerName} — {req.problem}
                           </p>
                         </div>
-                        <span className="text-sm font-bold text-[#14110F] tabular-nums">
+                        <span className="text-sm font-bold text-[#0F172A] tabular-nums">
                           {formatBdt(req.pricing.total)}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E2DA]">
+                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2E8F0]">
                         <select
                           aria-label={`Select staff for ${req.id}`}
                           value={selectedStaffByBooking[req.id] ?? baseStaff[0]?.id ?? ''}
@@ -290,7 +290,7 @@ export function ShopDashboardPage() {
                               [req.id]: e.target.value,
                             }))
                           }
-                          className="flex-1 min-w-[180px] px-3 py-2 rounded-full border border-[#E8E2DA] bg-white text-xs font-semibold text-[#14110F]"
+                          className="flex-1 min-w-[180px] px-3 py-2 rounded-full border border-[#E2E8F0] bg-white text-xs font-semibold text-[#0F172A]"
                         >
                           {baseStaff.map((s) => (
                             <option key={s.id} value={s.id}>
@@ -301,7 +301,7 @@ export function ShopDashboardPage() {
                         <button
                           type="button"
                           onClick={() => handleAssignStaff(req.id)}
-                          className="px-5 py-2 rounded-full text-xs font-semibold bg-[#F2542D] text-white hover:bg-[#D94323]"
+                          className="px-5 py-2 rounded-full text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
                         >
                           Assign Tech
                         </button>
@@ -312,9 +312,9 @@ export function ShopDashboardPage() {
               )}
             </div>
 
-            <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2DA] p-6">
+            <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-bold text-[#14110F]">Staff Availability</h3>
+                <h3 className="text-sm font-bold text-[#0F172A]">Staff Availability</h3>
                 <button
                   type="button"
                   onClick={() => setActiveTab('team')}
@@ -330,11 +330,11 @@ export function ShopDashboardPage() {
                   return (
                     <div
                       key={staff.id}
-                      className="flex items-center justify-between gap-2 pb-3 border-b border-[#E8E2DA] last:border-0 last:pb-0 text-xs"
+                      className="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0] last:border-0 last:pb-0 text-xs"
                     >
                       <div>
-                        <p className="font-bold text-[#14110F]">{staff.name}</p>
-                        <p className="text-[#6B645E]">
+                        <p className="font-bold text-[#0F172A]">{staff.name}</p>
+                        <p className="text-[#475569]">
                           {staff.specialty} · ★ {staff.rating.toFixed(1)}
                         </p>
                       </div>
@@ -342,13 +342,13 @@ export function ShopDashboardPage() {
                         <span
                           className={`inline-block px-2 py-0.5 rounded-full font-semibold ${
                             online
-                              ? 'bg-[#0F5132]/12 text-[#0F5132]'
-                              : 'bg-neutral-100 text-[#6B645E]'
+                              ? 'bg-[#047857]/12 text-[#047857]'
+                              : 'bg-neutral-100 text-[#475569]'
                           }`}
                         >
                           {online ? 'Online' : 'Offline'}
                         </span>
-                        <p className="text-[11px] text-[#6B645E] mt-0.5 tabular-nums">
+                        <p className="text-[11px] text-[#475569] mt-0.5 tabular-nums">
                           {staffActive} active
                         </p>
                       </div>
@@ -364,11 +364,11 @@ export function ShopDashboardPage() {
       {/* 2. LIVE JOBS & MAP */}
       {activeTab === 'live' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-[#E8E2DA] p-5 space-y-3">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-[#14110F]">Team Coverage Map</h2>
-                <p className="text-xs text-[#6B645E]">
+                <h2 className="text-base font-bold text-[#0F172A]">Team Coverage Map</h2>
+                <p className="text-xs text-[#475569]">
                   Shop HQ (slate), active visits (orange), unassigned jobs (red)
                 </p>
               </div>
@@ -388,13 +388,13 @@ export function ShopDashboardPage() {
             />
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E8E2DA] overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#E8E2DA]">
-              <h3 className="text-sm font-bold text-[#14110F]">Active Team Jobs ({liveJobs.length})</h3>
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <div className="px-6 py-4 border-b border-[#E2E8F0]">
+              <h3 className="text-sm font-bold text-[#0F172A]">Active Team Jobs ({liveJobs.length})</h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FAF8F5] text-[#6B645E] border-b border-[#E8E2DA]">
+                <thead className="bg-[#F8FAFC] text-[#475569] border-b border-[#E2E8F0]">
                   <tr>
                     <th className="py-3 px-4 font-semibold">Booking</th>
                     <th className="py-3 px-4 font-semibold">Service & Area</th>
@@ -403,17 +403,17 @@ export function ShopDashboardPage() {
                     <th className="py-3 px-4 font-semibold text-right">Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8E2DA]">
+                <tbody className="divide-y divide-[#E2E8F0]">
                   {liveJobs.map((job) => {
                     const tech = baseStaff.find((s) => s.id === job.technicianId);
                     return (
-                      <tr key={job.id} className="hover:bg-[#FAF8F5]/60">
+                      <tr key={job.id} className="hover:bg-[#F8FAFC]/60">
                         <td className="py-3 px-4 font-bold tabular-nums">{job.id}</td>
                         <td className="py-3 px-4">
-                          <p className="font-semibold text-[#14110F]">
+                          <p className="font-semibold text-[#0F172A]">
                             {servicesById[job.serviceId]?.name}
                           </p>
-                          <p className="text-[#6B645E]">
+                          <p className="text-[#475569]">
                             {job.customerName} · {areasById[job.address.areaId]?.name}
                           </p>
                         </td>
@@ -448,20 +448,20 @@ export function ShopDashboardPage() {
 
           {teamSubTab === 'staff' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-3">
-                <h2 className="text-base font-bold text-[#14110F]">Shop Technicians</h2>
+              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-3">
+                <h2 className="text-base font-bold text-[#0F172A]">Shop Technicians</h2>
                 {baseStaff.map((s) => (
                   <div
                     key={s.id}
-                    className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex items-center justify-between gap-3"
+                    className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="text-sm font-bold text-[#14110F]">{s.name}</p>
-                      <p className="text-xs text-[#6B645E]">
+                      <p className="text-sm font-bold text-[#0F172A]">{s.name}</p>
+                      <p className="text-xs text-[#475569]">
                         {s.specialty} · ★ {s.rating.toFixed(1)} · {s.jobsCompleted} jobs
                       </p>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#0F5132]/12 text-[#0F5132]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#047857]/12 text-[#047857]">
                       Verified
                     </span>
                   </div>
@@ -469,11 +469,11 @@ export function ShopDashboardPage() {
                 {extraStaff.map((m) => (
                   <div
                     key={m.id}
-                    className="p-4 rounded-xl bg-white border border-[#E8E2DA] flex items-center justify-between gap-3"
+                    className="p-4 rounded-xl bg-white border border-[#E2E8F0] flex items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="text-sm font-bold text-[#14110F]">{m.name}</p>
-                      <p className="text-xs text-[#6B645E]">
+                      <p className="text-sm font-bold text-[#0F172A]">{m.name}</p>
+                      <p className="text-xs text-[#475569]">
                         {m.specialty} · {m.phone}
                       </p>
                     </div>
@@ -482,8 +482,8 @@ export function ShopDashboardPage() {
                       onClick={() => toggleShopStaffActive(shop.id, m.id)}
                       className={`px-3 py-1 rounded-full text-xs font-semibold ${
                         m.active
-                          ? 'bg-[#0F5132]/12 text-[#0F5132]'
-                          : 'bg-neutral-100 text-[#6B645E]'
+                          ? 'bg-[#047857]/12 text-[#047857]'
+                          : 'bg-neutral-100 text-[#475569]'
                       }`}
                     >
                       {m.active ? 'Active' : 'Paused'}
@@ -505,9 +505,9 @@ export function ShopDashboardPage() {
                   setNewStaffPhone('');
                   pushToast('Technician added to shop roster', 'success');
                 }}
-                className="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4"
+                className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4"
               >
-                <h2 className="text-base font-bold text-[#14110F] flex items-center gap-2">
+                <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
                   <UserPlus className="w-4 h-4 text-[#334155]" aria-hidden="true" />
                   Add Staff Technician
                 </h2>
@@ -517,7 +517,7 @@ export function ShopDashboardPage() {
                   onChange={(e) => setNewStaffName(e.target.value)}
                   placeholder="Full name"
                   aria-label="Technician full name"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
                 <input
                   type="tel"
@@ -525,7 +525,7 @@ export function ShopDashboardPage() {
                   onChange={(e) => setNewStaffPhone(e.target.value)}
                   placeholder="+88017XXXXXXXX"
                   aria-label="Technician phone"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
                 />
                 <input
                   type="text"
@@ -533,7 +533,7 @@ export function ShopDashboardPage() {
                   onChange={(e) => setNewStaffSpec(e.target.value)}
                   placeholder="Specialty"
                   aria-label="Technician specialty"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
                 <button
                   type="submit"
@@ -547,14 +547,14 @@ export function ShopDashboardPage() {
 
           {teamSubTab === 'parts' && (
             <div className="space-y-6">
-              <div className="bg-white rounded-2xl border border-[#E8E2DA] overflow-hidden">
-                <div className="px-6 py-4 border-b border-[#E8E2DA] flex items-center justify-between">
-                  <h2 className="text-base font-bold text-[#14110F]">Spare Parts Inventory</h2>
-                  <span className="text-xs text-[#6B645E] tabular-nums">{myParts.length} SKUs</span>
+              <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
+                <div className="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
+                  <h2 className="text-base font-bold text-[#0F172A]">Spare Parts Inventory</h2>
+                  <span className="text-xs text-[#475569] tabular-nums">{myParts.length} SKUs</span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#FAF8F5] text-[#6B645E] border-b border-[#E8E2DA]">
+                    <thead className="bg-[#F8FAFC] text-[#475569] border-b border-[#E2E8F0]">
                       <tr>
                         <th className="py-3 px-4 font-semibold">Part & SKU</th>
                         <th className="py-3 px-4 font-semibold">Category</th>
@@ -562,12 +562,12 @@ export function ShopDashboardPage() {
                         <th className="py-3 px-4 font-semibold text-right">Stock</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8E2DA]">
+                    <tbody className="divide-y divide-[#E2E8F0]">
                       {myParts.map((part) => (
                         <tr key={part.id}>
                           <td className="py-3 px-4">
-                            <p className="font-bold text-[#14110F]">{part.name}</p>
-                            <p className="text-[#6B645E] font-mono text-[11px]">{part.sku}</p>
+                            <p className="font-bold text-[#0F172A]">{part.name}</p>
+                            <p className="text-[#475569] font-mono text-[11px]">{part.sku}</p>
                           </td>
                           <td className="py-3 px-4">{part.category}</td>
                           <td className="py-3 px-4 text-right font-bold tabular-nums">
@@ -579,13 +579,13 @@ export function ShopDashboardPage() {
                                 type="button"
                                 onClick={() => updateShopPartStock(part.id, -1)}
                                 aria-label={`Decrease stock for ${part.name}`}
-                                className="p-1 rounded-lg border border-[#E8E2DA] hover:bg-[#FAF8F5]"
+                                className="p-1 rounded-lg border border-[#E2E8F0] hover:bg-[#F8FAFC]"
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
                               <span
                                 className={`w-8 text-center font-bold ${
-                                  part.stock < 8 ? 'text-[#D92D20]' : 'text-[#14110F]'
+                                  part.stock < 8 ? 'text-[#DC2626]' : 'text-[#0F172A]'
                                 }`}
                               >
                                 {part.stock}
@@ -594,7 +594,7 @@ export function ShopDashboardPage() {
                                 type="button"
                                 onClick={() => updateShopPartStock(part.id, 1)}
                                 aria-label={`Increase stock for ${part.name}`}
-                                className="p-1 rounded-lg border border-[#E8E2DA] hover:bg-[#FAF8F5]"
+                                className="p-1 rounded-lg border border-[#E2E8F0] hover:bg-[#F8FAFC]"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                               </button>
@@ -624,42 +624,42 @@ export function ShopDashboardPage() {
                   setPartPrice('');
                   pushToast('Spare part added', 'success');
                 }}
-                className="bg-white rounded-2xl border border-[#E8E2DA] p-6"
+                className="bg-white rounded-2xl border border-[#E2E8F0] p-6"
               >
-                <h3 className="text-sm font-bold text-[#14110F] mb-3">Add New Part</h3>
+                <h3 className="text-sm font-bold text-[#0F172A] mb-3">Add New Part</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                   <input
                     type="text"
                     value={partName}
                     onChange={(e) => setPartName(e.target.value)}
                     placeholder="Part name"
-                    className="px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-xs"
+                    className="px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs"
                   />
                   <input
                     type="text"
                     value={partSku}
                     onChange={(e) => setPartSku(e.target.value)}
                     placeholder="SKU code"
-                    className="px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-xs"
+                    className="px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs"
                   />
                   <input
                     type="number"
                     value={partPrice}
                     onChange={(e) => setPartPrice(e.target.value)}
                     placeholder="Price (৳)"
-                    className="px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-xs tabular-nums"
+                    className="px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs tabular-nums"
                   />
                   <input
                     type="number"
                     value={partStock}
                     onChange={(e) => setPartStock(e.target.value)}
                     placeholder="Qty"
-                    className="px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-xs tabular-nums"
+                    className="px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs tabular-nums"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="mt-3 px-4 py-2 rounded-full text-xs font-semibold bg-[#14110F] text-white"
+                  className="mt-3 px-4 py-2 rounded-full text-xs font-semibold bg-[#0F172A] text-white"
                 >
                   Add Part
                 </button>
@@ -689,9 +689,9 @@ export function ShopDashboardPage() {
                 });
                 pushToast(`Payout of ${formatBdt(amt)} requested`, 'success');
               }}
-              className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4"
+              className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4"
             >
-              <h2 className="text-base font-bold text-[#14110F] flex items-center gap-2">
+              <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
                 <Briefcase className="w-4 h-4 text-[#334155]" aria-hidden="true" />
                 Request Shop Payout
               </h2>
@@ -701,13 +701,13 @@ export function ShopDashboardPage() {
                 value={payoutAmt}
                 onChange={(e) => setPayoutAmt(e.target.value)}
                 aria-label="Settlement amount"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
               />
               <select
                 value={payoutMethod}
                 aria-label="Settlement method"
                 onChange={(e) => setPayoutMethod(e.target.value as 'bkash' | 'nagad' | 'bank')}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               >
                 <option value="bank">BRAC Bank Corporate</option>
                 <option value="bkash">bKash Merchant</option>
@@ -721,18 +721,18 @@ export function ShopDashboardPage() {
               </button>
             </form>
 
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6">
-              <h3 className="text-sm font-bold text-[#14110F] mb-3">Payout History</h3>
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6">
+              <h3 className="text-sm font-bold text-[#0F172A] mb-3">Payout History</h3>
               <div className="space-y-2.5 text-xs">
                 {myPayouts.map((p) => (
-                  <div key={p.id} className="flex justify-between pb-2 border-b border-[#E8E2DA] last:border-0">
+                  <div key={p.id} className="flex justify-between pb-2 border-b border-[#E2E8F0] last:border-0">
                     <div>
                       <p className="font-bold">{p.id}</p>
-                      <p className="text-[#6B645E] uppercase">{p.method}</p>
+                      <p className="text-[#475569] uppercase">{p.method}</p>
                     </div>
                     <div className="text-right tabular-nums">
                       <p className="font-bold">{formatBdt(p.amount)}</p>
-                      <span className="capitalize text-[#0F5132]">{p.status}</span>
+                      <span className="capitalize text-[#047857]">{p.status}</span>
                     </div>
                   </div>
                 ))}
@@ -740,29 +740,29 @@ export function ShopDashboardPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
-            <h2 className="text-base font-bold text-[#14110F]">Customer Reviews</h2>
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
+            <h2 className="text-base font-bold text-[#0F172A]">Customer Reviews</h2>
             <div className="space-y-4">
               {shopReviews.map((rev) => {
                 const reply = reviewReplies[rev.id] ?? rev.reply;
                 return (
                   <div
                     key={rev.id}
-                    className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] space-y-2"
+                    className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[#14110F]">
+                      <span className="font-bold text-[#0F172A]">
                         {rev.customerName} · {rev.customerArea}
                       </span>
                       <span className="inline-flex items-center gap-1 font-bold tabular-nums">
-                        <Star className="w-3.5 h-3.5 fill-[#F5A524] text-[#F5A524]" />
+                        <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
                         {rev.rating.toFixed(1)}
                       </span>
                     </div>
-                    <p className="text-xs text-[#6B645E]">{rev.comment}</p>
+                    <p className="text-xs text-[#475569]">{rev.comment}</p>
                     {reply ? (
-                      <p className="text-xs bg-white p-2.5 rounded-lg border border-[#E8E2DA] text-[#14110F]">
-                        <strong className="text-[#0F5132]">Shop Reply:</strong> {reply}
+                      <p className="text-xs bg-white p-2.5 rounded-lg border border-[#E2E8F0] text-[#0F172A]">
+                        <strong className="text-[#047857]">Shop Reply:</strong> {reply}
                       </p>
                     ) : (
                       <div className="flex gap-2 pt-1">
@@ -773,7 +773,7 @@ export function ShopDashboardPage() {
                             setReplyDrafts((prev) => ({ ...prev, [rev.id]: e.target.value }))
                           }
                           placeholder="Write a public reply..."
-                          className="flex-1 px-3 py-1.5 rounded-full border border-[#E8E2DA] bg-white text-xs"
+                          className="flex-1 px-3 py-1.5 rounded-full border border-[#E2E8F0] bg-white text-xs"
                         />
                         <button
                           type="button"
@@ -783,7 +783,7 @@ export function ShopDashboardPage() {
                             replyToReview(rev.id, txt);
                             pushToast('Reply posted', 'success');
                           }}
-                          className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#14110F] text-white"
+                          className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0F172A] text-white"
                         >
                           Reply
                         </button>

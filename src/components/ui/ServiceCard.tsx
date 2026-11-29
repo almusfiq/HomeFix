@@ -18,30 +18,30 @@ export function ServiceCard({ service, technicianCount }: ServiceCardProps) {
   return (
     <Link
       to={`/services/${service.slug}`}
-      className="group hf-card p-5 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#14110F]/25"
+      className="group hf-card p-5 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#0F172A]/25"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="w-11 h-11 rounded-2xl bg-[#F3E9DC] text-[#14110F] flex items-center justify-center shrink-0 group-hover:bg-[#F2542D] group-hover:text-white transition-colors">
+        <div className="w-11 h-11 rounded-2xl bg-[#EEF2F7] text-[#0F172A] flex items-center justify-center shrink-0 group-hover:bg-[#2563EB] group-hover:text-white transition-colors">
           <ServiceIcon name={service.icon} className="w-5 h-5" />
         </div>
         <ArrowUpRight
-          className="w-4 h-4 text-[#6B645E] group-hover:text-[#F2542D] transition-colors shrink-0"
+          className="w-4 h-4 text-[#475569] group-hover:text-[#2563EB] transition-colors shrink-0"
           aria-hidden="true"
         />
       </div>
 
       <div>
-        <div className="text-xs text-[#6B645E] mb-1">{category}</div>
-        <h3 className="text-base font-semibold text-[#14110F] group-hover:text-[#F2542D] transition-colors">
+        <div className="text-xs text-[#475569] mb-1">{category}</div>
+        <h3 className="text-base font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
           {title}
         </h3>
-        <div className="mt-2 flex items-center gap-2 text-xs text-[#6B645E] tabular-nums">
+        <div className="mt-2 flex items-center gap-2 text-xs text-[#475569] tabular-nums">
           <span>
             {technicianCount} {t('expertsCount')}
           </span>
           <span aria-hidden="true">·</span>
           <span>
-            {t('fromPrice')} <strong className="text-[#14110F]">{formatBDT(service.basePrice)}</strong>
+            {t('fromPrice')} <strong className="text-[#0F172A]">{formatBDT(service.basePrice)}</strong>
           </span>
         </div>
       </div>

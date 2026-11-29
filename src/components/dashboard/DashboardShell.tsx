@@ -48,46 +48,46 @@ const ROLE_THEMES: Record<
 > = {
   customer: {
     sidebarBg: 'bg-white',
-    sidebarBorder: 'border-[#E8E2DA]',
-    sidebarText: 'text-[#14110F]',
-    sidebarMuted: 'text-[#6B645E]',
-    activeItem: 'bg-[#F2542D]/12 text-[#D94323] font-semibold',
-    hoverItem: 'hover:bg-[#FAF8F5] hover:text-[#14110F]',
-    badgeBg: 'bg-[#F2542D] text-white',
-    rolePill: 'bg-[#F2542D]/12 text-[#D94323]',
+    sidebarBorder: 'border-[#E2E8F0]',
+    sidebarText: 'text-[#0F172A]',
+    sidebarMuted: 'text-[#475569]',
+    activeItem: 'bg-[#2563EB]/12 text-[#1D4ED8] font-semibold',
+    hoverItem: 'hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+    badgeBg: 'bg-[#2563EB] text-white',
+    rolePill: 'bg-[#2563EB]/12 text-[#1D4ED8]',
     darkSidebar: false,
   },
   technician: {
     sidebarBg: 'bg-white',
-    sidebarBorder: 'border-[#E8E2DA]',
-    sidebarText: 'text-[#14110F]',
-    sidebarMuted: 'text-[#6B645E]',
-    activeItem: 'bg-[#0F5132]/12 text-[#0F5132] font-semibold',
-    hoverItem: 'hover:bg-[#FAF8F5] hover:text-[#14110F]',
-    badgeBg: 'bg-[#0F5132] text-white',
-    rolePill: 'bg-[#0F5132]/12 text-[#0F5132]',
+    sidebarBorder: 'border-[#E2E8F0]',
+    sidebarText: 'text-[#0F172A]',
+    sidebarMuted: 'text-[#475569]',
+    activeItem: 'bg-[#047857]/12 text-[#047857] font-semibold',
+    hoverItem: 'hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+    badgeBg: 'bg-[#047857] text-white',
+    rolePill: 'bg-[#047857]/12 text-[#047857]',
     darkSidebar: false,
   },
   shop: {
     sidebarBg: 'bg-white',
-    sidebarBorder: 'border-[#E8E2DA]',
-    sidebarText: 'text-[#14110F]',
-    sidebarMuted: 'text-[#6B645E]',
+    sidebarBorder: 'border-[#E2E8F0]',
+    sidebarText: 'text-[#0F172A]',
+    sidebarMuted: 'text-[#475569]',
     activeItem: 'bg-[#334155]/12 text-[#1E293B] font-semibold',
-    hoverItem: 'hover:bg-[#FAF8F5] hover:text-[#14110F]',
+    hoverItem: 'hover:bg-[#F8FAFC] hover:text-[#0F172A]',
     badgeBg: 'bg-[#334155] text-white',
     rolePill: 'bg-[#334155]/12 text-[#1E293B]',
     darkSidebar: false,
   },
   admin: {
-    sidebarBg: 'bg-[#14110F]',
+    sidebarBg: 'bg-[#0F172A]',
     sidebarBorder: 'border-white/10',
     sidebarText: 'text-white',
     sidebarMuted: 'text-white/65',
-    activeItem: 'bg-[#F2542D] text-white font-semibold',
+    activeItem: 'bg-[#2563EB] text-white font-semibold',
     hoverItem: 'hover:bg-white/10 hover:text-white',
-    badgeBg: 'bg-[#F2542D] text-white',
-    rolePill: 'bg-[#14110F] text-white',
+    badgeBg: 'bg-[#2563EB] text-white',
+    rolePill: 'bg-[#0F172A] text-white',
     darkSidebar: true,
   },
 };
@@ -140,7 +140,7 @@ export function DashboardShell({
           className={`text-lg font-bold tracking-tight flex items-center gap-2 ${theme.sidebarText}`}
         >
           <span
-            className="inline-block w-2.5 h-2.5 rounded-sm bg-[#F2542D] rotate-45"
+            className="inline-block w-2.5 h-2.5 rounded-sm bg-[#2563EB] rotate-45"
             aria-hidden="true"
           />
           HomeFix
@@ -186,7 +186,7 @@ export function DashboardShell({
               {item.badge !== undefined && Number(item.badge) > 0 && (
                 <span
                   className={`text-[11px] font-bold px-2 py-0.5 rounded-full tabular-nums shrink-0 ${
-                    isActive && theme.darkSidebar ? 'bg-white text-[#14110F]' : theme.badgeBg
+                    isActive && theme.darkSidebar ? 'bg-white text-[#0F172A]' : theme.badgeBg
                   }`}
                 >
                   {item.badge}
@@ -203,7 +203,7 @@ export function DashboardShell({
           className={`w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
             theme.darkSidebar
               ? 'text-white/80 hover:bg-white/10 hover:text-white'
-              : 'text-[#6B645E] hover:bg-[#FAF8F5] hover:text-[#14110F]'
+              : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
           }`}
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -215,7 +215,7 @@ export function DashboardShell({
           className={`w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
             theme.darkSidebar
               ? 'text-white/70 hover:bg-white/10 hover:text-white'
-              : 'text-[#6B645E] hover:bg-red-50 hover:text-[#D92D20]'
+              : 'text-[#475569] hover:bg-red-50 hover:text-[#DC2626]'
           }`}
         >
           <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
@@ -226,7 +226,7 @@ export function DashboardShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#14110F] flex">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex">
       <aside
         className={`hidden lg:flex lg:flex-col w-60 shrink-0 border-r sticky top-0 h-screen ${theme.sidebarBg} ${theme.sidebarBorder}`}
       >
@@ -234,22 +234,22 @@ export function DashboardShell({
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col pb-20 lg:pb-0">
-        <header className="sticky top-0 z-30 min-h-16 py-2.5 bg-white/95 backdrop-blur-md border-b border-[#E8E2DA] px-4 lg:px-8 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 min-h-16 py-2.5 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open dashboard menu"
-              className="lg:hidden p-2 rounded-xl border border-[#E8E2DA] text-[#14110F]"
+              className="lg:hidden p-2 rounded-xl border border-[#E2E8F0] text-[#0F172A]"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-bold text-[#14110F] truncate leading-tight">
+              <h1 className="text-base sm:text-lg font-bold text-[#0F172A] truncate leading-tight">
                 {activeNav?.label ?? 'Home'}
               </h1>
               {activeNav?.subtitle && (
-                <p className="text-xs text-[#6B645E] truncate mt-0.5">{activeNav.subtitle}</p>
+                <p className="text-xs text-[#475569] truncate mt-0.5">{activeNav.subtitle}</p>
               )}
             </div>
           </div>
@@ -262,25 +262,25 @@ export function DashboardShell({
                 type="button"
                 onClick={() => setNotifOpen((prev) => !prev)}
                 aria-label={`Notifications (${unreadCount} unread)`}
-                className="relative p-2 rounded-full border border-[#E8E2DA] bg-white hover:border-[#14110F]/30 text-[#14110F]"
+                className="relative p-2 rounded-full border border-[#E2E8F0] bg-white hover:border-[#0F172A]/30 text-[#0F172A]"
               >
                 <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#F2542D] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#2563EB] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                     {unreadCount}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 max-w-[90vw] bg-white rounded-2xl border border-[#E8E2DA] shadow-xl p-3 z-50">
-                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E8E2DA]">
-                    <p className="text-xs font-bold text-[#14110F]">Updates</p>
+                <div className="absolute right-0 mt-2 w-80 max-w-[90vw] bg-white rounded-2xl border border-[#E2E8F0] shadow-xl p-3 z-50">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E2E8F0]">
+                    <p className="text-xs font-bold text-[#0F172A]">Updates</p>
                     {unreadCount > 0 && (
                       <button
                         type="button"
                         onClick={() => markNotificationsRead(role)}
-                        className="text-[11px] font-semibold text-[#F2542D] hover:underline"
+                        className="text-[11px] font-semibold text-[#2563EB] hover:underline"
                       >
                         Mark all read
                       </button>
@@ -288,19 +288,19 @@ export function DashboardShell({
                   </div>
                   <div className="max-h-72 overflow-y-auto space-y-2">
                     {roleNotifs.length === 0 ? (
-                      <p className="text-xs text-[#6B645E] py-4 text-center">No updates yet.</p>
+                      <p className="text-xs text-[#475569] py-4 text-center">No updates yet.</p>
                     ) : (
                       roleNotifs.slice(0, 8).map((n) => (
                         <div
                           key={n.id}
                           className={`p-2.5 rounded-xl border text-xs ${
                             n.read
-                              ? 'bg-white border-[#E8E2DA]/70'
-                              : 'bg-[#FAF8F5] border-[#F2542D]/30'
+                              ? 'bg-white border-[#E2E8F0]/70'
+                              : 'bg-[#F8FAFC] border-[#2563EB]/30'
                           }`}
                         >
-                          <p className="font-semibold text-[#14110F]">{n.title}</p>
-                          <p className="text-[#6B645E] mt-0.5 leading-relaxed">{n.body}</p>
+                          <p className="font-semibold text-[#0F172A]">{n.title}</p>
+                          <p className="text-[#475569] mt-0.5 leading-relaxed">{n.body}</p>
                         </div>
                       ))
                     )}
@@ -313,9 +313,9 @@ export function DashboardShell({
               type="button"
               onClick={toggleLang}
               aria-label="Toggle language"
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-full border border-[#E8E2DA] bg-white text-xs font-semibold text-[#14110F]"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-full border border-[#E2E8F0] bg-white text-xs font-semibold text-[#0F172A]"
             >
-              <Globe className="w-3.5 h-3.5 text-[#6B645E]" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 text-[#475569]" aria-hidden="true" />
               {lang === 'en' ? 'বাংলা' : 'EN'}
             </button>
           </div>
@@ -339,7 +339,7 @@ export function DashboardShell({
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Close navigation menu"
               className={`absolute top-3.5 right-3.5 p-2 rounded-full ${
-                theme.darkSidebar ? 'text-white hover:bg-white/10' : 'text-[#14110F] hover:bg-[#FAF8F5]'
+                theme.darkSidebar ? 'text-white hover:bg-white/10' : 'text-[#0F172A] hover:bg-[#F8FAFC]'
               }`}
             >
               <X className="w-5 h-5" />
@@ -351,7 +351,7 @@ export function DashboardShell({
 
       <nav
         aria-label="Quick dashboard tabs"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E8E2DA] px-1.5 py-1.5 flex items-center justify-around"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E2E8F0] px-1.5 py-1.5 flex items-center justify-around"
       >
         {navItems.slice(0, 5).map((item) => {
           const isActive = item.id === activeTab;
@@ -361,13 +361,13 @@ export function DashboardShell({
               type="button"
               onClick={() => onTabChange(item.id)}
               className={`relative flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[11px] font-semibold min-w-0 ${
-                isActive ? 'text-[#F2542D]' : 'text-[#6B645E]'
+                isActive ? 'text-[#2563EB]' : 'text-[#475569]'
               }`}
             >
               {item.icon}
               <span className="truncate max-w-[64px]">{item.label}</span>
               {item.badge !== undefined && Number(item.badge) > 0 && (
-                <span className="absolute top-0 right-1 w-2 h-2 rounded-full bg-[#F2542D]" />
+                <span className="absolute top-0 right-1 w-2 h-2 rounded-full bg-[#2563EB]" />
               )}
             </button>
           );

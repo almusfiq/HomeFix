@@ -35,10 +35,10 @@ import { calculateBookingTotals } from '../../utils/bookingEngine';
 import { formatBdt } from '../../utils/directoryFilters';
 
 const TONE_CLASSES = {
-  action: 'bg-[#F2542D]/8 border-[#F2542D]/35 text-[#14110F]',
-  info: 'bg-[#FAF8F5] border-[#E8E2DA] text-[#14110F]',
-  success: 'bg-[#E6EFEA]/70 border-[#0F5132]/25 text-[#14110F]',
-  warn: 'bg-amber-50/80 border-amber-200 text-[#14110F]',
+  action: 'bg-[#2563EB]/8 border-[#2563EB]/35 text-[#0F172A]',
+  info: 'bg-[#F8FAFC] border-[#E2E8F0] text-[#0F172A]',
+  success: 'bg-[#ECFDF5]/70 border-[#047857]/25 text-[#0F172A]',
+  warn: 'bg-amber-50/80 border-amber-200 text-[#0F172A]',
 } as const;
 
 export function CustomerDashboardPage() {
@@ -402,7 +402,7 @@ export function CustomerDashboardPage() {
             approveBookingQuote(b.id, user?.name ?? 'Customer');
             pushToast(`Approved quote for ${b.id}`, 'success');
           }}
-          className="px-4 py-2 rounded-full text-xs font-semibold bg-[#0F5132] text-white hover:bg-[#0B3E26]"
+          className="px-4 py-2 rounded-full text-xs font-semibold bg-[#047857] text-white hover:bg-[#065F46]"
         >
           Approve Quote ({formatBdt(b.pricing.total)})
         </button>
@@ -416,7 +416,7 @@ export function CustomerDashboardPage() {
             payBooking(b.id, b.payment.method, user?.name ?? 'Customer');
             pushToast(`Payment recorded for ${b.id}`, 'success');
           }}
-          className="px-4 py-2 rounded-full text-xs font-semibold bg-[#F2542D] text-white hover:bg-[#D94323]"
+          className="px-4 py-2 rounded-full text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
         >
           Pay Now ({formatBdt(b.pricing.total)})
         </button>
@@ -436,7 +436,7 @@ export function CustomerDashboardPage() {
         <button
           type="button"
           onClick={() => setActiveTab('book')}
-          className="px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] whitespace-nowrap"
+          className="px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] whitespace-nowrap"
         >
           + Book Technician
         </button>
@@ -454,19 +454,19 @@ export function CustomerDashboardPage() {
               const guidance = getCustomerNextStep(spotlightBooking, tech?.name);
               const svc = servicesById[spotlightBooking.serviceId];
               return (
-                <section className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-5">
+                <section className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-bold text-[#6B645E] tabular-nums">
+                        <span className="text-xs font-bold text-[#475569] tabular-nums">
                           {spotlightBooking.id}
                         </span>
                         <BookingStatusBadge status={spotlightBooking.status} />
                       </div>
-                      <h2 className="text-lg sm:text-xl font-bold text-[#14110F] mt-1.5">
+                      <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] mt-1.5">
                         {svc?.name ?? spotlightBooking.serviceId} — {spotlightBooking.applianceLabel}
                       </h2>
-                      <p className="text-xs text-[#6B645E] mt-0.5">
+                      <p className="text-xs text-[#475569] mt-0.5">
                         {tech ? `Technician: ${tech.name}` : 'Matching a nearby technician'} ·{' '}
                         {areasById[spotlightBooking.address.areaId]?.name}
                       </p>
@@ -481,7 +481,7 @@ export function CustomerDashboardPage() {
                           setDetailTab('status');
                           setActiveTab('requests');
                         }}
-                        className="px-4 py-2 rounded-full text-xs font-semibold border border-[#E8E2DA] bg-[#FAF8F5] text-[#14110F] hover:border-[#14110F]/40"
+                        className="px-4 py-2 rounded-full text-xs font-semibold border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0F172A]/40"
                       >
                         Open Details
                       </button>
@@ -492,7 +492,7 @@ export function CustomerDashboardPage() {
 
                   <div className={`rounded-xl border p-4 ${TONE_CLASSES[guidance.tone]}`}>
                     <p className="text-sm font-bold">{guidance.title}</p>
-                    <p className="text-xs text-[#6B645E] mt-1 leading-relaxed">
+                    <p className="text-xs text-[#475569] mt-1 leading-relaxed">
                       {guidance.description}
                     </p>
                   </div>
@@ -500,15 +500,15 @@ export function CustomerDashboardPage() {
               );
             })()
           ) : (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-8 text-center">
-              <h2 className="text-lg font-bold text-[#14110F]">Welcome to HomeFix Dhaka</h2>
-              <p className="text-sm text-[#6B645E] mt-1">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 text-center">
+              <h2 className="text-lg font-bold text-[#0F172A]">Welcome to HomeFix Dhaka</h2>
+              <p className="text-sm text-[#475569] mt-1">
                 Need an AC, fridge, plumbing, or electrical repair? Book a verified technician in under a minute.
               </p>
               <button
                 type="button"
                 onClick={() => setActiveTab('book')}
-                className="mt-4 px-6 py-2.5 rounded-full text-sm font-semibold bg-[#F2542D] text-white hover:bg-[#D94323]"
+                className="mt-4 px-6 py-2.5 rounded-full text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
               >
                 Book Your First Repair
               </button>
@@ -525,7 +525,7 @@ export function CustomerDashboardPage() {
                   ? `${actionRequiredCount} waiting for your action`
                   : 'All caught up'
               }
-              accentClass={actionRequiredCount > 0 ? 'text-[#F2542D]' : 'text-[#14110F]'}
+              accentClass={actionRequiredCount > 0 ? 'text-[#2563EB]' : 'text-[#0F172A]'}
               actionLabel="View all →"
               onAction={() => setActiveTab('requests')}
             />
@@ -533,7 +533,7 @@ export function CustomerDashboardPage() {
               label="Completed Visits"
               value={completedBookings.length}
               hint="Protected by 15–60 day warranty"
-              accentClass="text-[#0F5132]"
+              accentClass="text-[#047857]"
             />
             <StatCard
               label="Wallet Credits"
@@ -548,18 +548,18 @@ export function CustomerDashboardPage() {
           </div>
 
           {/* Recent Bookings List */}
-          <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E8E2DA]">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
               <div>
-                <h2 className="text-base font-bold text-[#14110F]">Your Recent Bookings</h2>
-                <p className="text-xs text-[#6B645E]">Click any booking to check status, OTP, or bill</p>
+                <h2 className="text-base font-bold text-[#0F172A]">Your Recent Bookings</h2>
+                <p className="text-xs text-[#475569]">Click any booking to check status, OTP, or bill</p>
               </div>
               <div className="flex items-center gap-2">
                 {myBookings.length > 0 && (
                   <button
                     type="button"
                     onClick={handleRepeatLastBooking}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E8E2DA] text-[#14110F] hover:border-[#14110F]/40"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E2E8F0] text-[#0F172A] hover:border-[#0F172A]/40"
                   >
                     <Repeat className="w-3.5 h-3.5" aria-hidden="true" />
                     Repeat Last
@@ -568,14 +568,14 @@ export function CustomerDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('requests')}
-                  className="text-xs font-semibold text-[#F2542D] hover:underline px-2"
+                  className="text-xs font-semibold text-[#2563EB] hover:underline px-2"
                 >
                   See all ({myBookings.length})
                 </button>
               </div>
             </div>
 
-            <div className="divide-y divide-[#E8E2DA]">
+            <div className="divide-y divide-[#E2E8F0]">
               {myBookings.slice(0, 4).map((b) => {
                 const svc = servicesById[b.serviceId];
                 const tech = b.technicianId ? techsById[b.technicianId] : undefined;
@@ -586,19 +586,19 @@ export function CustomerDashboardPage() {
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-bold text-[#6B645E] tabular-nums">{b.id}</span>
+                        <span className="text-xs font-bold text-[#475569] tabular-nums">{b.id}</span>
                         <BookingStatusBadge status={b.status} />
                       </div>
-                      <p className="text-sm font-bold text-[#14110F] mt-1">
+                      <p className="text-sm font-bold text-[#0F172A] mt-1">
                         {svc?.name ?? b.serviceId} · {b.applianceLabel}
                       </p>
-                      <p className="text-xs text-[#6B645E] mt-0.5">
+                      <p className="text-xs text-[#475569] mt-0.5">
                         {tech ? tech.name : 'Finding nearby technician'} ·{' '}
                         {areasById[b.address.areaId]?.name ?? b.address.areaId}
                       </p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
-                      <p className="text-sm font-bold text-[#14110F] tabular-nums">
+                      <p className="text-sm font-bold text-[#0F172A] tabular-nums">
                         {formatBdt(b.pricing.total)}
                       </p>
                       <button
@@ -608,7 +608,7 @@ export function CustomerDashboardPage() {
                           setDetailTab('status');
                           setActiveTab('requests');
                         }}
-                        className="px-4 py-2 rounded-full text-xs font-semibold border border-[#E8E2DA] bg-[#FAF8F5] hover:border-[#14110F]/40 text-[#14110F]"
+                        className="px-4 py-2 rounded-full text-xs font-semibold border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#0F172A]/40 text-[#0F172A]"
                       >
                         View
                       </button>
@@ -626,24 +626,24 @@ export function CustomerDashboardPage() {
         <form onSubmit={handleSubmitBooking} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 space-y-5">
             {/* Step 1: What needs fixing */}
-            <section className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
+            <section className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-[#F2542D] text-white text-xs font-bold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#2563EB] text-white text-xs font-bold flex items-center justify-center">
                   1
                 </span>
-                <h2 className="text-base font-bold text-[#14110F]">What needs fixing?</h2>
+                <h2 className="text-base font-bold text-[#0F172A]">What needs fixing?</h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="wiz-service" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="wiz-service" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Service type
                   </label>
                   <select
                     id="wiz-service"
                     value={wizServiceId}
                     onChange={(e) => setWizServiceId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     {SERVICES.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -653,7 +653,7 @@ export function CustomerDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="wiz-appliance" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="wiz-appliance" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Appliance & brand
                   </label>
                   <input
@@ -662,13 +662,13 @@ export function CustomerDashboardPage() {
                     value={wizAppliance}
                     onChange={(e) => setWizAppliance(e.target.value)}
                     placeholder="e.g. Gree 1.5 Ton Inverter AC"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="wiz-problem" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                <label htmlFor="wiz-problem" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                   Describe the issue
                 </label>
                 <textarea
@@ -677,18 +677,18 @@ export function CustomerDashboardPage() {
                   value={wizProblem}
                   onChange={(e) => setWizProblem(e.target.value)}
                   placeholder="e.g. AC indoor unit is blinking E6 and not cooling..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
             </section>
 
             {/* Step 2: How & When */}
-            <section className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
+            <section className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-[#F2542D] text-white text-xs font-bold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#2563EB] text-white text-xs font-bold flex items-center justify-center">
                   2
                 </span>
-                <h2 className="text-base font-bold text-[#14110F]">Choose technician & time</h2>
+                <h2 className="text-base font-bold text-[#0F172A]">Choose technician & time</h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -697,12 +697,12 @@ export function CustomerDashboardPage() {
                   onClick={() => setWizMode('auto')}
                   className={`p-3.5 rounded-xl border text-left transition-colors ${
                     wizMode === 'auto'
-                      ? 'bg-[#14110F] text-white border-[#14110F]'
-                      : 'bg-[#FAF8F5] text-[#14110F] border-[#E8E2DA]'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                      : 'bg-[#F8FAFC] text-[#0F172A] border-[#E2E8F0]'
                   }`}
                 >
                   <span className="block text-xs font-bold">Auto-assign best nearby pro</span>
-                  <span className={`block text-[11px] mt-0.5 ${wizMode === 'auto' ? 'text-white/75' : 'text-[#6B645E]'}`}>
+                  <span className={`block text-[11px] mt-0.5 ${wizMode === 'auto' ? 'text-white/75' : 'text-[#475569]'}`}>
                     Fastest match from verified Dhaka techs
                   </span>
                 </button>
@@ -711,12 +711,12 @@ export function CustomerDashboardPage() {
                   onClick={() => setWizMode('direct')}
                   className={`p-3.5 rounded-xl border text-left transition-colors ${
                     wizMode === 'direct'
-                      ? 'bg-[#14110F] text-white border-[#14110F]'
-                      : 'bg-[#FAF8F5] text-[#14110F] border-[#E8E2DA]'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                      : 'bg-[#F8FAFC] text-[#0F172A] border-[#E2E8F0]'
                   }`}
                 >
                   <span className="block text-xs font-bold">Pick a specific technician</span>
-                  <span className={`block text-[11px] mt-0.5 ${wizMode === 'direct' ? 'text-white/75' : 'text-[#6B645E]'}`}>
+                  <span className={`block text-[11px] mt-0.5 ${wizMode === 'direct' ? 'text-white/75' : 'text-[#475569]'}`}>
                     Send directly to a pro you choose
                   </span>
                 </button>
@@ -724,14 +724,14 @@ export function CustomerDashboardPage() {
 
               {wizMode === 'direct' && (
                 <div>
-                  <label htmlFor="wiz-tech" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="wiz-tech" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Select technician
                   </label>
                   <select
                     id="wiz-tech"
                     value={wizTechId}
                     onChange={(e) => setWizTechId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     {TECHNICIANS.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -748,8 +748,8 @@ export function CustomerDashboardPage() {
                   onClick={() => setWizType('instant')}
                   className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors ${
                     wizType === 'instant'
-                      ? 'bg-[#F3E9DC] text-[#14110F] border-[#14110F]/30'
-                      : 'bg-white text-[#6B645E] border-[#E8E2DA]'
+                      ? 'bg-[#EEF2F7] text-[#0F172A] border-[#0F172A]/30'
+                      : 'bg-white text-[#475569] border-[#E2E8F0]'
                   }`}
                 >
                   Right now (~45 min)
@@ -759,8 +759,8 @@ export function CustomerDashboardPage() {
                   onClick={() => setWizType('scheduled')}
                   className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors ${
                     wizType === 'scheduled'
-                      ? 'bg-[#F3E9DC] text-[#14110F] border-[#14110F]/30'
-                      : 'bg-white text-[#6B645E] border-[#E8E2DA]'
+                      ? 'bg-[#EEF2F7] text-[#0F172A] border-[#0F172A]/30'
+                      : 'bg-white text-[#475569] border-[#E2E8F0]'
                   }`}
                 >
                   Schedule date & time
@@ -769,7 +769,7 @@ export function CustomerDashboardPage() {
 
               {wizType === 'scheduled' && (
                 <div>
-                  <label htmlFor="wiz-slot" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="wiz-slot" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Preferred date & time
                   </label>
                   <input
@@ -777,25 +777,25 @@ export function CustomerDashboardPage() {
                     type="datetime-local"
                     value={wizSchedule}
                     onChange={(e) => setWizSchedule(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
                   />
                 </div>
               )}
             </section>
 
             {/* Step 3: Where */}
-            <section className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
+            <section className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-[#F2542D] text-white text-xs font-bold flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-full bg-[#2563EB] text-white text-xs font-bold flex items-center justify-center">
                     3
                   </span>
-                  <h2 className="text-base font-bold text-[#14110F]">Your Dhaka address</h2>
+                  <h2 className="text-base font-bold text-[#0F172A]">Your Dhaka address</h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowWizMap((v) => !v)}
-                  className="text-xs font-semibold text-[#F2542D] hover:underline"
+                  className="text-xs font-semibold text-[#2563EB] hover:underline"
                 >
                   {showWizMap ? 'Hide map pin' : 'Adjust map pin'}
                 </button>
@@ -814,8 +814,8 @@ export function CustomerDashboardPage() {
                       }}
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                         wizAddressLine === addr.line
-                          ? 'bg-[#14110F] text-white border-[#14110F]'
-                          : 'bg-[#FAF8F5] text-[#14110F] border-[#E8E2DA] hover:border-[#F2542D]'
+                          ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                          : 'bg-[#F8FAFC] text-[#0F172A] border-[#E2E8F0] hover:border-[#2563EB]'
                       }`}
                     >
                       {addr.label}
@@ -826,7 +826,7 @@ export function CustomerDashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="wiz-area" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="wiz-area" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Area
                   </label>
                   <select
@@ -837,7 +837,7 @@ export function CustomerDashboardPage() {
                       setWizAreaId(e.target.value);
                       if (nextArea) setWizCoords({ lat: nextArea.lat, lng: nextArea.lng });
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     {AREAS.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -847,7 +847,7 @@ export function CustomerDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="wiz-address" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="wiz-address" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     House, Road & Flat
                   </label>
                   <input
@@ -856,7 +856,7 @@ export function CustomerDashboardPage() {
                     value={wizAddressLine}
                     onChange={(e) => setWizAddressLine(e.target.value)}
                     placeholder="House 12, Road 4, Flat 3A..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                 </div>
               </div>
@@ -874,7 +874,7 @@ export function CustomerDashboardPage() {
               )}
 
               {wizError && (
-                <p role="alert" className="text-xs font-semibold text-[#D92D20]">
+                <p role="alert" className="text-xs font-semibold text-[#DC2626]">
                   {wizError}
                 </p>
               )}
@@ -882,31 +882,31 @@ export function CustomerDashboardPage() {
           </div>
 
           {/* Summary Sidebar */}
-          <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-5 sticky top-24">
-            <h3 className="text-base font-bold text-[#14110F]">Price Summary</h3>
-            <div className="space-y-2.5 text-sm border-b border-[#E8E2DA] pb-4 tabular-nums">
+          <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5 sticky top-24">
+            <h3 className="text-base font-bold text-[#0F172A]">Price Summary</h3>
+            <div className="space-y-2.5 text-sm border-b border-[#E2E8F0] pb-4 tabular-nums">
               <div className="flex justify-between">
-                <span className="text-[#6B645E]">Visit & Checkup</span>
+                <span className="text-[#475569]">Visit & Checkup</span>
                 <span className="font-semibold">{formatBdt(wizardEstimate.visitFee)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B645E]">Estimated Base Labor</span>
+                <span className="text-[#475569]">Estimated Base Labor</span>
                 <span className="font-semibold">{formatBdt(wizardEstimate.labor)}</span>
               </div>
               {wizardEstimate.discount > 0 && (
-                <div className="flex justify-between text-[#0F5132]">
+                <div className="flex justify-between text-[#047857]">
                   <span>Coupon ({wizardEstimate.couponCode})</span>
                   <span className="font-semibold">-{formatBdt(wizardEstimate.discount)}</span>
                 </div>
               )}
-              <div className="flex justify-between pt-2 border-t border-[#E8E2DA] text-base font-bold">
+              <div className="flex justify-between pt-2 border-t border-[#E2E8F0] text-base font-bold">
                 <span>Estimated Total</span>
                 <span>{formatBdt(wizardEstimate.total)}</span>
               </div>
             </div>
 
             <div>
-              <label htmlFor="wiz-coupon" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+              <label htmlFor="wiz-coupon" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                 Promo Code (try DHAKA150)
               </label>
               <input
@@ -915,12 +915,12 @@ export function CustomerDashboardPage() {
                 value={wizCoupon}
                 onChange={(e) => setWizCoupon(e.target.value)}
                 placeholder="DHAKA150"
-                className="w-full px-3.5 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm uppercase"
+                className="w-full px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm uppercase"
               />
             </div>
 
             <div>
-              <span className="block text-xs font-semibold text-[#14110F] mb-1.5">Payment Method</span>
+              <span className="block text-xs font-semibold text-[#0F172A] mb-1.5">Payment Method</span>
               <div className="grid grid-cols-2 gap-2">
                 {(
                   [
@@ -936,8 +936,8 @@ export function CustomerDashboardPage() {
                     onClick={() => setWizPayment(pm.id)}
                     className={`py-2 rounded-xl text-xs font-semibold border ${
                       wizPayment === pm.id
-                        ? 'bg-[#14110F] text-white border-[#14110F]'
-                        : 'bg-[#FAF8F5] text-[#6B645E] border-[#E8E2DA]'
+                        ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                        : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]'
                     }`}
                   >
                     {pm.label}
@@ -946,13 +946,13 @@ export function CustomerDashboardPage() {
               </div>
             </div>
 
-            <p className="text-[11px] text-[#6B645E] leading-relaxed">
+            <p className="text-[11px] text-[#475569] leading-relaxed">
               Includes {wizardService.warrantyDays}-day service warranty. You approve the final quote before repair starts.
             </p>
 
             <button
               type="submit"
-              className="w-full py-3 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors"
+              className="w-full py-3 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors"
             >
               Confirm Booking
             </button>
@@ -964,15 +964,15 @@ export function CustomerDashboardPage() {
       {activeTab === 'requests' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Booking Selector List */}
-          <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E8E2DA] p-4 space-y-3">
-            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA]">
+          <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E2E8F0] p-4 space-y-3">
+            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
               {(['all', 'active', 'completed'] as const).map((f) => (
                 <button
                   key={f}
                   type="button"
                   onClick={() => setRequestFilter(f)}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-semibold capitalize ${
-                    requestFilter === f ? 'bg-white text-[#14110F] shadow-xs' : 'text-[#6B645E]'
+                    requestFilter === f ? 'bg-white text-[#0F172A] shadow-xs' : 'text-[#475569]'
                   }`}
                 >
                   {f}
@@ -982,7 +982,7 @@ export function CustomerDashboardPage() {
 
             <div className="space-y-2 max-h-[640px] overflow-y-auto">
               {filteredRequests.length === 0 ? (
-                <p className="text-xs text-[#6B645E] py-8 text-center">No bookings in this filter.</p>
+                <p className="text-xs text-[#475569] py-8 text-center">No bookings in this filter.</p>
               ) : (
                 filteredRequests.map((b) => {
                   const svc = servicesById[b.serviceId];
@@ -994,23 +994,23 @@ export function CustomerDashboardPage() {
                       onClick={() => setSelectedBookingId(b.id)}
                       className={`w-full text-left p-3.5 rounded-xl border transition-colors ${
                         isSel
-                          ? 'bg-[#FAF8F5] border-[#F2542D]'
-                          : 'bg-white border-[#E8E2DA] hover:border-[#14110F]/30'
+                          ? 'bg-[#F8FAFC] border-[#2563EB]'
+                          : 'bg-white border-[#E2E8F0] hover:border-[#0F172A]/30'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#6B645E] tabular-nums">{b.id}</span>
+                        <span className="text-xs font-bold text-[#475569] tabular-nums">{b.id}</span>
                         <BookingStatusBadge status={b.status} />
                       </div>
-                      <p className="text-sm font-bold text-[#14110F] mt-1">
+                      <p className="text-sm font-bold text-[#0F172A] mt-1">
                         {svc?.name ?? b.serviceId}
                       </p>
-                      <p className="text-xs text-[#6B645E] truncate">{b.applianceLabel}</p>
+                      <p className="text-xs text-[#475569] truncate">{b.applianceLabel}</p>
                       <div className="flex items-center justify-between mt-2 text-xs">
-                        <span className="text-[#6B645E]">
+                        <span className="text-[#475569]">
                           {areasById[b.address.areaId]?.name ?? b.address.areaId}
                         </span>
-                        <span className="font-bold text-[#14110F] tabular-nums">
+                        <span className="font-bold text-[#0F172A] tabular-nums">
                           {formatBdt(b.pricing.total)}
                         </span>
                       </div>
@@ -1030,27 +1030,27 @@ export function CustomerDashboardPage() {
                   : undefined;
                 const guidance = getCustomerNextStep(selectedBooking, tech?.name);
                 return (
-                  <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-5">
+                  <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5">
                     {/* Header */}
-                    <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E8E2DA]">
+                    <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-[#6B645E] tabular-nums">
+                          <span className="text-xs font-bold text-[#475569] tabular-nums">
                             {selectedBooking.id}
                           </span>
                           <BookingStatusBadge status={selectedBooking.status} />
                         </div>
-                        <h2 className="text-lg font-bold text-[#14110F] mt-1">
+                        <h2 className="text-lg font-bold text-[#0F172A] mt-1">
                           {servicesById[selectedBooking.serviceId]?.name} —{' '}
                           {selectedBooking.applianceLabel}
                         </h2>
-                        <p className="text-xs text-[#6B645E] mt-1">{selectedBooking.problem}</p>
+                        <p className="text-xs text-[#475569] mt-1">{selectedBooking.problem}</p>
                       </div>
                       <div className="text-right tabular-nums">
-                        <p className="text-xl font-bold text-[#14110F]">
+                        <p className="text-xl font-bold text-[#0F172A]">
                           {formatBdt(selectedBooking.pricing.total)}
                         </p>
-                        <p className="text-xs text-[#6B645E] uppercase">
+                        <p className="text-xs text-[#475569] uppercase">
                           {selectedBooking.payment.method} · {selectedBooking.payment.status}
                         </p>
                       </div>
@@ -1062,7 +1062,7 @@ export function CustomerDashboardPage() {
                     <div className={`rounded-xl border p-4 flex flex-wrap items-center justify-between gap-3 ${TONE_CLASSES[guidance.tone]}`}>
                       <div className="max-w-lg">
                         <p className="text-sm font-bold">{guidance.title}</p>
-                        <p className="text-xs text-[#6B645E] mt-0.5 leading-relaxed">
+                        <p className="text-xs text-[#475569] mt-0.5 leading-relaxed">
                           {guidance.description}
                         </p>
                       </div>
@@ -1077,7 +1077,7 @@ export function CustomerDashboardPage() {
                               cancelBooking(selectedBooking.id, user?.name ?? 'Customer');
                               pushToast(`Cancelled ${selectedBooking.id}`);
                             }}
-                            className="px-4 py-2 rounded-full text-xs font-semibold border border-red-200 bg-white text-[#D92D20] hover:bg-red-50"
+                            className="px-4 py-2 rounded-full text-xs font-semibold border border-red-200 bg-white text-[#DC2626] hover:bg-red-50"
                           >
                             Cancel
                           </button>
@@ -1098,29 +1098,29 @@ export function CustomerDashboardPage() {
 
                     {detailTab === 'status' && (
                       <div className="space-y-5">
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs">
                           <div>
-                            <span className="text-[#6B645E] block">Start OTP (at arrival)</span>
-                            <span className="text-lg font-bold text-[#14110F] tracking-widest tabular-nums">
+                            <span className="text-[#475569] block">Start OTP (at arrival)</span>
+                            <span className="text-lg font-bold text-[#0F172A] tracking-widest tabular-nums">
                               {selectedBooking.otpStart}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[#6B645E] block">Finish OTP (when fixed)</span>
-                            <span className="text-lg font-bold text-[#0F5132] tracking-widest tabular-nums">
+                            <span className="text-[#475569] block">Finish OTP (when fixed)</span>
+                            <span className="text-lg font-bold text-[#047857] tracking-widest tabular-nums">
                               {selectedBooking.otpEnd}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[#6B645E] block">Assigned Technician</span>
-                            <span className="text-sm font-bold text-[#14110F]">
+                            <span className="text-[#475569] block">Assigned Technician</span>
+                            <span className="text-sm font-bold text-[#0F172A]">
                               {tech ? tech.name : 'Matching nearby pro...'}
                             </span>
                           </div>
                         </div>
 
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <h3 className="text-xs font-bold text-[#14110F]">Step History</h3>
+                          <h3 className="text-xs font-bold text-[#0F172A]">Step History</h3>
                           <CalendarExportButtons
                             booking={selectedBooking}
                             serviceName={
@@ -1133,30 +1133,30 @@ export function CustomerDashboardPage() {
                     )}
 
                     {detailTab === 'bill' && (
-                      <div className="space-y-3 p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-sm tabular-nums">
+                      <div className="space-y-3 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-sm tabular-nums">
                         <div className="flex justify-between">
-                          <span className="text-[#6B645E]">Visit & Checkup Fee</span>
+                          <span className="text-[#475569]">Visit & Checkup Fee</span>
                           <span className="font-medium">{formatBdt(selectedBooking.pricing.visitFee)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-[#6B645E]">Labor Charge</span>
+                          <span className="text-[#475569]">Labor Charge</span>
                           <span className="font-medium">{formatBdt(selectedBooking.pricing.labor)}</span>
                         </div>
                         {selectedBooking.pricing.parts.map((part) => (
                           <div key={part.id} className="flex justify-between">
-                            <span className="text-[#6B645E]">
+                            <span className="text-[#475569]">
                               {part.label} × {part.qty}
                             </span>
                             <span className="font-medium">{formatBdt(part.unitPrice * part.qty)}</span>
                           </div>
                         ))}
                         {selectedBooking.pricing.discount > 0 && (
-                          <div className="flex justify-between text-[#0F5132]">
+                          <div className="flex justify-between text-[#047857]">
                             <span>Discount ({selectedBooking.pricing.couponCode})</span>
                             <span>-{formatBdt(selectedBooking.pricing.discount)}</span>
                           </div>
                         )}
-                        <div className="flex justify-between font-bold text-base pt-2.5 border-t border-[#E8E2DA]">
+                        <div className="flex justify-between font-bold text-base pt-2.5 border-t border-[#E2E8F0]">
                           <span>Total Payable</span>
                           <span>{formatBdt(selectedBooking.pricing.total)}</span>
                         </div>
@@ -1166,7 +1166,7 @@ export function CustomerDashboardPage() {
                     {detailTab === 'map' && (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                          <h3 className="text-xs font-bold text-[#14110F] mb-2">
+                          <h3 className="text-xs font-bold text-[#0F172A] mb-2">
                             Service Location
                           </h3>
                           <DhakaGoogleMap
@@ -1182,13 +1182,13 @@ export function CustomerDashboardPage() {
                         </div>
 
                         <div className="flex flex-col">
-                          <h3 className="text-xs font-bold text-[#14110F] mb-2 flex items-center gap-1.5">
-                            <MessageSquare className="w-3.5 h-3.5 text-[#F2542D]" aria-hidden="true" />
+                          <h3 className="text-xs font-bold text-[#0F172A] mb-2 flex items-center gap-1.5">
+                            <MessageSquare className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
                             Message Technician
                           </h3>
-                          <div className="flex-1 bg-[#FAF8F5] rounded-xl border border-[#E8E2DA] p-3 space-y-2 h-[196px] overflow-y-auto">
+                          <div className="flex-1 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] p-3 space-y-2 h-[196px] overflow-y-auto">
                             {selectedBooking.messages.length === 0 ? (
-                              <p className="text-xs text-[#6B645E]">
+                              <p className="text-xs text-[#475569]">
                                 Send a quick message about entry gate, parking, or symptoms.
                               </p>
                             ) : (
@@ -1197,8 +1197,8 @@ export function CustomerDashboardPage() {
                                   key={m.id}
                                   className={`p-2 rounded-lg text-xs ${
                                     m.senderRole === 'customer'
-                                      ? 'bg-[#14110F] text-white ml-6'
-                                      : 'bg-white border border-[#E8E2DA] mr-6'
+                                      ? 'bg-[#0F172A] text-white ml-6'
+                                      : 'bg-white border border-[#E2E8F0] mr-6'
                                   }`}
                                 >
                                   <p className="font-semibold text-[10px] opacity-75">
@@ -1216,12 +1216,12 @@ export function CustomerDashboardPage() {
                               onChange={(e) => setChatInput(e.target.value)}
                               placeholder="Type a message..."
                               aria-label="Message technician"
-                              className="flex-1 px-3 py-2 rounded-full border border-[#E8E2DA] bg-white text-xs"
+                              className="flex-1 px-3 py-2 rounded-full border border-[#E2E8F0] bg-white text-xs"
                             />
                             <button
                               type="submit"
                               aria-label="Send message"
-                              className="p-2 rounded-full bg-[#F2542D] text-white hover:bg-[#D94323]"
+                              className="p-2 rounded-full bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
                             >
                               <Send className="w-3.5 h-3.5" />
                             </button>
@@ -1233,8 +1233,8 @@ export function CustomerDashboardPage() {
                 );
               })()
             ) : (
-              <div className="bg-white rounded-2xl border border-[#E8E2DA] p-8 text-center">
-                <p className="text-sm text-[#6B645E]">Select a booking on the left to view details.</p>
+              <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 text-center">
+                <p className="text-sm text-[#475569]">Select a booking on the left to view details.</p>
               </div>
             )}
           </div>
@@ -1260,32 +1260,32 @@ export function CustomerDashboardPage() {
                 {myAppliances.map((app) => (
                   <div
                     key={app.id}
-                    className="bg-white rounded-2xl border border-[#E8E2DA] p-5 flex flex-col justify-between gap-4"
+                    className="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex flex-col justify-between gap-4"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-xs font-semibold text-[#6B645E]">{app.brand}</p>
-                        <h3 className="text-base font-bold text-[#14110F]">{app.type}</h3>
-                        <p className="text-xs text-[#6B645E] mt-0.5">Model: {app.model}</p>
+                        <p className="text-xs font-semibold text-[#475569]">{app.brand}</p>
+                        <h3 className="text-base font-bold text-[#0F172A]">{app.type}</h3>
+                        <p className="text-xs text-[#475569] mt-0.5">Model: {app.model}</p>
                       </div>
                       <span
                         className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                           app.amcActive
-                            ? 'bg-[#0F5132]/12 text-[#0F5132]'
-                            : 'bg-[#F3E9DC] text-[#6B645E]'
+                            ? 'bg-[#047857]/12 text-[#047857]'
+                            : 'bg-[#EEF2F7] text-[#475569]'
                         }`}
                       >
                         {app.amcActive ? 'AMC Active' : 'No AMC'}
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 text-xs tabular-nums bg-[#FAF8F5] rounded-xl p-3 border border-[#E8E2DA]">
+                    <div className="grid grid-cols-2 gap-2 text-xs tabular-nums bg-[#F8FAFC] rounded-xl p-3 border border-[#E2E8F0]">
                       <div>
-                        <span className="text-[#6B645E] block">Last Serviced</span>
-                        <strong className="text-[#14110F]">{app.lastServiceAt}</strong>
+                        <span className="text-[#475569] block">Last Serviced</span>
+                        <strong className="text-[#0F172A]">{app.lastServiceAt}</strong>
                       </div>
                       <div>
-                        <span className="text-[#6B645E] block">Next Due</span>
-                        <strong className="text-[#F2542D]">{app.nextServiceAt}</strong>
+                        <span className="text-[#475569] block">Next Due</span>
+                        <strong className="text-[#2563EB]">{app.nextServiceAt}</strong>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -1299,7 +1299,7 @@ export function CustomerDashboardPage() {
                               : 'Yearly AMC Care Plan activated!',
                           );
                         }}
-                        className="flex-1 py-2 rounded-full text-xs font-semibold border border-[#E8E2DA] hover:border-[#14110F]/40"
+                        className="flex-1 py-2 rounded-full text-xs font-semibold border border-[#E2E8F0] hover:border-[#0F172A]/40"
                       >
                         {app.amcActive ? 'Pause AMC' : 'Add Yearly AMC (৳2,400/yr)'}
                       </button>
@@ -1309,7 +1309,7 @@ export function CustomerDashboardPage() {
                           setWizAppliance(`${app.brand} ${app.type}`);
                           setActiveTab('book');
                         }}
-                        className="px-4 py-2 rounded-full text-xs font-semibold bg-[#F2542D] text-white"
+                        className="px-4 py-2 rounded-full text-xs font-semibold bg-[#2563EB] text-white"
                       >
                         Book Fix
                       </button>
@@ -1320,10 +1320,10 @@ export function CustomerDashboardPage() {
 
               <form
                 onSubmit={handleAddAppliance}
-                className="bg-white rounded-2xl border border-[#E8E2DA] p-6"
+                className="bg-white rounded-2xl border border-[#E2E8F0] p-6"
               >
-                <h3 className="text-sm font-bold text-[#14110F] mb-3 flex items-center gap-2">
-                  <Plus className="w-4 h-4 text-[#F2542D]" aria-hidden="true" />
+                <h3 className="text-sm font-bold text-[#0F172A] mb-3 flex items-center gap-2">
+                  <Plus className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
                   Add an Appliance
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1333,7 +1333,7 @@ export function CustomerDashboardPage() {
                     onChange={(e) => setAppType(e.target.value)}
                     placeholder="Type (e.g. Split AC 1.5 Ton)"
                     aria-label="Appliance type"
-                    className="px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                   <input
                     type="text"
@@ -1341,7 +1341,7 @@ export function CustomerDashboardPage() {
                     onChange={(e) => setAppBrand(e.target.value)}
                     placeholder="Brand (e.g. Samsung, Gree)"
                     aria-label="Appliance brand"
-                    className="px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                   <input
                     type="text"
@@ -1349,12 +1349,12 @@ export function CustomerDashboardPage() {
                     onChange={(e) => setAppModel(e.target.value)}
                     placeholder="Model (optional)"
                     aria-label="Appliance model"
-                    className="px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="mt-4 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#14110F] text-white hover:bg-[#F2542D]"
+                  className="mt-4 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#0F172A] text-white hover:bg-[#2563EB]"
                 >
                   Save Appliance
                 </button>
@@ -1368,12 +1368,12 @@ export function CustomerDashboardPage() {
                 {myAddresses.map((addr) => (
                   <div
                     key={addr.id}
-                    className="bg-white rounded-2xl border border-[#E8E2DA] p-4 flex items-start justify-between gap-3"
+                    className="bg-white rounded-2xl border border-[#E2E8F0] p-4 flex items-start justify-between gap-3"
                   >
                     <div>
-                      <p className="text-sm font-bold text-[#14110F]">{addr.label}</p>
-                      <p className="text-xs text-[#6B645E] mt-0.5">{addr.line}</p>
-                      <p className="text-[11px] text-[#0F5132] mt-1 tabular-nums">
+                      <p className="text-sm font-bold text-[#0F172A]">{addr.label}</p>
+                      <p className="text-xs text-[#475569] mt-0.5">{addr.line}</p>
+                      <p className="text-[11px] text-[#047857] mt-1 tabular-nums">
                         {areasById[addr.areaId]?.name}
                       </p>
                     </div>
@@ -1381,7 +1381,7 @@ export function CustomerDashboardPage() {
                       type="button"
                       onClick={() => deleteAddress(addr.id)}
                       aria-label={`Delete ${addr.label}`}
-                      className="p-1.5 rounded-full border border-[#E8E2DA] text-[#6B645E] hover:text-[#D92D20]"
+                      className="p-1.5 rounded-full border border-[#E2E8F0] text-[#475569] hover:text-[#DC2626]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -1391,9 +1391,9 @@ export function CustomerDashboardPage() {
 
               <form
                 onSubmit={handleAddAddress}
-                className="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4"
+                className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4"
               >
-                <h2 className="text-base font-bold text-[#14110F]">Add New Address</h2>
+                <h2 className="text-base font-bold text-[#0F172A]">Add New Address</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     type="text"
@@ -1401,7 +1401,7 @@ export function CustomerDashboardPage() {
                     onChange={(e) => setAddrLabel(e.target.value)}
                     placeholder="Label (e.g. Gulshan Office)"
                     aria-label="Address label"
-                    className="px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                   <select
                     value={addrArea}
@@ -1411,7 +1411,7 @@ export function CustomerDashboardPage() {
                       const a = areasById[e.target.value];
                       if (a) setAddrCoords({ lat: a.lat, lng: a.lng });
                     }}
-                    className="px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     {AREAS.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -1426,7 +1426,7 @@ export function CustomerDashboardPage() {
                   onChange={(e) => setAddrLine(e.target.value)}
                   placeholder="House, road, apartment number..."
                   aria-label="Street address"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
                 <DhakaGoogleMap
                   center={addrCoords}
@@ -1439,7 +1439,7 @@ export function CustomerDashboardPage() {
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#F2542D] text-white hover:bg-[#D94323]"
+                  className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
                 >
                   Save Address
                 </button>
@@ -1448,21 +1448,21 @@ export function CustomerDashboardPage() {
           )}
 
           {homeSubTab === 'saved' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-bold text-[#14110F]">Saved Technicians & Shops</h2>
-                <Link to="/explore" className="text-xs font-semibold text-[#F2542D] hover:underline">
+                <h2 className="text-base font-bold text-[#0F172A]">Saved Technicians & Shops</h2>
+                <Link to="/explore" className="text-xs font-semibold text-[#2563EB] hover:underline">
                   Browse Directory →
                 </Link>
               </div>
               {savedExpertsList.length === 0 ? (
                 <div className="py-10 text-center">
-                  <p className="text-sm text-[#6B645E]">
+                  <p className="text-sm text-[#475569]">
                     You haven’t saved any technicians or shops yet.
                   </p>
                   <Link
                     to="/explore"
-                    className="inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#F2542D] text-white"
+                    className="inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#2563EB] text-white"
                   >
                     Explore Experts
                   </Link>
@@ -1472,18 +1472,18 @@ export function CustomerDashboardPage() {
                   {savedExpertsList.map((ex) => (
                     <div
                       key={ex.id}
-                      className="p-4 rounded-xl border border-[#E8E2DA] flex items-center justify-between gap-3"
+                      className="p-4 rounded-xl border border-[#E2E8F0] flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#14110F] truncate">{ex.name}</p>
-                        <p className="text-xs text-[#6B645E] truncate">
+                        <p className="text-sm font-bold text-[#0F172A] truncate">{ex.name}</p>
+                        <p className="text-xs text-[#475569] truncate">
                           {ex.sub} · ★ {ex.rating.toFixed(1)}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <Link
                           to={ex.link}
-                          className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#14110F] text-white"
+                          className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0F172A] text-white"
                         >
                           Profile
                         </Link>
@@ -1491,7 +1491,7 @@ export function CustomerDashboardPage() {
                           type="button"
                           onClick={() => toggleSave(ex.id, ex.name)}
                           aria-label={`Remove ${ex.name} from saved`}
-                          className="p-1.5 rounded-full border border-[#E8E2DA] text-[#6B645E] hover:text-[#D92D20]"
+                          className="p-1.5 rounded-full border border-[#E2E8F0] text-[#475569] hover:text-[#DC2626]"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1520,18 +1520,18 @@ export function CustomerDashboardPage() {
 
           {helpSubTab === 'wallet' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#6B645E]">
-                  <Wallet className="w-4 h-4 text-[#F2542D]" aria-hidden="true" />
+              <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#475569]">
+                  <Wallet className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
                   HOMEFIX WALLET BALANCE
                 </div>
-                <p className="text-3xl font-bold text-[#14110F] tabular-nums">
+                <p className="text-3xl font-bold text-[#0F172A] tabular-nums">
                   {formatBdt(user?.walletBalance ?? 450)}
                 </p>
-                <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA]">
-                  <p className="text-xs font-semibold text-[#14110F]">Your Referral Code</p>
+                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <p className="text-xs font-semibold text-[#0F172A]">Your Referral Code</p>
                   <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="text-base font-bold tracking-wider text-[#0F5132]">
+                    <span className="text-base font-bold tracking-wider text-[#047857]">
                       {user?.referralCode ?? 'TASNIM150'}
                     </span>
                     <button
@@ -1540,31 +1540,31 @@ export function CustomerDashboardPage() {
                         navigator.clipboard?.writeText(user?.referralCode ?? 'TASNIM150').catch(() => {});
                         pushToast('Referral code copied!');
                       }}
-                      className="px-3 py-1 rounded-full text-xs font-semibold bg-[#14110F] text-white"
+                      className="px-3 py-1 rounded-full text-xs font-semibold bg-[#0F172A] text-white"
                     >
                       Copy
                     </button>
                   </div>
-                  <p className="text-[11px] text-[#6B645E] mt-1.5">
+                  <p className="text-[11px] text-[#475569] mt-1.5">
                     Share with friends — both get ৳100 credit after their first repair.
                   </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2DA] p-6">
-                <h2 className="text-base font-bold text-[#14110F] mb-4">Available Promo Coupons</h2>
+              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6">
+                <h2 className="text-base font-bold text-[#0F172A] mb-4">Available Promo Coupons</h2>
                 <div className="space-y-3">
                   {coupons
                     .filter((c) => c.isActive)
                     .map((c) => (
                       <div
                         key={c.id}
-                        className="p-4 rounded-xl border border-dashed border-[#F2542D]/50 bg-[#FAF8F5] flex flex-wrap items-center justify-between gap-3"
+                        className="p-4 rounded-xl border border-dashed border-[#2563EB]/50 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-3"
                       >
                         <div>
-                          <p className="text-sm font-bold text-[#14110F]">{c.code}</p>
-                          <p className="text-xs text-[#6B645E]">{c.description}</p>
-                          <p className="text-[11px] text-[#6B645E] mt-0.5 tabular-nums">
+                          <p className="text-sm font-bold text-[#0F172A]">{c.code}</p>
+                          <p className="text-xs text-[#475569]">{c.description}</p>
+                          <p className="text-[11px] text-[#475569] mt-0.5 tabular-nums">
                             Min order: {formatBdt(c.minOrder)}
                           </p>
                         </div>
@@ -1575,7 +1575,7 @@ export function CustomerDashboardPage() {
                             setActiveTab('book');
                             pushToast(`Applied ${c.code} to booking form`);
                           }}
-                          className="px-4 py-2 rounded-full text-xs font-semibold bg-[#F2542D] text-white"
+                          className="px-4 py-2 rounded-full text-xs font-semibold bg-[#2563EB] text-white"
                         >
                           Use Coupon
                         </button>
@@ -1588,9 +1588,9 @@ export function CustomerDashboardPage() {
 
           {helpSubTab === 'support' && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
-                <h2 className="text-base font-bold text-[#14110F] flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#0F5132]" aria-hidden="true" />
+              <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
+                <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#047857]" aria-hidden="true" />
                   Claim Free Warranty Revisit
                 </h2>
                 <form
@@ -1614,7 +1614,7 @@ export function CustomerDashboardPage() {
                     value={claimBookingId}
                     onChange={(e) => setClaimBookingId(e.target.value)}
                     aria-label="Booking for warranty claim"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     {myBookings.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -1627,36 +1627,36 @@ export function CustomerDashboardPage() {
                     value={claimReason}
                     onChange={(e) => setClaimReason(e.target.value)}
                     placeholder="What issue came back?"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-full text-xs font-semibold bg-[#0F5132] text-white"
+                    className="px-4 py-2 rounded-full text-xs font-semibold bg-[#047857] text-white"
                   >
                     Request Free Revisit
                   </button>
                 </form>
                 {myClaims.length > 0 && (
-                  <div className="space-y-2 pt-3 border-t border-[#E8E2DA]">
+                  <div className="space-y-2 pt-3 border-t border-[#E2E8F0]">
                     {myClaims.map((c) => (
-                      <div key={c.id} className="p-3 rounded-xl bg-[#FAF8F5] text-xs">
+                      <div key={c.id} className="p-3 rounded-xl bg-[#F8FAFC] text-xs">
                         <div className="flex justify-between font-semibold">
                           <span>
                             {c.id} ({c.bookingId})
                           </span>
-                          <span className="capitalize text-[#0F5132]">
+                          <span className="capitalize text-[#047857]">
                             {c.status.replace('_', ' ')}
                           </span>
                         </div>
-                        <p className="text-[#6B645E] mt-1">{c.reason}</p>
+                        <p className="text-[#475569] mt-1">{c.reason}</p>
                       </div>
                     ))}
                   </div>
                 )}
               </div>
 
-              <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
-                <h2 className="text-base font-bold text-[#14110F]">Need Help? Message Support</h2>
+              <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
+                <h2 className="text-base font-bold text-[#0F172A]">Need Help? Message Support</h2>
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -1688,7 +1688,7 @@ export function CustomerDashboardPage() {
                       )
                     }
                     aria-label="Ticket category"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     <option value="Service Quality">Service Quality</option>
                     <option value="Billing">Billing & Invoice</option>
@@ -1700,33 +1700,33 @@ export function CustomerDashboardPage() {
                     value={ticketSubject}
                     onChange={(e) => setTicketSubject(e.target.value)}
                     placeholder="Short subject"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                   <textarea
                     rows={2}
                     value={ticketMessage}
                     onChange={(e) => setTicketMessage(e.target.value)}
                     placeholder="How can our support team help?"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-full text-xs font-semibold bg-[#14110F] text-white"
+                    className="px-4 py-2 rounded-full text-xs font-semibold bg-[#0F172A] text-white"
                   >
                     Send Message
                   </button>
                 </form>
                 {myTickets.length > 0 && (
-                  <div className="space-y-2 pt-3 border-t border-[#E8E2DA]">
+                  <div className="space-y-2 pt-3 border-t border-[#E2E8F0]">
                     {myTickets.map((t) => (
-                      <div key={t.id} className="p-3 rounded-xl bg-[#FAF8F5] text-xs">
+                      <div key={t.id} className="p-3 rounded-xl bg-[#F8FAFC] text-xs">
                         <div className="flex justify-between font-semibold">
                           <span>
                             {t.id} · {t.subject}
                           </span>
-                          <span className="capitalize text-[#0F5132]">{t.status}</span>
+                          <span className="capitalize text-[#047857]">{t.status}</span>
                         </div>
-                        <p className="text-[#6B645E] mt-1">{t.message}</p>
+                        <p className="text-[#475569] mt-1">{t.message}</p>
                       </div>
                     ))}
                   </div>
@@ -1742,11 +1742,11 @@ export function CustomerDashboardPage() {
                 updateProfile({ name: profileName, phone: profilePhone });
                 pushToast('Profile updated', 'success');
               }}
-              className="bg-white rounded-2xl border border-[#E8E2DA] p-6 max-w-xl space-y-4"
+              className="bg-white rounded-2xl border border-[#E2E8F0] p-6 max-w-xl space-y-4"
             >
-              <h2 className="text-base font-bold text-[#14110F]">Your Contact Details</h2>
+              <h2 className="text-base font-bold text-[#0F172A]">Your Contact Details</h2>
               <div>
-                <label htmlFor="cust-name" className="block text-xs font-semibold text-[#14110F] mb-1">
+                <label htmlFor="cust-name" className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Full Name
                 </label>
                 <input
@@ -1754,11 +1754,11 @@ export function CustomerDashboardPage() {
                   type="text"
                   value={profileName}
                   onChange={(e) => setProfileName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="cust-phone" className="block text-xs font-semibold text-[#14110F] mb-1">
+                <label htmlFor="cust-phone" className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Mobile Number
                 </label>
                 <input
@@ -1766,16 +1766,16 @@ export function CustomerDashboardPage() {
                   type="tel"
                   value={profilePhone}
                   onChange={(e) => setProfilePhone(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
                 />
               </div>
-              <div className="flex items-center gap-2 text-xs text-[#0F5132]">
+              <div className="flex items-center gap-2 text-xs text-[#047857]">
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                 SMS & booking alerts enabled
               </div>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#F2542D] text-white"
+                className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#2563EB] text-white"
               >
                 Save Changes
               </button>

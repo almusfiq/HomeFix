@@ -110,15 +110,15 @@ export function QuickBookModal() {
       aria-labelledby="quick-book-title"
       className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
     >
-      <div className="bg-white rounded-[24px] border border-[#E8E2DA] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl">
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E8E2DA]">
+      <div className="bg-white rounded-[24px] border border-[#E2E8F0] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
           <div>
-            <div className="text-xs font-semibold text-[#F2542D] mb-1">
+            <div className="text-xs font-semibold text-[#2563EB] mb-1">
               {quickBookTarget.mode === 'direct'
                 ? `Direct Booking · ${quickBookTarget.entityName}`
                 : 'Instant Auto-Dispatch · Dhaka'}
             </div>
-            <h2 id="quick-book-title" className="text-xl font-bold text-[#14110F]">
+            <h2 id="quick-book-title" className="text-xl font-bold text-[#0F172A]">
               Book a Technician
             </h2>
           </div>
@@ -126,7 +126,7 @@ export function QuickBookModal() {
             type="button"
             onClick={closeQuickBook}
             aria-label="Close booking dialog"
-            className="p-2 rounded-full border border-[#E8E2DA] text-[#6B645E] hover:text-[#14110F]"
+            className="p-2 rounded-full border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -134,11 +134,11 @@ export function QuickBookModal() {
 
         {!user || user.role !== 'customer' ? (
           <div className="py-7 text-center space-y-4">
-            <div className="w-12 h-12 rounded-full bg-[#F3E9DC] text-[#F2542D] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-full bg-[#EEF2F7] text-[#2563EB] flex items-center justify-center mx-auto">
               <LogIn className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-[#14110F]">Sign in as a Customer to Book</h3>
-            <p className="text-sm text-[#6B645E] max-w-sm mx-auto">
+            <h3 className="text-lg font-bold text-[#0F172A]">Sign in as a Customer to Book</h3>
+            <p className="text-sm text-[#475569] max-w-sm mx-auto">
               {user
                 ? `You are currently signed in as "${user.role}". Please sign in with a Customer account to book home repairs.`
                 : 'Create a free Customer account or sign in so your booking, OTP codes, and warranty are saved to your dashboard.'}
@@ -147,7 +147,7 @@ export function QuickBookModal() {
               <button
                 type="button"
                 onClick={closeQuickBook}
-                className="px-5 py-2.5 rounded-full text-sm font-semibold text-[#6B645E] border border-[#E8E2DA]"
+                className="px-5 py-2.5 rounded-full text-sm font-semibold text-[#475569] border border-[#E2E8F0]"
               >
                 Cancel
               </button>
@@ -157,7 +157,7 @@ export function QuickBookModal() {
                   closeQuickBook();
                   navigate('/login?role=customer');
                 }}
-                className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323]"
+                className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8]"
               >
                 Login / Create Account →
               </button>
@@ -165,19 +165,19 @@ export function QuickBookModal() {
           </div>
         ) : createdBookingId ? (
           <div className="py-6 text-center">
-            <div className="w-12 h-12 rounded-full bg-[#E6EFEA] text-[#0F5132] flex items-center justify-center mx-auto mb-4">
+            <div className="w-12 h-12 rounded-full bg-[#ECFDF5] text-[#047857] flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-[#14110F]">Booking Confirmed</h3>
-            <p className="text-sm text-[#6B645E] mt-2">
-              Your booking <strong className="text-[#14110F] tabular-nums">{createdBookingId}</strong>{' '}
+            <h3 className="text-lg font-bold text-[#0F172A]">Booking Confirmed</h3>
+            <p className="text-sm text-[#475569] mt-2">
+              Your booking <strong className="text-[#0F172A] tabular-nums">{createdBookingId}</strong>{' '}
               for <strong>{selectedService?.name}</strong> is saved and dispatched.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={closeQuickBook}
-                className="px-5 py-2.5 rounded-full text-sm font-semibold text-[#6B645E] border border-[#E8E2DA] hover:text-[#14110F]"
+                className="px-5 py-2.5 rounded-full text-sm font-semibold text-[#475569] border border-[#E2E8F0] hover:text-[#0F172A]"
               >
                 Keep Browsing
               </button>
@@ -187,7 +187,7 @@ export function QuickBookModal() {
                   closeQuickBook();
                   navigate('/dashboard/customer');
                 }}
-                className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors"
+                className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors"
               >
                 Track in My Dashboard →
               </button>
@@ -197,14 +197,14 @@ export function QuickBookModal() {
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="qb-service" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                <label htmlFor="qb-service" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                   Service
                 </label>
                 <select
                   id="qb-service"
                   value={serviceId}
                   onChange={(e) => setServiceId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm text-[#14110F]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0F172A]"
                 >
                   {services.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -215,14 +215,14 @@ export function QuickBookModal() {
               </div>
 
               <div>
-                <label htmlFor="qb-area" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                <label htmlFor="qb-area" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                   Dhaka Area
                 </label>
                 <select
                   id="qb-area"
                   value={areaId}
                   onChange={(e) => setAreaId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm text-[#14110F]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0F172A]"
                 >
                   {areas.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -234,12 +234,12 @@ export function QuickBookModal() {
             </div>
 
             {selectedService && (
-              <div className="rounded-2xl bg-[#FAF8F5] border border-[#E8E2DA] px-4 py-3 flex items-center justify-between text-xs tabular-nums">
-                <span className="text-[#6B645E]">
+              <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] px-4 py-3 flex items-center justify-between text-xs tabular-nums">
+                <span className="text-[#475569]">
                   Upfront visit fee:{' '}
-                  <strong className="text-[#14110F]">{formatBDT(selectedService.visitFee)}</strong>
+                  <strong className="text-[#0F172A]">{formatBDT(selectedService.visitFee)}</strong>
                 </span>
-                <span className="text-[#0F5132] font-semibold inline-flex items-center gap-1">
+                <span className="text-[#047857] font-semibold inline-flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   {selectedService.warrantyDays}-day warranty
                 </span>
@@ -247,15 +247,15 @@ export function QuickBookModal() {
             )}
 
             <div>
-              <span className="block text-xs font-semibold text-[#14110F] mb-1.5">When do you need help?</span>
-              <div className="grid grid-cols-2 gap-2 p-1 bg-[#FAF8F5] border border-[#E8E2DA] rounded-xl">
+              <span className="block text-xs font-semibold text-[#0F172A] mb-1.5">When do you need help?</span>
+              <div className="grid grid-cols-2 gap-2 p-1 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl">
                 <button
                   type="button"
                   onClick={() => setScheduleType('instant')}
                   className={`py-2 px-3 rounded-lg text-xs font-semibold transition-colors ${
                     scheduleType === 'instant'
-                      ? 'bg-white text-[#14110F] shadow-xs'
-                      : 'text-[#6B645E] hover:text-[#14110F]'
+                      ? 'bg-white text-[#0F172A] shadow-xs'
+                      : 'text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
                   Right now (~{selectedService?.slaMinutes ?? 45} min)
@@ -265,8 +265,8 @@ export function QuickBookModal() {
                   onClick={() => setScheduleType('scheduled')}
                   className={`py-2 px-3 rounded-lg text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5 ${
                     scheduleType === 'scheduled'
-                      ? 'bg-white text-[#14110F] shadow-xs'
-                      : 'text-[#6B645E] hover:text-[#14110F]'
+                      ? 'bg-white text-[#0F172A] shadow-xs'
+                      : 'text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
                   <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
@@ -278,7 +278,7 @@ export function QuickBookModal() {
             {scheduleType === 'scheduled' && (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="qb-date" className="block text-xs font-semibold text-[#14110F] mb-1">
+                  <label htmlFor="qb-date" className="block text-xs font-semibold text-[#0F172A] mb-1">
                     Date
                   </label>
                   <input
@@ -286,18 +286,18 @@ export function QuickBookModal() {
                     type="date"
                     value={preferredDate}
                     onChange={(e) => setPreferredDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                 </div>
                 <div>
-                  <label htmlFor="qb-slot" className="block text-xs font-semibold text-[#14110F] mb-1">
+                  <label htmlFor="qb-slot" className="block text-xs font-semibold text-[#0F172A] mb-1">
                     Time slot
                   </label>
                   <select
                     id="qb-slot"
                     value={preferredSlot}
                     onChange={(e) => setPreferredSlot(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     <option value="09:00">9:00 AM – 11:00 AM</option>
                     <option value="10:00">10:00 AM – 12:00 PM</option>
@@ -310,7 +310,7 @@ export function QuickBookModal() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="qb-name" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                <label htmlFor="qb-name" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                   Your Name
                 </label>
                 <input
@@ -319,11 +319,11 @@ export function QuickBookModal() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="e.g. Tariq Mahmud"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-white text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="qb-phone" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                <label htmlFor="qb-phone" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                   Mobile Number (BD)
                 </label>
                 <input
@@ -332,13 +332,13 @@ export function QuickBookModal() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="017XXXXXXXX"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-white text-sm tabular-nums"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm tabular-nums"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="qb-address" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+              <label htmlFor="qb-address" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                 House / Road / Flat (optional)
               </label>
               <input
@@ -347,12 +347,12 @@ export function QuickBookModal() {
                 value={addressLine}
                 onChange={(e) => setAddressLine(e.target.value)}
                 placeholder="e.g. House 22, Road 9/A, Flat 4B"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-white text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm"
               />
             </div>
 
             <div>
-              <label htmlFor="qb-notes" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+              <label htmlFor="qb-notes" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                 What needs fixing? (optional)
               </label>
               <textarea
@@ -361,12 +361,12 @@ export function QuickBookModal() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. 1.5 ton Gree split AC blowing warm air since morning"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-white text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm"
               />
             </div>
 
             {error && (
-              <p role="alert" className="text-xs font-medium text-[#D92D20]">
+              <p role="alert" className="text-xs font-medium text-[#DC2626]">
                 {error}
               </p>
             )}
@@ -375,14 +375,14 @@ export function QuickBookModal() {
               <button
                 type="button"
                 onClick={closeQuickBook}
-                className="px-4 py-2.5 rounded-full text-sm font-medium text-[#6B645E] hover:text-[#14110F]"
+                className="px-4 py-2.5 rounded-full text-sm font-medium text-[#475569] hover:text-[#0F172A]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors disabled:opacity-60"
+                className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors disabled:opacity-60"
               >
                 {submitting ? 'Booking...' : 'Confirm Booking'}
               </button>

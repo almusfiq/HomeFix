@@ -41,13 +41,13 @@ export function AdminLoginPage() {
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center px-4 py-14">
-      <div className="max-w-md w-full bg-[#14110F] text-white rounded-[24px] p-7 sm:p-8 shadow-2xl space-y-6">
+      <div className="max-w-md w-full bg-[#0F172A] text-white rounded-[24px] p-7 sm:p-8 shadow-2xl space-y-6">
         <div className="flex items-center gap-3">
-          <span className="w-11 h-11 rounded-2xl bg-[#F2542D] text-white flex items-center justify-center shrink-0">
+          <span className="w-11 h-11 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </span>
           <div>
-            <p className="text-[11px] font-semibold text-[#F5A524] tracking-wide">
+            <p className="text-[11px] font-semibold text-[#F59E0B] tracking-wide">
               HOMEFIX OPERATIONS CONTROL
             </p>
             <h1 className="text-xl font-bold">Admin Ops Sign In</h1>
@@ -96,7 +96,7 @@ export function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors disabled:opacity-60"
           >
             <Lock className="w-4 h-4" aria-hidden="true" />
             {submitting ? 'Verifying...' : 'Open Admin Ops Dashboard'}

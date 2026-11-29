@@ -25,14 +25,14 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF8F5]/92 backdrop-blur-md border-b border-[#E8E2DA]">
+    <header className="sticky top-0 z-40 bg-[#F8FAFC]/92 backdrop-blur-md border-b border-[#E2E8F0]">
       <div className="hf-container h-16 flex items-center justify-between gap-4">
         <Link
           to="/"
-          className="text-xl font-bold tracking-tight text-[#14110F] whitespace-nowrap shrink-0 flex items-center gap-2"
+          className="text-xl font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 flex items-center gap-2"
         >
           <span
-            className="inline-block w-2.5 h-2.5 rounded-sm bg-[#F2542D] rotate-45"
+            className="inline-block w-2.5 h-2.5 rounded-sm bg-[#2563EB] rotate-45"
             aria-hidden="true"
           />
           {t('brand')}
@@ -40,15 +40,15 @@ export function Navbar() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#6B645E]"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#475569]"
         >
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `whitespace-nowrap shrink-0 transition-colors hover:text-[#14110F] ${
-                  isActive ? 'text-[#14110F] font-semibold' : ''
+                `whitespace-nowrap shrink-0 transition-colors hover:text-[#0F172A] ${
+                  isActive ? 'text-[#0F172A] font-semibold' : ''
                 }`
               }
             >
@@ -62,15 +62,15 @@ export function Navbar() {
             type="button"
             onClick={toggleLang}
             aria-label={lang === 'en' ? 'Switch to Bangla' : 'Switch to English'}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#14110F] border border-[#E8E2DA] bg-white hover:border-[#14110F]/35 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#0F172A] border border-[#E2E8F0] bg-white hover:border-[#0F172A]/35 transition-colors whitespace-nowrap shrink-0"
           >
-            <Globe className="w-3.5 h-3.5 text-[#6B645E]" aria-hidden="true" />
+            <Globe className="w-3.5 h-3.5 text-[#475569]" aria-hidden="true" />
             {lang === 'en' ? 'বাংলা' : 'EN'}
           </button>
 
           <Link
             to="/join-technician"
-            className="hidden md:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold text-[#14110F] border border-[#E8E2DA] bg-white hover:border-[#14110F]/40 transition-colors whitespace-nowrap shrink-0"
+            className="hidden md:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold text-[#0F172A] border border-[#E2E8F0] bg-white hover:border-[#0F172A]/40 transition-colors whitespace-nowrap shrink-0"
           >
             {t('navJoin')}
           </Link>
@@ -79,7 +79,7 @@ export function Navbar() {
             <div className="hidden sm:flex items-center gap-2">
               <Link
                 to={`/dashboard/${user.role}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0"
               >
                 <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />
                 My Dashboard
@@ -89,7 +89,7 @@ export function Navbar() {
                 onClick={handleLogout}
                 aria-label="Sign out"
                 title="Sign out"
-                className="p-2 rounded-full border border-[#E8E2DA] bg-white text-[#6B645E] hover:text-[#D92D20]"
+                className="p-2 rounded-full border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#DC2626]"
               >
                 <LogOut className="w-3.5 h-3.5" />
               </button>
@@ -97,7 +97,7 @@ export function Navbar() {
           ) : (
             <Link
               to="/login"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0"
             >
               <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
               Login
@@ -109,7 +109,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-full border border-[#E8E2DA] bg-white text-[#14110F]"
+            className="lg:hidden p-2 rounded-full border border-[#E2E8F0] bg-white text-[#0F172A]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -117,7 +117,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#E8E2DA] bg-[#FAF8F5] px-4 py-4">
+        <div className="lg:hidden border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {navItems.map((item) => (
               <NavLink
@@ -127,8 +127,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `px-3 py-2.5 rounded-xl text-sm font-medium ${
                     isActive
-                      ? 'bg-[#F3E9DC] text-[#14110F] font-semibold'
-                      : 'text-[#6B645E] hover:bg-white hover:text-[#14110F]'
+                      ? 'bg-[#EEF2F7] text-[#0F172A] font-semibold'
+                      : 'text-[#475569] hover:bg-white hover:text-[#0F172A]'
                   }`
                 }
               >
@@ -136,20 +136,20 @@ export function Navbar() {
               </NavLink>
             ))}
 
-            <div className="pt-3 mt-2 border-t border-[#E8E2DA] flex flex-col gap-2">
+            <div className="pt-3 mt-2 border-t border-[#E2E8F0] flex flex-col gap-2">
               {user ? (
                 <>
                   <Link
                     to={`/dashboard/${user.role}`}
                     onClick={() => setMobileOpen(false)}
-                    className="w-full text-center px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#F2542D]"
+                    className="w-full text-center px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#2563EB]"
                   >
                     Open My Dashboard ({user.name})
                   </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full text-center px-4 py-2.5 rounded-full text-sm font-semibold text-[#D92D20] border border-[#E8E2DA] bg-white"
+                    className="w-full text-center px-4 py-2.5 rounded-full text-sm font-semibold text-[#DC2626] border border-[#E2E8F0] bg-white"
                   >
                     Sign Out
                   </button>
@@ -158,7 +158,7 @@ export function Navbar() {
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full text-center px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323]"
+                  className="w-full text-center px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8]"
                 >
                   Login / Create Account
                 </Link>
@@ -166,7 +166,7 @@ export function Navbar() {
               <Link
                 to="/join-technician"
                 onClick={() => setMobileOpen(false)}
-                className="w-full text-center px-4 py-2.5 rounded-full text-sm font-semibold text-[#14110F] border border-[#E8E2DA] bg-white"
+                className="w-full text-center px-4 py-2.5 rounded-full text-sm font-semibold text-[#0F172A] border border-[#E2E8F0] bg-white"
               >
                 {t('navJoin')}
               </Link>

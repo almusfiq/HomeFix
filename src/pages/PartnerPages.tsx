@@ -48,19 +48,19 @@ export function JoinTechnicianPage() {
   return (
     <div className="py-10 lg:py-14">
       <div className="hf-container max-w-3xl">
-        <p className="text-xs font-semibold text-[#F2542D] mb-2">FOR INDEPENDENT TECHNICIANS</p>
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#14110F]">Join HomeFix as a Technician</h1>
-        <p className="text-base text-[#6B645E] mt-2 leading-relaxed">
+        <p className="text-xs font-semibold text-[#2563EB] mb-2">FOR INDEPENDENT TECHNICIANS</p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">Join HomeFix as a Technician</h1>
+        <p className="text-base text-[#475569] mt-2 leading-relaxed">
           Receive direct bookings and instant nearby jobs in your chosen Dhaka neighborhoods with clear weekly payouts via bKash, Nagad, or bank transfer.
         </p>
 
-        <div className="mt-5 p-4 rounded-2xl bg-[#F3E9DC]/70 border border-[#E8E2DA] flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs sm:text-sm text-[#14110F] font-medium">
+        <div className="mt-5 p-4 rounded-2xl bg-[#EEF2F7]/70 border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs sm:text-sm text-[#0F172A] font-medium">
             Want to start receiving jobs right away with your own Technician Dashboard?
           </p>
           <Link
             to="/login?role=technician&mode=register"
-            className="px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] whitespace-nowrap"
+            className="px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] whitespace-nowrap"
           >
             Create Technician Account →
           </Link>
@@ -69,19 +69,19 @@ export function JoinTechnicianPage() {
         <div className="mt-8 hf-card p-6 sm:p-8">
           {submittedRef ? (
             <div className="py-6 text-center">
-              <div className="w-12 h-12 rounded-full bg-[#E6EFEA] text-[#0F5132] flex items-center justify-center mx-auto mb-4">
+              <div className="w-12 h-12 rounded-full bg-[#ECFDF5] text-[#047857] flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h2 className="text-xl font-bold text-[#14110F]">Application Received</h2>
-              <p className="text-sm text-[#6B645E] mt-2">
-                Your reference ID is <strong className="text-[#14110F] tabular-nums">{submittedRef}</strong>. Our Dhaka onboarding team will call you within 24–48 hours to complete NID and tool verification.
+              <h2 className="text-xl font-bold text-[#0F172A]">Application Received</h2>
+              <p className="text-sm text-[#475569] mt-2">
+                Your reference ID is <strong className="text-[#0F172A] tabular-nums">{submittedRef}</strong>. Our Dhaka onboarding team will call you within 24–48 hours to complete NID and tool verification.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="tech-name" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="tech-name" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Full Name (as on NID)
                   </label>
                   <input
@@ -90,11 +90,11 @@ export function JoinTechnicianPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Md. Rakibul Hasan"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm"
                   />
                 </div>
                 <div>
-                  <label htmlFor="tech-phone" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="tech-phone" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Mobile Number (BD)
                   </label>
                   <input
@@ -103,21 +103,21 @@ export function JoinTechnicianPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="017XXXXXXXX"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm tabular-nums"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="tech-service" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="tech-service" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Primary Specialty
                   </label>
                   <select
                     id="tech-service"
                     value={primaryService}
                     onChange={(e) => setPrimaryService(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     {services.map((s) => (
                       <option key={s.id} value={s.id}>{s.name}</option>
@@ -125,14 +125,14 @@ export function JoinTechnicianPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="tech-area" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="tech-area" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Primary Dhaka Area
                   </label>
                   <select
                     id="tech-area"
                     value={primaryArea}
                     onChange={(e) => setPrimaryArea(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     {areas.map((a) => (
                       <option key={a.id} value={a.id}>{a.name}</option>
@@ -143,7 +143,7 @@ export function JoinTechnicianPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="tech-exp" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="tech-exp" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Years of Experience
                   </label>
                   <input
@@ -153,11 +153,11 @@ export function JoinTechnicianPage() {
                     max={40}
                     value={experienceYears}
                     onChange={(e) => setExperienceYears(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm tabular-nums"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm tabular-nums"
                   />
                 </div>
                 <div>
-                  <label htmlFor="tech-nid" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="tech-nid" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Last 4 Digits of NID
                   </label>
                   <input
@@ -167,20 +167,20 @@ export function JoinTechnicianPage() {
                     value={nidLast4}
                     onChange={(e) => setNidLast4(e.target.value.replace(/\D/g, ''))}
                     placeholder="e.g. 4829"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm tabular-nums"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm tabular-nums"
                   />
                 </div>
               </div>
 
               {error && (
-                <p role="alert" className="text-xs font-medium text-[#D92D20]">
+                <p role="alert" className="text-xs font-medium text-[#DC2626]">
                   {error}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors"
+                className="px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors"
               >
                 Submit Technician Application
               </button>
@@ -235,28 +235,28 @@ export function RegisterShopPage() {
   return (
     <div className="py-10 lg:py-14">
       <div className="hf-container max-w-3xl">
-        <p className="text-xs font-semibold text-[#F2542D] mb-2">FOR REPAIR SHOPS & COMPANIES</p>
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#14110F]">Register Your Repair Shop</h1>
-        <p className="text-base text-[#6B645E] mt-2 leading-relaxed">
+        <p className="text-xs font-semibold text-[#2563EB] mb-2">FOR REPAIR SHOPS & COMPANIES</p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">Register Your Repair Shop</h1>
+        <p className="text-base text-[#475569] mt-2 leading-relaxed">
           List your Dhaka repair center, manage staff technicians from one Shop Dashboard, assign incoming bookings, and build verified neighborhood reviews.
         </p>
 
         <div className="mt-8 hf-card p-6 sm:p-8">
           {submittedRef ? (
             <div className="py-6 text-center">
-              <div className="w-12 h-12 rounded-full bg-[#E6EFEA] text-[#0F5132] flex items-center justify-center mx-auto mb-4">
+              <div className="w-12 h-12 rounded-full bg-[#ECFDF5] text-[#047857] flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h2 className="text-xl font-bold text-[#14110F]">Shop Registration Submitted</h2>
-              <p className="text-sm text-[#6B645E] mt-2">
-                Reference <strong className="text-[#14110F] tabular-nums">{submittedRef}</strong> is queued for trade license verification.
+              <h2 className="text-xl font-bold text-[#0F172A]">Shop Registration Submitted</h2>
+              <p className="text-sm text-[#475569] mt-2">
+                Reference <strong className="text-[#0F172A] tabular-nums">{submittedRef}</strong> is queued for trade license verification.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="shop-name" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="shop-name" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Shop / Company Name
                   </label>
                   <input
@@ -265,11 +265,11 @@ export function RegisterShopPage() {
                     value={shopName}
                     onChange={(e) => setShopName(e.target.value)}
                     placeholder="e.g. Uttara Cool Tech Care"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm"
                   />
                 </div>
                 <div>
-                  <label htmlFor="shop-owner" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="shop-owner" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Owner / Manager Name
                   </label>
                   <input
@@ -278,14 +278,14 @@ export function RegisterShopPage() {
                     value={ownerName}
                     onChange={(e) => setOwnerName(e.target.value)}
                     placeholder="e.g. Rezaul Karim"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="shop-phone" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="shop-phone" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Business Mobile (BD)
                   </label>
                   <input
@@ -294,18 +294,18 @@ export function RegisterShopPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="017XXXXXXXX"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm tabular-nums"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm tabular-nums"
                   />
                 </div>
                 <div>
-                  <label htmlFor="shop-area" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="shop-area" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Main Dhaka Location
                   </label>
                   <select
                     id="shop-area"
                     value={areaId}
                     onChange={(e) => setAreaId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     {areas.map((a) => (
                       <option key={a.id} value={a.id}>{a.name}</option>
@@ -316,7 +316,7 @@ export function RegisterShopPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="shop-staff" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="shop-staff" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Number of Staff Technicians
                   </label>
                   <input
@@ -326,11 +326,11 @@ export function RegisterShopPage() {
                     max={100}
                     value={staffCount}
                     onChange={(e) => setStaffCount(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm tabular-nums"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm tabular-nums"
                   />
                 </div>
                 <div>
-                  <label htmlFor="shop-license" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                  <label htmlFor="shop-license" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                     Trade License Number (DNCC/DSCC)
                   </label>
                   <input
@@ -339,20 +339,20 @@ export function RegisterShopPage() {
                     value={tradeLicense}
                     onChange={(e) => setTradeLicense(e.target.value)}
                     placeholder="e.g. TRAD/DNCC/045218/2025"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm"
                   />
                 </div>
               </div>
 
               {error && (
-                <p role="alert" className="text-xs font-medium text-[#D92D20]">
+                <p role="alert" className="text-xs font-medium text-[#DC2626]">
                   {error}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors"
+                className="px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors"
               >
                 Submit Shop Registration
               </button>
@@ -401,38 +401,38 @@ export function ClaimProfilePage() {
   return (
     <div className="py-10 lg:py-14">
       <div className="hf-container max-w-3xl">
-        <p className="text-xs font-semibold text-[#F2542D] mb-2">OWNERSHIP VERIFICATION</p>
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#14110F]">Claim Your Directory Profile</h1>
-        <p className="text-base text-[#6B645E] mt-2 leading-relaxed">
+        <p className="text-xs font-semibold text-[#2563EB] mb-2">OWNERSHIP VERIFICATION</p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">Claim Your Directory Profile</h1>
+        <p className="text-base text-[#475569] mt-2 leading-relaxed">
           Already listed in the HomeFix Dhaka directory? Claim your technician or repair shop profile to update services, pricing, photos, and receive direct bookings.
         </p>
 
         <div className="mt-8 hf-card p-6 sm:p-8">
           {claimedRef ? (
             <div className="py-6 text-center">
-              <div className="w-12 h-12 rounded-full bg-[#E6EFEA] text-[#0F5132] flex items-center justify-center mx-auto mb-4">
+              <div className="w-12 h-12 rounded-full bg-[#ECFDF5] text-[#047857] flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h2 className="text-xl font-bold text-[#14110F]">Ownership Verification Started</h2>
-              <p className="text-sm text-[#6B645E] mt-2">
-                Claim <strong className="text-[#14110F] tabular-nums">{claimedRef}</strong> has been logged. Our team will verify ownership via OTP call.
+              <h2 className="text-xl font-bold text-[#0F172A]">Ownership Verification Started</h2>
+              <p className="text-sm text-[#475569] mt-2">
+                Claim <strong className="text-[#0F172A] tabular-nums">{claimedRef}</strong> has been logged. Our team will verify ownership via OTP call.
               </p>
             </div>
           ) : (
             <form onSubmit={handleClaim} className="space-y-5">
               <div>
-                <label htmlFor="claim-search" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                <label htmlFor="claim-search" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                   Find your listing
                 </label>
                 <div className="relative">
-                  <Search className="w-4 h-4 text-[#6B645E] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                  <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
                   <input
                     id="claim-search"
                     type="search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Type technician or shop name..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   />
                 </div>
               </div>
@@ -443,8 +443,8 @@ export function ClaimProfilePage() {
                     key={item.id}
                     className={`flex items-center justify-between p-3.5 rounded-xl border cursor-pointer transition-colors ${
                       selectedId === item.id
-                        ? 'border-[#F2542D] bg-[#FAF8F5]'
-                        : 'border-[#E8E2DA] hover:border-[#14110F]/30'
+                        ? 'border-[#2563EB] bg-[#F8FAFC]'
+                        : 'border-[#E2E8F0] hover:border-[#0F172A]/30'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -454,20 +454,20 @@ export function ClaimProfilePage() {
                         value={item.id}
                         checked={selectedId === item.id}
                         onChange={() => setSelectedId(item.id)}
-                        className="accent-[#F2542D]"
+                        className="accent-[#2563EB]"
                       />
                       <div>
-                        <div className="text-sm font-semibold text-[#14110F]">{item.name}</div>
-                        <div className="text-xs text-[#6B645E]">{item.specialty}</div>
+                        <div className="text-sm font-semibold text-[#0F172A]">{item.name}</div>
+                        <div className="text-xs text-[#475569]">{item.specialty}</div>
                       </div>
                     </div>
-                    <span className="text-xs text-[#6B645E] capitalize">{item.kind}</span>
+                    <span className="text-xs text-[#475569] capitalize">{item.kind}</span>
                   </label>
                 ))}
               </div>
 
               <div>
-                <label htmlFor="claim-phone" className="block text-xs font-semibold text-[#14110F] mb-1.5">
+                <label htmlFor="claim-phone" className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                   Your Mobile Number for Verification
                 </label>
                 <input
@@ -476,19 +476,19 @@ export function ClaimProfilePage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="017XXXXXXXX"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] text-sm tabular-nums"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm tabular-nums"
                 />
               </div>
 
               {error && (
-                <p role="alert" className="text-xs font-medium text-[#D92D20]">
+                <p role="alert" className="text-xs font-medium text-[#DC2626]">
                   {error}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323] transition-colors"
+                className="px-7 py-3 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors"
               >
                 Request Profile Claim
               </button>

@@ -13,9 +13,9 @@ export function GuidesPage() {
     <div className="py-10 lg:py-14">
       <div className="hf-container">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold text-[#F2542D] mb-2">HOMEFIX EDITORIAL</p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#14110F]">Dhaka Fix Guides</h1>
-          <p className="text-sm sm:text-base text-[#6B645E] mt-2 leading-relaxed">
+          <p className="text-xs font-semibold text-[#2563EB] mb-2">HOMEFIX EDITORIAL</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">Dhaka Fix Guides</h1>
+          <p className="text-sm sm:text-base text-[#475569] mt-2 leading-relaxed">
             Practical troubleshooting checklists, seasonal AC & geyser advice, and energy-saving tips written by verified Dhaka specialists.
           </p>
         </div>
@@ -28,8 +28,8 @@ export function GuidesPage() {
               onClick={() => setSelected(cat)}
               className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
                 selected === cat
-                  ? 'bg-[#14110F] text-white'
-                  : 'bg-white border border-[#E8E2DA] text-[#6B645E] hover:text-[#14110F]'
+                  ? 'bg-[#0F172A] text-white'
+                  : 'bg-white border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               {cat}

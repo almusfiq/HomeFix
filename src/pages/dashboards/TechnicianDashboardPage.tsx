@@ -211,8 +211,8 @@ export function TechnicianDashboardPage() {
           }}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
             isOnline
-              ? 'bg-[#0F5132] text-white hover:bg-[#0B3D25]'
-              : 'bg-neutral-200 text-[#14110F] hover:bg-neutral-300'
+              ? 'bg-[#047857] text-white hover:bg-[#065F46]'
+              : 'bg-neutral-200 text-[#0F172A] hover:bg-neutral-300'
           }`}
         >
           <Power className="w-3.5 h-3.5" aria-hidden="true" />
@@ -223,18 +223,18 @@ export function TechnicianDashboardPage() {
       {/* 1. TODAY */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-[#E8E2DA] p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <span
                 className={`w-3.5 h-3.5 rounded-full ${
-                  isOnline ? 'bg-[#0F5132]' : 'bg-neutral-400'
+                  isOnline ? 'bg-[#047857]' : 'bg-neutral-400'
                 }`}
               />
               <div>
-                <h2 className="text-base font-bold text-[#14110F]">
+                <h2 className="text-base font-bold text-[#0F172A]">
                   {techProfile.name} · {techProfile.tier} Tier
                 </h2>
-                <p className="text-xs text-[#6B645E]">
+                <p className="text-xs text-[#475569]">
                   {techProfile.specialty} · Covering {myAreaIds.length} Dhaka areas
                 </p>
               </div>
@@ -246,7 +246,7 @@ export function TechnicianDashboardPage() {
                 pushToast(isOnline ? 'Switched to Offline' : 'Now Online for jobs');
               }}
               className={`px-5 py-2.5 rounded-full text-xs font-semibold ${
-                isOnline ? 'bg-[#0F5132] text-white' : 'bg-[#14110F] text-white'
+                isOnline ? 'bg-[#047857] text-white' : 'bg-[#0F172A] text-white'
               }`}
             >
               {isOnline ? 'Go Offline' : 'Go Online Now'}
@@ -258,7 +258,7 @@ export function TechnicianDashboardPage() {
               label="Available Balance"
               value={formatBdt(netBalance)}
               hint={`After ${platformSettings.commissionRate}% platform fee`}
-              accentClass="text-[#0F5132]"
+              accentClass="text-[#047857]"
               actionLabel="Withdraw →"
               onAction={() => {
                 setMoreSubTab('earnings');
@@ -269,7 +269,7 @@ export function TechnicianDashboardPage() {
               label="New Job Offers"
               value={myOffers.length}
               hint={myOffers.length > 0 ? 'Tap to accept or decline' : 'No waiting offers'}
-              accentClass={myOffers.length > 0 ? 'text-[#F2542D]' : 'text-[#14110F]'}
+              accentClass={myOffers.length > 0 ? 'text-[#2563EB]' : 'text-[#0F172A]'}
               actionLabel="Open queue →"
               onAction={() => setActiveTab('offers')}
             />
@@ -281,21 +281,21 @@ export function TechnicianDashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-bold text-[#14110F]">Active Jobs ({activeJobs.length})</h3>
+                <h3 className="text-sm font-bold text-[#0F172A]">Active Jobs ({activeJobs.length})</h3>
                 {activeJobs.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setActiveTab('active')}
-                    className="text-xs font-semibold text-[#0F5132] hover:underline"
+                    className="text-xs font-semibold text-[#047857] hover:underline"
                   >
                     Open Active Console →
                   </button>
                 )}
               </div>
               {activeJobs.length === 0 ? (
-                <p className="text-xs text-[#6B645E] py-4">
+                <p className="text-xs text-[#475569] py-4">
                   No active jobs right now. Check Job Requests to accept new work.
                 </p>
               ) : (
@@ -303,17 +303,17 @@ export function TechnicianDashboardPage() {
                   {activeJobs.map((job) => (
                     <div
                       key={job.id}
-                      className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex items-center justify-between gap-3"
+                      className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-bold tabular-nums">{job.id}</span>
                           <BookingStatusBadge status={job.status} />
                         </div>
-                        <p className="text-sm font-bold text-[#14110F] mt-1">
+                        <p className="text-sm font-bold text-[#0F172A] mt-1">
                           {servicesById[job.serviceId]?.name}
                         </p>
-                        <p className="text-xs text-[#6B645E]">
+                        <p className="text-xs text-[#475569]">
                           {job.customerName} · {areasById[job.address.areaId]?.name}
                         </p>
                       </div>
@@ -324,7 +324,7 @@ export function TechnicianDashboardPage() {
                           setJobSubTab('details');
                           setActiveTab('active');
                         }}
-                        className="px-4 py-2 rounded-full text-xs font-semibold bg-[#0F5132] text-white shrink-0"
+                        className="px-4 py-2 rounded-full text-xs font-semibold bg-[#047857] text-white shrink-0"
                       >
                         Open Job
                       </button>
@@ -334,19 +334,19 @@ export function TechnicianDashboardPage() {
               )}
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6">
-              <h3 className="text-sm font-bold text-[#14110F] mb-3">Recent Customer Reviews</h3>
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6">
+              <h3 className="text-sm font-bold text-[#0F172A] mb-3">Recent Customer Reviews</h3>
               <div className="space-y-3">
                 {myReviews.slice(0, 3).map((r) => (
-                  <div key={r.id} className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA]">
+                  <div key={r.id} className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[#14110F]">{r.customerName}</span>
-                      <span className="inline-flex items-center gap-1 font-bold text-[#14110F] tabular-nums">
-                        <Star className="w-3.5 h-3.5 fill-[#F5A524] text-[#F5A524]" />
+                      <span className="font-bold text-[#0F172A]">{r.customerName}</span>
+                      <span className="inline-flex items-center gap-1 font-bold text-[#0F172A] tabular-nums">
+                        <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
                         {r.rating.toFixed(1)}
                       </span>
                     </div>
-                    <p className="text-xs text-[#6B645E] mt-1">{r.comment}</p>
+                    <p className="text-xs text-[#475569] mt-1">{r.comment}</p>
                   </div>
                 ))}
               </div>
@@ -359,9 +359,9 @@ export function TechnicianDashboardPage() {
       {activeTab === 'offers' && (
         <div className="space-y-4">
           {myOffers.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-10 text-center">
-              <p className="text-sm font-bold text-[#14110F]">No pending job requests right now</p>
-              <p className="text-xs text-[#6B645E] mt-1">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-10 text-center">
+              <p className="text-sm font-bold text-[#0F172A]">No pending job requests right now</p>
+              <p className="text-xs text-[#475569] mt-1">
                 Keep your status Online to receive nearby Dhaka repair requests.
               </p>
             </div>
@@ -378,11 +378,11 @@ export function TechnicianDashboardPage() {
                 return (
                   <div
                     key={offer.id}
-                    className="bg-white rounded-2xl border-2 border-[#0F5132]/30 p-6 flex flex-col justify-between gap-4"
+                    className="bg-white rounded-2xl border-2 border-[#047857]/30 p-6 flex flex-col justify-between gap-4"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#6B645E] tabular-nums">
+                        <span className="text-xs font-bold text-[#475569] tabular-nums">
                           {offer.bookingId}
                         </span>
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold tabular-nums">
@@ -390,29 +390,29 @@ export function TechnicianDashboardPage() {
                           {secsLeft > 0 ? `${secsLeft}s left` : 'Extended'}
                         </span>
                       </div>
-                      <h3 className="text-lg font-bold text-[#14110F] mt-2">
+                      <h3 className="text-lg font-bold text-[#0F172A] mt-2">
                         {svc?.name ?? offer.serviceId}
                       </h3>
-                      <p className="text-xs text-[#6B645E] mt-1">
+                      <p className="text-xs text-[#475569] mt-1">
                         {booking?.problem ?? 'Customer requested home repair visit.'}
                       </p>
 
-                      <div className="grid grid-cols-3 gap-2 mt-4 p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs tabular-nums">
+                      <div className="grid grid-cols-3 gap-2 mt-4 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs tabular-nums">
                         <div>
-                          <span className="text-[#6B645E] block">Area</span>
+                          <span className="text-[#475569] block">Area</span>
                           <strong>{area?.name ?? offer.areaId}</strong>
                         </div>
                         <div>
-                          <span className="text-[#6B645E] block">Distance</span>
+                          <span className="text-[#475569] block">Distance</span>
                           <strong>{offer.distanceKm} km</strong>
                         </div>
                         <div>
-                          <span className="text-[#6B645E] block">Visit Fee</span>
-                          <strong className="text-[#0F5132]">{formatBdt(offer.visitFee)}</strong>
+                          <span className="text-[#475569] block">Visit Fee</span>
+                          <strong className="text-[#047857]">{formatBdt(offer.visitFee)}</strong>
                         </div>
                       </div>
 
-                      <p className="mt-3 text-[11px] text-[#6B645E] flex items-center gap-1.5">
+                      <p className="mt-3 text-[11px] text-[#475569] flex items-center gap-1.5">
                         <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         Customer phone & exact flat appear after you accept
                       </p>
@@ -425,7 +425,7 @@ export function TechnicianDashboardPage() {
                           declineOffer(offer.id);
                           pushToast(`Declined ${offer.bookingId}`);
                         }}
-                        className="py-3 rounded-full text-sm font-semibold border border-[#E8E2DA] text-[#6B645E] hover:text-[#14110F]"
+                        className="py-3 rounded-full text-sm font-semibold border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]"
                       >
                         Decline
                       </button>
@@ -438,7 +438,7 @@ export function TechnicianDashboardPage() {
                           setActiveTab('active');
                           pushToast(`Accepted ${offer.bookingId}!`, 'success');
                         }}
-                        className="py-3 rounded-full text-sm font-semibold bg-[#0F5132] text-white hover:bg-[#0B3D25]"
+                        className="py-3 rounded-full text-sm font-semibold bg-[#047857] text-white hover:bg-[#065F46]"
                       >
                         Accept Job
                       </button>
@@ -455,17 +455,17 @@ export function TechnicianDashboardPage() {
       {activeTab === 'active' && (
         <div className="space-y-5">
           {selectedJob ? (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-5">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5">
               {/* Top Job Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E8E2DA]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#6B645E] tabular-nums">
+                    <span className="text-xs font-bold text-[#475569] tabular-nums">
                       {selectedJob.id}
                     </span>
                     <BookingStatusBadge status={selectedJob.status} />
                   </div>
-                  <h2 className="text-lg font-bold text-[#14110F] mt-1">
+                  <h2 className="text-lg font-bold text-[#0F172A] mt-1">
                     {servicesById[selectedJob.serviceId]?.name} · {selectedJob.applianceLabel}
                   </h2>
                 </div>
@@ -474,7 +474,7 @@ export function TechnicianDashboardPage() {
                     value={selectedJob.id}
                     aria-label="Switch active job"
                     onChange={(e) => setSelectedJobId(e.target.value)}
-                    className="px-3.5 py-2 rounded-full border border-[#E8E2DA] bg-[#FAF8F5] text-xs font-semibold"
+                    className="px-3.5 py-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold"
                   >
                     {activeJobs.map((j) => (
                       <option key={j.id} value={j.id}>
@@ -488,11 +488,11 @@ export function TechnicianDashboardPage() {
               <BookingProgressBar status={selectedJob.status} />
 
               {/* Single Clear Next Step Box */}
-              <div className="rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] p-4 space-y-3">
-                <p className="text-xs font-bold text-[#14110F]">Current Step</p>
+              <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-3">
+                <p className="text-xs font-bold text-[#0F172A]">Current Step</p>
                 {['QUOTE_APPROVED', 'IN_PROGRESS'].includes(selectedJob.status) && (
                   <div>
-                    <label htmlFor="tech-otp" className="block text-xs text-[#6B645E] mb-1">
+                    <label htmlFor="tech-otp" className="block text-xs text-[#475569] mb-1">
                       {selectedJob.status === 'QUOTE_APPROVED'
                         ? `Ask customer for 4-digit Start OTP (Demo: ${selectedJob.otpStart})`
                         : `Ask customer for 4-digit Finish OTP (Demo: ${selectedJob.otpEnd})`}
@@ -503,10 +503,10 @@ export function TechnicianDashboardPage() {
                       value={otpInput}
                       onChange={(e) => setOtpInput(e.target.value)}
                       placeholder="4-digit OTP"
-                      className="w-full sm:w-56 px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-white text-sm font-bold tracking-widest tabular-nums"
+                      className="w-full sm:w-56 px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold tracking-widest tabular-nums"
                     />
                     {otpError && (
-                      <p role="alert" className="text-xs text-[#D92D20] mt-1 font-medium">
+                      <p role="alert" className="text-xs text-[#DC2626] mt-1 font-medium">
                         {otpError}
                       </p>
                     )}
@@ -518,7 +518,7 @@ export function TechnicianDashboardPage() {
                     <button
                       type="button"
                       onClick={() => handleAdvance('EN_ROUTE')}
-                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#0F5132] text-white"
+                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#047857] text-white"
                     >
                       1. I’m On My Way
                     </button>
@@ -527,7 +527,7 @@ export function TechnicianDashboardPage() {
                     <button
                       type="button"
                       onClick={() => handleAdvance('ARRIVED')}
-                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#0F5132] text-white"
+                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#047857] text-white"
                     >
                       2. I’ve Arrived
                     </button>
@@ -536,7 +536,7 @@ export function TechnicianDashboardPage() {
                     <button
                       type="button"
                       onClick={() => handleAdvance('DIAGNOSING')}
-                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#0F5132] text-white"
+                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#047857] text-white"
                     >
                       3. Start Checkup / Diagnosis
                     </button>
@@ -545,7 +545,7 @@ export function TechnicianDashboardPage() {
                     <button
                       type="button"
                       onClick={() => setJobSubTab('quote')}
-                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#F2542D] text-white"
+                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#2563EB] text-white"
                     >
                       4. Build & Send Price Quote →
                     </button>
@@ -559,7 +559,7 @@ export function TechnicianDashboardPage() {
                     <button
                       type="button"
                       onClick={() => handleAdvance('IN_PROGRESS', 'start')}
-                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#0F5132] text-white"
+                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#047857] text-white"
                     >
                       Verify Start OTP & Begin Repair
                     </button>
@@ -568,7 +568,7 @@ export function TechnicianDashboardPage() {
                     <button
                       type="button"
                       onClick={() => handleAdvance('COMPLETED', 'end')}
-                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#F2542D] text-white"
+                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#2563EB] text-white"
                     >
                       Verify Finish OTP & Complete Job
                     </button>
@@ -588,19 +588,19 @@ export function TechnicianDashboardPage() {
 
               {jobSubTab === 'details' && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs">
                     <div>
-                      <span className="text-[#6B645E] block">Customer</span>
-                      <strong className="text-sm text-[#14110F]">{selectedJob.customerName}</strong>
-                      <p className="text-[#0F5132] font-semibold tabular-nums mt-0.5">
+                      <span className="text-[#475569] block">Customer</span>
+                      <strong className="text-sm text-[#0F172A]">{selectedJob.customerName}</strong>
+                      <p className="text-[#047857] font-semibold tabular-nums mt-0.5">
                         {selectedJob.customerPhone}
                       </p>
                     </div>
                     <div>
-                      <span className="text-[#6B645E] block">Exact Address</span>
-                      <strong className="text-[#14110F]">{selectedJob.address.line}</strong>
+                      <span className="text-[#475569] block">Exact Address</span>
+                      <strong className="text-[#0F172A]">{selectedJob.address.line}</strong>
                       {selectedJob.address.notes && (
-                        <p className="text-[#6B645E] mt-0.5">{selectedJob.address.notes}</p>
+                        <p className="text-[#475569] mt-0.5">{selectedJob.address.notes}</p>
                       )}
                     </div>
                   </div>
@@ -618,7 +618,7 @@ export function TechnicianDashboardPage() {
               {jobSubTab === 'quote' && (
                 <form onSubmit={handleSendQuote} className="max-w-lg space-y-4">
                   <div>
-                    <label htmlFor="q-labor" className="block text-xs font-semibold text-[#6B645E] mb-1">
+                    <label htmlFor="q-labor" className="block text-xs font-semibold text-[#475569] mb-1">
                       Labor Charge (BDT ৳)
                     </label>
                     <input
@@ -627,12 +627,12 @@ export function TechnicianDashboardPage() {
                       min={0}
                       value={quoteLabor}
                       onChange={(e) => setQuoteLabor(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold text-[#6B645E]">Spare Parts (optional)</p>
+                    <p className="text-xs font-semibold text-[#475569]">Spare Parts (optional)</p>
                     <div className="flex gap-2">
                       <input
                         type="text"
@@ -640,7 +640,7 @@ export function TechnicianDashboardPage() {
                         onChange={(e) => setPartName(e.target.value)}
                         placeholder="Part name"
                         aria-label="Part name"
-                        className="flex-1 px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-xs"
+                        className="flex-1 px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs"
                       />
                       <input
                         type="number"
@@ -648,7 +648,7 @@ export function TechnicianDashboardPage() {
                         onChange={(e) => setPartPrice(e.target.value)}
                         placeholder="৳"
                         aria-label="Part price"
-                        className="w-24 px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-xs tabular-nums"
+                        className="w-24 px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs tabular-nums"
                       />
                       <button
                         type="button"
@@ -668,7 +668,7 @@ export function TechnicianDashboardPage() {
                           setPartPrice('');
                         }}
                         aria-label="Add part to quote"
-                        className="p-2 rounded-xl bg-[#14110F] text-white"
+                        className="p-2 rounded-xl bg-[#0F172A] text-white"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -676,7 +676,7 @@ export function TechnicianDashboardPage() {
                     {quoteParts.map((p) => (
                       <div
                         key={p.id}
-                        className="flex justify-between text-xs px-3 py-2 bg-[#FAF8F5] rounded-lg tabular-nums"
+                        className="flex justify-between text-xs px-3 py-2 bg-[#F8FAFC] rounded-lg tabular-nums"
                       >
                         <span>{p.label}</span>
                         <strong>{formatBdt(p.unitPrice)}</strong>
@@ -686,7 +686,7 @@ export function TechnicianDashboardPage() {
 
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-full text-xs font-semibold bg-[#F2542D] text-white hover:bg-[#D94323]"
+                    className="px-6 py-2.5 rounded-full text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
                   >
                     Send Quote to Customer
                   </button>
@@ -695,17 +695,17 @@ export function TechnicianDashboardPage() {
 
               {jobSubTab === 'chat' && (
                 <div className="max-w-lg space-y-3">
-                  <div className="bg-[#FAF8F5] rounded-xl border border-[#E8E2DA] p-3 space-y-2 h-56 overflow-y-auto">
+                  <div className="bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] p-3 space-y-2 h-56 overflow-y-auto">
                     {selectedJob.messages.length === 0 ? (
-                      <p className="text-xs text-[#6B645E]">No messages yet.</p>
+                      <p className="text-xs text-[#475569]">No messages yet.</p>
                     ) : (
                       selectedJob.messages.map((m) => (
                         <div
                           key={m.id}
                           className={`p-2.5 rounded-lg text-xs ${
                             m.senderRole === 'technician'
-                              ? 'bg-[#0F5132] text-white ml-8'
-                              : 'bg-white border border-[#E8E2DA] mr-8'
+                              ? 'bg-[#047857] text-white ml-8'
+                              : 'bg-white border border-[#E2E8F0] mr-8'
                           }`}
                         >
                           <p className="text-[10px] opacity-75 font-semibold">{m.senderName}</p>
@@ -734,12 +734,12 @@ export function TechnicianDashboardPage() {
                       value={chatText}
                       onChange={(e) => setChatText(e.target.value)}
                       placeholder="Update customer on ETA or parts..."
-                      className="flex-1 px-3.5 py-2 rounded-full border border-[#E8E2DA] text-xs"
+                      className="flex-1 px-3.5 py-2 rounded-full border border-[#E2E8F0] text-xs"
                     />
                     <button
                       type="submit"
                       aria-label="Send message to customer"
-                      className="p-2.5 rounded-full bg-[#0F5132] text-white"
+                      className="p-2.5 rounded-full bg-[#047857] text-white"
                     >
                       <Send className="w-3.5 h-3.5" />
                     </button>
@@ -748,8 +748,8 @@ export function TechnicianDashboardPage() {
               )}
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-10 text-center">
-              <p className="text-sm text-[#6B645E]">Accept a job request to manage it here.</p>
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-10 text-center">
+              <p className="text-sm text-[#475569]">Accept a job request to manage it here.</p>
             </div>
           )}
         </div>
@@ -786,12 +786,12 @@ export function TechnicianDashboardPage() {
                   });
                   pushToast(`Withdrawal of ${formatBdt(amt)} requested`, 'success');
                 }}
-                className="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4"
+                className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4"
               >
-                <h2 className="text-base font-bold text-[#14110F]">Withdraw Earnings</h2>
-                <p className="text-xs text-[#6B645E]">
+                <h2 className="text-base font-bold text-[#0F172A]">Withdraw Earnings</h2>
+                <p className="text-xs text-[#475569]">
                   Available balance:{' '}
-                  <strong className="text-[#0F5132] tabular-nums">{formatBdt(netBalance)}</strong>
+                  <strong className="text-[#047857] tabular-nums">{formatBdt(netBalance)}</strong>
                 </p>
                 <div>
                   <label htmlFor="po-amt" className="block text-xs font-semibold mb-1">
@@ -803,7 +803,7 @@ export function TechnicianDashboardPage() {
                     min={500}
                     value={payoutAmount}
                     onChange={(e) => setPayoutAmount(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
                   />
                 </div>
                 <div>
@@ -814,7 +814,7 @@ export function TechnicianDashboardPage() {
                     id="po-method"
                     value={payoutMethod}
                     onChange={(e) => setPayoutMethod(e.target.value as 'bkash' | 'nagad' | 'bank')}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                   >
                     <option value="bkash">bKash Personal/Agent</option>
                     <option value="nagad">Nagad</option>
@@ -830,35 +830,35 @@ export function TechnicianDashboardPage() {
                     type="text"
                     value={payoutAccount}
                     onChange={(e) => setPayoutAccount(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-full text-xs font-semibold bg-[#0F5132] text-white"
+                  className="w-full py-2.5 rounded-full text-xs font-semibold bg-[#047857] text-white"
                 >
                   Request Withdrawal
                 </button>
               </form>
 
-              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2DA] p-6">
-                <h2 className="text-base font-bold text-[#14110F] mb-4">Payout History</h2>
-                <div className="divide-y divide-[#E8E2DA]">
+              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6">
+                <h2 className="text-base font-bold text-[#0F172A] mb-4">Payout History</h2>
+                <div className="divide-y divide-[#E2E8F0]">
                   {myPayouts.map((p) => (
                     <div key={p.id} className="py-3.5 flex items-center justify-between gap-3 text-xs">
                       <div>
-                        <p className="font-bold text-[#14110F]">
+                        <p className="font-bold text-[#0F172A]">
                           {p.id} · {p.period}
                         </p>
-                        <p className="text-[#6B645E] uppercase">
+                        <p className="text-[#475569] uppercase">
                           {p.method} · {p.accountMask}
                         </p>
                       </div>
                       <div className="text-right tabular-nums">
-                        <p className="font-bold text-sm text-[#14110F]">{formatBdt(p.amount)}</p>
+                        <p className="font-bold text-sm text-[#0F172A]">{formatBdt(p.amount)}</p>
                         <span
                           className={`text-[11px] font-semibold capitalize ${
-                            p.status === 'paid' ? 'text-[#0F5132]' : 'text-amber-700'
+                            p.status === 'paid' ? 'text-[#047857]' : 'text-amber-700'
                           }`}
                         >
                           {p.status}
@@ -872,9 +872,9 @@ export function TechnicianDashboardPage() {
           )}
 
           {moreSubTab === 'schedule' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6">
-              <h2 className="text-base font-bold text-[#14110F] mb-4">Job Schedule & History</h2>
-              <div className="divide-y divide-[#E8E2DA]">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6">
+              <h2 className="text-base font-bold text-[#0F172A] mb-4">Job Schedule & History</h2>
+              <div className="divide-y divide-[#E2E8F0]">
                 {myBookings.map((b) => (
                   <div
                     key={b.id}
@@ -885,10 +885,10 @@ export function TechnicianDashboardPage() {
                         <span className="text-xs font-bold tabular-nums">{b.id}</span>
                         <BookingStatusBadge status={b.status} />
                       </div>
-                      <p className="text-sm font-bold text-[#14110F] mt-1">
+                      <p className="text-sm font-bold text-[#0F172A] mt-1">
                         {servicesById[b.serviceId]?.name} · {b.customerName}
                       </p>
-                      <p className="text-xs text-[#6B645E] tabular-nums">
+                      <p className="text-xs text-[#475569] tabular-nums">
                         {new Date(b.scheduledAt).toLocaleString('en-GB', {
                           dateStyle: 'medium',
                           timeStyle: 'short',
@@ -913,8 +913,8 @@ export function TechnicianDashboardPage() {
 
           {moreSubTab === 'setup' && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
-                <h2 className="text-base font-bold text-[#14110F]">Your Service Rates</h2>
+              <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
+                <h2 className="text-base font-bold text-[#0F172A]">Your Service Rates</h2>
                 <div className="space-y-3">
                   {techProfile.serviceIds.map((svcId) => {
                     const svc = servicesById[svcId];
@@ -926,11 +926,11 @@ export function TechnicianDashboardPage() {
                     return (
                       <div
                         key={svcId}
-                        className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex items-center justify-between gap-3"
+                        className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3"
                       >
                         <div>
-                          <p className="text-xs font-bold text-[#14110F]">{svc.name}</p>
-                          <p className="text-[11px] text-[#6B645E] tabular-nums">
+                          <p className="text-xs font-bold text-[#0F172A]">{svc.name}</p>
+                          <p className="text-[11px] text-[#475569] tabular-nums">
                             Allowed: {formatBdt(svc.minPrice)} – {formatBdt(svc.maxPrice)}
                           </p>
                         </div>
@@ -947,7 +947,7 @@ export function TechnicianDashboardPage() {
                             );
                             updateTechPriceOverride(techProfile.id, svcId, val);
                           }}
-                          className="w-28 px-3 py-1.5 rounded-lg border border-[#E8E2DA] bg-white text-xs font-bold text-right tabular-nums"
+                          className="w-28 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-bold text-right tabular-nums"
                         />
                       </div>
                     );
@@ -956,9 +956,9 @@ export function TechnicianDashboardPage() {
               </div>
 
               <div className="space-y-5">
-                <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6">
-                  <h2 className="text-base font-bold text-[#14110F] mb-3 flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-[#0F5132]" aria-hidden="true" />
+                <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6">
+                  <h2 className="text-base font-bold text-[#0F172A] mb-3 flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-[#047857]" aria-hidden="true" />
                     Dhaka Areas You Serve ({myAreaIds.length})
                   </h2>
                   <div className="flex flex-wrap gap-2">
@@ -976,8 +976,8 @@ export function TechnicianDashboardPage() {
                           }}
                           className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                             selected
-                              ? 'bg-[#0F5132] text-white border-[#0F5132]'
-                              : 'bg-[#FAF8F5] text-[#6B645E] border-[#E8E2DA]'
+                              ? 'bg-[#047857] text-white border-[#047857]'
+                              : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]'
                           }`}
                         >
                           {area.name}
@@ -987,12 +987,12 @@ export function TechnicianDashboardPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-2.5">
-                  <h2 className="text-base font-bold text-[#14110F] flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#0F5132]" aria-hidden="true" />
+                <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-2.5">
+                  <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#047857]" aria-hidden="true" />
                     Verification & Badges
                   </h2>
-                  <p className="text-xs text-[#0F5132] font-semibold flex items-center gap-1.5">
+                  <p className="text-xs text-[#047857] font-semibold flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                     NID Verified · Police Cleared · Skill Tested
                   </p>
@@ -1000,9 +1000,9 @@ export function TechnicianDashboardPage() {
                     {techProfile.badges.map((badge) => (
                       <span
                         key={badge}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F3E9DC] text-xs font-semibold text-[#14110F]"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF2F7] text-xs font-semibold text-[#0F172A]"
                       >
-                        <Award className="w-3.5 h-3.5 text-[#F2542D]" aria-hidden="true" />
+                        <Award className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
                         {badge}
                       </span>
                     ))}

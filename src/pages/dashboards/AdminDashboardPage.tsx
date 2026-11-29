@@ -293,7 +293,7 @@ export function AdminDashboardPage() {
             resetDemoData();
             pushToast('Demo data reset');
           }}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E8E2DA] bg-white text-[#14110F] hover:border-[#14110F]/40 whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A]/40 whitespace-nowrap"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Reset Demo
@@ -305,7 +305,7 @@ export function AdminDashboardPage() {
         <div className="space-y-6">
           {escalatedBookings.length > 0 && (
             <div className="bg-red-50 border border-red-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#D92D20] font-semibold">
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#DC2626] font-semibold">
                 <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
                   {escalatedBookings.length} booking(s) are waiting for a technician assignment.
@@ -314,7 +314,7 @@ export function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('dispatch')}
-                className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#D92D20] text-white"
+                className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#DC2626] text-white"
               >
                 Assign Now →
               </button>
@@ -331,13 +331,13 @@ export function AdminDashboardPage() {
               label="Platform Commission"
               value={formatBdt(commissionEarned)}
               hint={`Rate: ${platformSettings.commissionRate}%`}
-              accentClass="text-[#0F5132]"
+              accentClass="text-[#047857]"
             />
             <StatCard
               label="Active Bookings"
               value={activeBookings.length}
               hint={`${escalatedBookings.length} unassigned`}
-              accentClass={escalatedBookings.length > 0 ? 'text-[#F2542D]' : 'text-[#14110F]'}
+              accentClass={escalatedBookings.length > 0 ? 'text-[#2563EB]' : 'text-[#0F172A]'}
               actionLabel="Live map →"
               onAction={() => setActiveTab('dispatch')}
             />
@@ -351,9 +351,9 @@ export function AdminDashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2DA] p-6">
-              <h2 className="text-sm font-bold text-[#14110F] mb-4 flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-[#F2542D]" aria-hidden="true" />
+            <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6">
+              <h2 className="text-sm font-bold text-[#0F172A] mb-4 flex items-center gap-2">
+                <BarChart3 className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
                 Top Dhaka Areas by Bookings
               </h2>
               <div className="space-y-3">
@@ -363,12 +363,12 @@ export function AdminDashboardPage() {
                   return (
                     <div key={row.areaId} className="space-y-1">
                       <div className="flex justify-between text-xs">
-                        <span className="font-semibold text-[#14110F]">{row.name}</span>
-                        <span className="text-[#6B645E] tabular-nums">{row.count} bookings</span>
+                        <span className="font-semibold text-[#0F172A]">{row.name}</span>
+                        <span className="text-[#475569] tabular-nums">{row.count} bookings</span>
                       </div>
-                      <div className="h-2.5 rounded-full bg-[#FAF8F5] border border-[#E8E2DA] overflow-hidden">
+                      <div className="h-2.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#F2542D]"
+                          className="h-full rounded-full bg-[#2563EB]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -378,17 +378,17 @@ export function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2DA] p-6">
-              <h2 className="text-sm font-bold text-[#14110F] mb-3">Recent Operations Activity</h2>
+            <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6">
+              <h2 className="text-sm font-bold text-[#0F172A] mb-3">Recent Operations Activity</h2>
               <div className="space-y-3">
                 {auditLogs.slice(0, 5).map((log) => (
                   <div
                     key={log.id}
-                    className="pb-2.5 border-b border-[#E8E2DA] last:border-0 last:pb-0 text-xs"
+                    className="pb-2.5 border-b border-[#E2E8F0] last:border-0 last:pb-0 text-xs"
                   >
-                    <p className="font-bold text-[#14110F]">{log.target}</p>
-                    <p className="text-[#6B645E] mt-0.5">{log.detail}</p>
-                    <p className="text-[11px] text-[#6B645E] mt-0.5 tabular-nums">
+                    <p className="font-bold text-[#0F172A]">{log.target}</p>
+                    <p className="text-[#475569] mt-0.5">{log.detail}</p>
+                    <p className="text-[11px] text-[#475569] mt-0.5 tabular-nums">
                       {log.actorName} ·{' '}
                       {new Date(log.at).toLocaleTimeString('en-GB', {
                         hour: '2-digit',
@@ -406,18 +406,18 @@ export function AdminDashboardPage() {
       {/* 2. LIVE DISPATCH */}
       {activeTab === 'dispatch' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-[#E8E2DA] p-5 space-y-3">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-[#14110F] flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#F2542D]" aria-hidden="true" />
+                <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
                   Dhaka Dispatch Map
                 </h2>
-                <p className="text-xs text-[#6B645E]">
+                <p className="text-xs text-[#475569]">
                   Green = Online Techs · Slate = Shops · Orange = Active Jobs · Red = Needs Assign
                 </p>
               </div>
-              <span className="text-xs font-semibold text-[#14110F] tabular-nums">
+              <span className="text-xs font-semibold text-[#0F172A] tabular-nums">
                 Radius: {platformSettings.searchRadiusKm} km · Timeout: {platformSettings.offerTimeoutSec}s
               </span>
             </div>
@@ -431,12 +431,12 @@ export function AdminDashboardPage() {
             />
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-4">
-            <h3 className="text-base font-bold text-[#14110F]">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
+            <h3 className="text-base font-bold text-[#0F172A]">
               Waiting for Manual Assignment ({escalatedBookings.length})
             </h3>
             {escalatedBookings.length === 0 ? (
-              <p className="text-xs text-[#0F5132] font-semibold">
+              <p className="text-xs text-[#047857] font-semibold">
                 Every active booking currently has an assigned technician.
               </p>
             ) : (
@@ -444,17 +444,17 @@ export function AdminDashboardPage() {
                 {escalatedBookings.map((b) => (
                   <div
                     key={b.id}
-                    className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                    className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col lg:flex-row lg:items-center justify-between gap-4"
                   >
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold tabular-nums">{b.id}</span>
                         <BookingStatusBadge status={b.status} />
                       </div>
-                      <p className="text-sm font-bold text-[#14110F] mt-1">
+                      <p className="text-sm font-bold text-[#0F172A] mt-1">
                         {servicesById[b.serviceId]?.name} · {areasById[b.address.areaId]?.name}
                       </p>
-                      <p className="text-xs text-[#6B645E]">
+                      <p className="text-xs text-[#475569]">
                         {b.customerName} ({b.customerPhone}) — {b.problem}
                       </p>
                     </div>
@@ -465,7 +465,7 @@ export function AdminDashboardPage() {
                         onChange={(e) =>
                           setAssignTechByBooking((prev) => ({ ...prev, [b.id]: e.target.value }))
                         }
-                        className="px-3 py-2 rounded-full border border-[#E8E2DA] bg-white text-xs font-semibold"
+                        className="px-3 py-2 rounded-full border border-[#E2E8F0] bg-white text-xs font-semibold"
                       >
                         {TECHNICIANS.map((t) => (
                           <option key={t.id} value={t.id}>
@@ -476,7 +476,7 @@ export function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => handleManualAssign(b.id)}
-                        className="px-4 py-2 rounded-full text-xs font-semibold bg-[#F2542D] text-white hover:bg-[#D94323]"
+                        className="px-4 py-2 rounded-full text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
                       >
                         Assign Tech
                       </button>
@@ -503,21 +503,21 @@ export function AdminDashboardPage() {
           />
 
           {bookingsSubTab === 'all' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] overflow-hidden">
-              <div className="p-4 border-b border-[#E8E2DA] flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
+              <div className="p-4 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
                 <input
                   type="search"
                   value={bookingSearch}
                   onChange={(e) => setBookingSearch(e.target.value)}
                   placeholder="Search ID, customer, service, or area..."
                   aria-label="Search bookings"
-                  className="w-full sm:w-80 px-3.5 py-2 rounded-full border border-[#E8E2DA] bg-[#FAF8F5] text-xs"
+                  className="w-full sm:w-80 px-3.5 py-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-xs"
                 />
                 <select
                   value={bookingStatusFilter}
                   aria-label="Filter bookings by status"
                   onChange={(e) => setBookingStatusFilter(e.target.value as 'all' | BookingStatus)}
-                  className="px-3.5 py-2 rounded-full border border-[#E8E2DA] bg-[#FAF8F5] text-xs font-semibold"
+                  className="px-3.5 py-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold"
                 >
                   <option value="all">All Statuses ({bookings.length})</option>
                   <option value="SEARCHING">Searching</option>
@@ -532,7 +532,7 @@ export function AdminDashboardPage() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#FAF8F5] text-[#6B645E] border-b border-[#E8E2DA]">
+                  <thead className="bg-[#F8FAFC] text-[#475569] border-b border-[#E2E8F0]">
                     <tr>
                       <th className="py-3 px-4 font-semibold">ID</th>
                       <th className="py-3 px-4 font-semibold">Customer & Area</th>
@@ -543,13 +543,13 @@ export function AdminDashboardPage() {
                       <th className="py-3 px-4 font-semibold text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E8E2DA]">
+                  <tbody className="divide-y divide-[#E2E8F0]">
                     {filteredBookings.map((b) => (
-                      <tr key={b.id} className="hover:bg-[#FAF8F5]/60">
+                      <tr key={b.id} className="hover:bg-[#F8FAFC]/60">
                         <td className="py-3 px-4 font-bold tabular-nums">{b.id}</td>
                         <td className="py-3 px-4">
-                          <p className="font-semibold text-[#14110F]">{b.customerName}</p>
-                          <p className="text-[#6B645E]">{areasById[b.address.areaId]?.name}</p>
+                          <p className="font-semibold text-[#0F172A]">{b.customerName}</p>
+                          <p className="text-[#475569]">{areasById[b.address.areaId]?.name}</p>
                         </td>
                         <td className="py-3 px-4">{servicesById[b.serviceId]?.name}</td>
                         <td className="py-3 px-4">
@@ -569,7 +569,7 @@ export function AdminDashboardPage() {
                                 cancelBooking(b.id, adminName, 'Cancelled by Admin Ops');
                                 pushToast(`Cancelled ${b.id}`);
                               }}
-                              className="text-[#D92D20] font-semibold hover:underline"
+                              className="text-[#DC2626] font-semibold hover:underline"
                             >
                               Cancel
                             </button>
@@ -584,29 +584,29 @@ export function AdminDashboardPage() {
           )}
 
           {bookingsSubTab === 'warranty' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-3">
-              <h2 className="text-base font-bold text-[#14110F]">Warranty Revisit Claims</h2>
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-3">
+              <h2 className="text-base font-bold text-[#0F172A]">Warranty Revisit Claims</h2>
               {warrantyClaims.map((w) => (
                 <div
                   key={w.id}
-                  className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex items-center justify-between gap-3 text-xs"
+                  className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3 text-xs"
                 >
                   <div>
-                    <p className="font-bold text-[#14110F]">
+                    <p className="font-bold text-[#0F172A]">
                       {w.id} ({w.bookingId}) · {w.customerName}
                     </p>
-                    <p className="text-[#6B645E] mt-0.5">{w.reason}</p>
+                    <p className="text-[#475569] mt-0.5">{w.reason}</p>
                   </div>
                   {w.status !== 'resolved' ? (
                     <button
                       type="button"
                       onClick={() => updateWarrantyClaimStatus(w.id, 'resolved', adminName)}
-                      className="px-4 py-1.5 rounded-full bg-[#0F5132] text-white font-semibold shrink-0"
+                      className="px-4 py-1.5 rounded-full bg-[#047857] text-white font-semibold shrink-0"
                     >
                       Mark Resolved
                     </button>
                   ) : (
-                    <span className="text-[#0F5132] font-semibold">Resolved</span>
+                    <span className="text-[#047857] font-semibold">Resolved</span>
                   )}
                 </div>
               ))}
@@ -614,18 +614,18 @@ export function AdminDashboardPage() {
           )}
 
           {bookingsSubTab === 'tickets' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-3">
-              <h2 className="text-base font-bold text-[#14110F]">Support & Dispute Tickets</h2>
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-3">
+              <h2 className="text-base font-bold text-[#0F172A]">Support & Dispute Tickets</h2>
               {tickets.map((t) => (
                 <div
                   key={t.id}
-                  className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex items-center justify-between gap-3 text-xs"
+                  className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3 text-xs"
                 >
                   <div>
-                    <p className="font-bold text-[#14110F]">
+                    <p className="font-bold text-[#0F172A]">
                       {t.id} · {t.subject}
                     </p>
-                    <p className="text-[#6B645E] mt-0.5">
+                    <p className="text-[#475569] mt-0.5">
                       {t.userName} ({t.category}) — {t.message}
                     </p>
                   </div>
@@ -633,12 +633,12 @@ export function AdminDashboardPage() {
                     <button
                       type="button"
                       onClick={() => resolveSupportTicket(t.id, adminName)}
-                      className="px-4 py-1.5 rounded-full bg-[#14110F] text-white font-semibold shrink-0"
+                      className="px-4 py-1.5 rounded-full bg-[#0F172A] text-white font-semibold shrink-0"
                     >
                       Mark Resolved
                     </button>
                   ) : (
-                    <span className="text-[#0F5132] font-semibold">Resolved</span>
+                    <span className="text-[#047857] font-semibold">Resolved</span>
                   )}
                 </div>
               ))}
@@ -670,14 +670,14 @@ export function AdminDashboardPage() {
               <div
                 className={`${
                   selectedCustomer ? 'lg:col-span-7' : 'lg:col-span-12'
-                } bg-white rounded-2xl border border-[#E8E2DA] overflow-hidden`}
+                } bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden`}
               >
-                <div className="p-4 border-b border-[#E8E2DA] flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-base font-bold text-[#14110F]">
+                    <h2 className="text-base font-bold text-[#0F172A]">
                       Registered Customers ({filteredCustomers.length})
                     </h2>
-                    <p className="text-xs text-[#6B645E]">
+                    <p className="text-xs text-[#475569]">
                       Click View on any customer to inspect their bookings, addresses, and appliances
                     </p>
                   </div>
@@ -687,12 +687,12 @@ export function AdminDashboardPage() {
                     onChange={(e) => setCustomerSearch(e.target.value)}
                     placeholder="Search name, phone, email, or area..."
                     aria-label="Search customers"
-                    className="w-full sm:w-72 px-3.5 py-2 rounded-full border border-[#E8E2DA] bg-[#FAF8F5] text-xs"
+                    className="w-full sm:w-72 px-3.5 py-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-xs"
                   />
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#FAF8F5] text-[#6B645E] border-b border-[#E8E2DA]">
+                    <thead className="bg-[#F8FAFC] text-[#475569] border-b border-[#E2E8F0]">
                       <tr>
                         <th className="py-3 px-4 font-semibold">Customer</th>
                         <th className="py-3 px-4 font-semibold">Contact</th>
@@ -702,10 +702,10 @@ export function AdminDashboardPage() {
                         <th className="py-3 px-4 font-semibold text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8E2DA]">
+                    <tbody className="divide-y divide-[#E2E8F0]">
                       {filteredCustomers.length === 0 ? (
                         <tr>
-                          <td colSpan={6} className="py-8 text-center text-[#6B645E]">
+                          <td colSpan={6} className="py-8 text-center text-[#475569]">
                             No customers match your search.
                           </td>
                         </tr>
@@ -716,15 +716,15 @@ export function AdminDashboardPage() {
                           return (
                             <tr
                               key={cust.uid}
-                              className={`hover:bg-[#FAF8F5]/70 ${isSelected ? 'bg-[#F3E9DC]/40' : ''}`}
+                              className={`hover:bg-[#F8FAFC]/70 ${isSelected ? 'bg-[#EEF2F7]/40' : ''}`}
                             >
                               <td className="py-3 px-4">
-                                <p className="font-bold text-[#14110F]">{cust.name}</p>
-                                <p className="text-[11px] text-[#6B645E] font-mono">{cust.uid}</p>
+                                <p className="font-bold text-[#0F172A]">{cust.name}</p>
+                                <p className="text-[11px] text-[#475569] font-mono">{cust.uid}</p>
                               </td>
                               <td className="py-3 px-4">
                                 <p className="font-medium tabular-nums">{cust.phone}</p>
-                                <p className="text-[11px] text-[#6B645E]">{cust.email}</p>
+                                <p className="text-[11px] text-[#475569]">{cust.email}</p>
                               </td>
                               <td className="py-3 px-4">
                                 {areasById[cust.areaId]?.name ?? cust.areaId}
@@ -739,7 +739,7 @@ export function AdminDashboardPage() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedCustomerId(cust.uid)}
-                                  className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#14110F] text-white hover:bg-[#F2542D]"
+                                  className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0F172A] text-white hover:bg-[#2563EB]"
                                 >
                                   View
                                 </button>
@@ -754,16 +754,16 @@ export function AdminDashboardPage() {
               </div>
 
               {selectedCustomer && (
-                <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-5">
-                  <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E8E2DA]">
+                <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5">
+                  <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
                     <div>
-                      <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#F2542D]/12 text-[#D94323]">
+                      <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#2563EB]/12 text-[#1D4ED8]">
                         Customer Profile
                       </span>
-                      <h3 className="text-lg font-bold text-[#14110F] mt-1.5">
+                      <h3 className="text-lg font-bold text-[#0F172A] mt-1.5">
                         {selectedCustomer.name}
                       </h3>
-                      <p className="text-xs text-[#6B645E] tabular-nums">
+                      <p className="text-xs text-[#475569] tabular-nums">
                         {selectedCustomer.phone} · {selectedCustomer.email}
                       </p>
                     </div>
@@ -771,44 +771,44 @@ export function AdminDashboardPage() {
                       type="button"
                       onClick={() => setSelectedCustomerId(null)}
                       aria-label="Close customer details"
-                      className="p-1.5 rounded-full border border-[#E8E2DA] text-[#6B645E] hover:text-[#14110F]"
+                      className="p-1.5 rounded-full border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 text-xs bg-[#FAF8F5] rounded-xl p-3 border border-[#E8E2DA] tabular-nums">
+                  <div className="grid grid-cols-3 gap-2 text-xs bg-[#F8FAFC] rounded-xl p-3 border border-[#E2E8F0] tabular-nums">
                     <div>
-                      <span className="text-[#6B645E] block">Area</span>
+                      <span className="text-[#475569] block">Area</span>
                       <strong>{areasById[selectedCustomer.areaId]?.name ?? selectedCustomer.areaId}</strong>
                     </div>
                     <div>
-                      <span className="text-[#6B645E] block">Wallet</span>
+                      <span className="text-[#475569] block">Wallet</span>
                       <strong>{formatBdt(selectedCustomer.walletBalance)}</strong>
                     </div>
                     <div>
-                      <span className="text-[#6B645E] block">Ref Code</span>
+                      <span className="text-[#475569] block">Ref Code</span>
                       <strong>{selectedCustomer.referralCode || '—'}</strong>
                     </div>
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-bold text-[#14110F] mb-2">
+                    <h4 className="text-xs font-bold text-[#0F172A] mb-2">
                       Saved Addresses ({addresses.filter((a) => a.userId === selectedCustomer.uid).length})
                     </h4>
                     <div className="space-y-1.5">
                       {addresses.filter((a) => a.userId === selectedCustomer.uid).length === 0 ? (
-                        <p className="text-xs text-[#6B645E]">No saved addresses.</p>
+                        <p className="text-xs text-[#475569]">No saved addresses.</p>
                       ) : (
                         addresses
                           .filter((a) => a.userId === selectedCustomer.uid)
                           .map((addr) => (
                             <div
                               key={addr.id}
-                              className="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs"
+                              className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs"
                             >
-                              <p className="font-semibold text-[#14110F]">{addr.label}</p>
-                              <p className="text-[#6B645E]">{addr.line}</p>
+                              <p className="font-semibold text-[#0F172A]">{addr.label}</p>
+                              <p className="text-[#475569]">{addr.line}</p>
                             </div>
                           ))
                       )}
@@ -816,24 +816,24 @@ export function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-bold text-[#14110F] mb-2">
+                    <h4 className="text-xs font-bold text-[#0F172A] mb-2">
                       Appliances ({appliances.filter((a) => a.userId === selectedCustomer.uid).length})
                     </h4>
                     <div className="space-y-1.5">
                       {appliances.filter((a) => a.userId === selectedCustomer.uid).length === 0 ? (
-                        <p className="text-xs text-[#6B645E]">No appliances tracked.</p>
+                        <p className="text-xs text-[#475569]">No appliances tracked.</p>
                       ) : (
                         appliances
                           .filter((a) => a.userId === selectedCustomer.uid)
                           .map((app) => (
                             <div
                               key={app.id}
-                              className="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs flex justify-between"
+                              className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs flex justify-between"
                             >
                               <span>
                                 <strong>{app.brand}</strong> {app.type}
                               </span>
-                              <span className="text-[#0F5132] font-semibold">
+                              <span className="text-[#047857] font-semibold">
                                 {app.amcActive ? 'AMC' : 'Standard'}
                               </span>
                             </div>
@@ -843,26 +843,26 @@ export function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-bold text-[#14110F] mb-2">
+                    <h4 className="text-xs font-bold text-[#0F172A] mb-2">
                       Bookings ({bookings.filter((b) => b.customerId === selectedCustomer.uid).length})
                     </h4>
                     <div className="space-y-2 max-h-56 overflow-y-auto">
                       {bookings.filter((b) => b.customerId === selectedCustomer.uid).length === 0 ? (
-                        <p className="text-xs text-[#6B645E]">No bookings yet.</p>
+                        <p className="text-xs text-[#475569]">No bookings yet.</p>
                       ) : (
                         bookings
                           .filter((b) => b.customerId === selectedCustomer.uid)
                           .map((b) => (
                             <div
                               key={b.id}
-                              className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs flex items-center justify-between gap-2"
+                              className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs flex items-center justify-between gap-2"
                             >
                               <div>
                                 <div className="flex items-center gap-2">
                                   <span className="font-bold tabular-nums">{b.id}</span>
                                   <BookingStatusBadge status={b.status} />
                                 </div>
-                                <p className="text-[#6B645E] mt-0.5">
+                                <p className="text-[#475569] mt-0.5">
                                   {servicesById[b.serviceId]?.name} · {b.applianceLabel}
                                 </p>
                               </div>
@@ -883,14 +883,14 @@ export function AdminDashboardPage() {
               <div
                 className={`${
                   selectedTech ? 'lg:col-span-7' : 'lg:col-span-12'
-                } bg-white rounded-2xl border border-[#E8E2DA] overflow-hidden`}
+                } bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden`}
               >
-                <div className="p-4 border-b border-[#E8E2DA] flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-base font-bold text-[#14110F]">
+                    <h2 className="text-base font-bold text-[#0F172A]">
                       All Technicians ({filteredTechnicians.length})
                     </h2>
-                    <p className="text-xs text-[#6B645E]">
+                    <p className="text-xs text-[#475569]">
                       Inspect technician details, assigned jobs, and verify or unverify profiles
                     </p>
                   </div>
@@ -901,7 +901,7 @@ export function AdminDashboardPage() {
                       onChange={(e) => setTechSearch(e.target.value)}
                       placeholder="Search technician, skill, or area..."
                       aria-label="Search technicians"
-                      className="w-56 px-3.5 py-2 rounded-full border border-[#E8E2DA] bg-[#FAF8F5] text-xs"
+                      className="w-56 px-3.5 py-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-xs"
                     />
                     <select
                       value={techFilter}
@@ -909,7 +909,7 @@ export function AdminDashboardPage() {
                       onChange={(e) =>
                         setTechFilter(e.target.value as 'all' | 'online' | 'verified' | 'unverified')
                       }
-                      className="px-3 py-2 rounded-full border border-[#E8E2DA] bg-[#FAF8F5] text-xs font-semibold"
+                      className="px-3 py-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold"
                     >
                       <option value="all">All ({TECHNICIANS.length})</option>
                       <option value="online">Online Only</option>
@@ -921,7 +921,7 @@ export function AdminDashboardPage() {
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#FAF8F5] text-[#6B645E] border-b border-[#E8E2DA]">
+                    <thead className="bg-[#F8FAFC] text-[#475569] border-b border-[#E2E8F0]">
                       <tr>
                         <th className="py-3 px-4 font-semibold">Technician</th>
                         <th className="py-3 px-4 font-semibold">Area & Tier</th>
@@ -930,32 +930,32 @@ export function AdminDashboardPage() {
                         <th className="py-3 px-4 font-semibold text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8E2DA]">
+                    <tbody className="divide-y divide-[#E2E8F0]">
                       {filteredTechnicians.map((tech) => {
                         const online = isTechnicianOnline(tech.id, tech.isOnline);
                         const isSelected = selectedTech?.id === tech.id;
                         return (
                           <tr
                             key={tech.id}
-                            className={`hover:bg-[#FAF8F5]/70 ${isSelected ? 'bg-[#F3E9DC]/40' : ''}`}
+                            className={`hover:bg-[#F8FAFC]/70 ${isSelected ? 'bg-[#EEF2F7]/40' : ''}`}
                           >
                             <td className="py-3 px-4">
-                              <p className="font-bold text-[#14110F]">{tech.name}</p>
-                              <p className="text-[11px] text-[#6B645E]">{tech.specialty}</p>
+                              <p className="font-bold text-[#0F172A]">{tech.name}</p>
+                              <p className="text-[11px] text-[#475569]">{tech.specialty}</p>
                             </td>
                             <td className="py-3 px-4">
                               <p className="font-medium">
                                 {areasById[tech.primaryAreaId]?.name ?? tech.primaryAreaId}
                               </p>
-                              <p className="text-[11px] text-[#6B645E]">{tech.tier} Tier</p>
+                              <p className="text-[11px] text-[#475569]">{tech.tier} Tier</p>
                             </td>
                             <td className="py-3 px-4">
                               <div className="flex flex-wrap gap-1">
                                 <span
                                   className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                                     online
-                                      ? 'bg-[#0F5132]/12 text-[#0F5132]'
-                                      : 'bg-neutral-100 text-[#6B645E]'
+                                      ? 'bg-[#047857]/12 text-[#047857]'
+                                      : 'bg-neutral-100 text-[#475569]'
                                   }`}
                                 >
                                   {online ? 'Online' : 'Offline'}
@@ -963,7 +963,7 @@ export function AdminDashboardPage() {
                                 <span
                                   className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                                     tech.isVerified
-                                      ? 'bg-emerald-50 text-[#0F5132]'
+                                      ? 'bg-emerald-50 text-[#047857]'
                                       : 'bg-amber-50 text-amber-800'
                                   }`}
                                 >
@@ -973,7 +973,7 @@ export function AdminDashboardPage() {
                             </td>
                             <td className="py-3 px-4 text-right tabular-nums">
                               <p className="font-bold">{tech.rating.toFixed(1)}★</p>
-                              <p className="text-[11px] text-[#6B645E]">{tech.jobsCompleted} jobs</p>
+                              <p className="text-[11px] text-[#475569]">{tech.jobsCompleted} jobs</p>
                             </td>
                             <td className="py-3 px-4 text-right">
                               <div className="inline-flex items-center gap-1.5">
@@ -988,14 +988,14 @@ export function AdminDashboardPage() {
                                       'success',
                                     );
                                   }}
-                                  className="px-2.5 py-1.5 rounded-full text-[11px] font-semibold border border-[#E8E2DA] bg-white hover:border-[#14110F]/40"
+                                  className="px-2.5 py-1.5 rounded-full text-[11px] font-semibold border border-[#E2E8F0] bg-white hover:border-[#0F172A]/40"
                                 >
                                   {tech.isVerified ? 'Unverify' : 'Verify'}
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setSelectedTechId(tech.id)}
-                                  className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#14110F] text-white hover:bg-[#F2542D]"
+                                  className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0F172A] text-white hover:bg-[#2563EB]"
                                 >
                                   View
                                 </button>
@@ -1013,18 +1013,18 @@ export function AdminDashboardPage() {
                 const linkedUser = users.find((u) => u.technicianId === selectedTech.id);
                 const techBookings = bookings.filter((b) => b.technicianId === selectedTech.id);
                 return (
-                  <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-5">
-                    <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E8E2DA]">
+                  <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5">
+                    <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
                       <div>
-                        <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#0F5132]/12 text-[#0F5132]">
+                        <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#047857]/12 text-[#047857]">
                           {selectedTech.tier} Technician
                         </span>
-                        <h3 className="text-lg font-bold text-[#14110F] mt-1.5">
+                        <h3 className="text-lg font-bold text-[#0F172A] mt-1.5">
                           {selectedTech.name}
                         </h3>
-                        <p className="text-xs text-[#6B645E]">{selectedTech.specialty}</p>
+                        <p className="text-xs text-[#475569]">{selectedTech.specialty}</p>
                         {linkedUser && (
-                          <p className="text-xs text-[#0F5132] font-medium mt-1 tabular-nums">
+                          <p className="text-xs text-[#047857] font-medium mt-1 tabular-nums">
                             Account: {linkedUser.phone} · {linkedUser.email}
                           </p>
                         )}
@@ -1033,36 +1033,36 @@ export function AdminDashboardPage() {
                         type="button"
                         onClick={() => setSelectedTechId(null)}
                         aria-label="Close technician details"
-                        className="p-1.5 rounded-full border border-[#E8E2DA] text-[#6B645E] hover:text-[#14110F]"
+                        className="p-1.5 rounded-full border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]"
                       >
                         <X className="w-4 h-4" />
                       </button>
                     </div>
 
-                    <p className="text-xs text-[#6B645E] leading-relaxed">{selectedTech.bio}</p>
+                    <p className="text-xs text-[#475569] leading-relaxed">{selectedTech.bio}</p>
 
-                    <div className="grid grid-cols-3 gap-2 text-xs bg-[#FAF8F5] rounded-xl p-3 border border-[#E8E2DA] tabular-nums">
+                    <div className="grid grid-cols-3 gap-2 text-xs bg-[#F8FAFC] rounded-xl p-3 border border-[#E2E8F0] tabular-nums">
                       <div>
-                        <span className="text-[#6B645E] block">Rating</span>
+                        <span className="text-[#475569] block">Rating</span>
                         <strong>{selectedTech.rating.toFixed(1)}★ ({selectedTech.ratingCount})</strong>
                       </div>
                       <div>
-                        <span className="text-[#6B645E] block">Accept Rate</span>
+                        <span className="text-[#475569] block">Accept Rate</span>
                         <strong>{selectedTech.acceptanceRate}%</strong>
                       </div>
                       <div>
-                        <span className="text-[#6B645E] block">Experience</span>
+                        <span className="text-[#475569] block">Experience</span>
                         <strong>{selectedTech.experienceYears} yrs</strong>
                       </div>
                     </div>
 
                     <div>
-                      <h4 className="text-xs font-bold text-[#14110F] mb-2">Covered Dhaka Areas</h4>
+                      <h4 className="text-xs font-bold text-[#0F172A] mb-2">Covered Dhaka Areas</h4>
                       <div className="flex flex-wrap gap-1.5">
                         {selectedTech.areaIds.map((aId) => (
                           <span
                             key={aId}
-                            className="px-2.5 py-1 rounded-full bg-[#FAF8F5] border border-[#E8E2DA] text-[11px] font-medium"
+                            className="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-medium"
                           >
                             {areasById[aId]?.name ?? aId}
                           </span>
@@ -1071,24 +1071,24 @@ export function AdminDashboardPage() {
                     </div>
 
                     <div>
-                      <h4 className="text-xs font-bold text-[#14110F] mb-2">
+                      <h4 className="text-xs font-bold text-[#0F172A] mb-2">
                         Assigned Jobs ({techBookings.length})
                       </h4>
                       <div className="space-y-2 max-h-52 overflow-y-auto">
                         {techBookings.length === 0 ? (
-                          <p className="text-xs text-[#6B645E]">No assigned bookings yet.</p>
+                          <p className="text-xs text-[#475569]">No assigned bookings yet.</p>
                         ) : (
                           techBookings.map((b) => (
                             <div
                               key={b.id}
-                              className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs flex items-center justify-between gap-2"
+                              className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs flex items-center justify-between gap-2"
                             >
                               <div>
                                 <div className="flex items-center gap-2">
                                   <span className="font-bold tabular-nums">{b.id}</span>
                                   <BookingStatusBadge status={b.status} />
                                 </div>
-                                <p className="text-[#6B645E] mt-0.5">
+                                <p className="text-[#475569] mt-0.5">
                                   {b.customerName} · {areasById[b.address.areaId]?.name}
                                 </p>
                               </div>
@@ -1110,7 +1110,7 @@ export function AdminDashboardPage() {
               {SHOPS.map((shop) => (
                 <div
                   key={shop.id}
-                  className="bg-white rounded-2xl border border-[#E8E2DA] p-5 space-y-2.5"
+                  className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-[#334155]">
@@ -1119,20 +1119,20 @@ export function AdminDashboardPage() {
                     <span
                       className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                         shop.isVerified
-                          ? 'bg-[#0F5132]/12 text-[#0F5132]'
+                          ? 'bg-[#047857]/12 text-[#047857]'
                           : 'bg-amber-50 text-amber-800'
                       }`}
                     >
                       {shop.isVerified ? 'Verified' : 'Pending'}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[#14110F]">{shop.name}</h3>
-                  <p className="text-xs text-[#6B645E]">{shop.address}</p>
-                  <div className="pt-2 border-t border-[#E8E2DA] flex items-center justify-between text-xs tabular-nums">
+                  <h3 className="text-base font-bold text-[#0F172A]">{shop.name}</h3>
+                  <p className="text-xs text-[#475569]">{shop.address}</p>
+                  <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-xs tabular-nums">
                     <span>
                       ★ {shop.rating.toFixed(1)} ({shop.ratingCount})
                     </span>
-                    <span className="text-[#6B645E]">
+                    <span className="text-[#475569]">
                       {shop.staffIds.length} staff · {shop.jobsCompleted} jobs
                     </span>
                   </div>
@@ -1157,26 +1157,26 @@ export function AdminDashboardPage() {
           />
 
           {approvalsSubTab === 'verifications' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-3">
-              <h2 className="text-base font-bold text-[#14110F]">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-3">
+              <h2 className="text-base font-bold text-[#0F172A]">
                 NID & Trade License Queue
               </h2>
               {pendingVerifications.map((ver) => (
                 <div
                   key={ver.id}
-                  className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#14110F] text-white">
+                      <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#0F172A] text-white">
                         {ver.entityType}
                       </span>
-                      <span className="text-sm font-bold text-[#14110F]">{ver.name}</span>
+                      <span className="text-sm font-bold text-[#0F172A]">{ver.name}</span>
                     </div>
-                    <p className="text-xs text-[#6B645E] mt-1">
+                    <p className="text-xs text-[#475569] mt-1">
                       {ver.specialty} · {areasById[ver.areaId]?.name} · {ver.phone}
                     </p>
-                    <p className="text-xs font-medium text-[#0F5132] mt-0.5">
+                    <p className="text-xs font-medium text-[#047857] mt-0.5">
                       Docs: {ver.documentLabel}
                     </p>
                   </div>
@@ -1189,7 +1189,7 @@ export function AdminDashboardPage() {
                           resolveVerification(ver.id, 'approved', adminName);
                           pushToast(`Approved ${ver.name}`, 'success');
                         }}
-                        className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-semibold bg-[#0F5132] text-white"
+                        className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-semibold bg-[#047857] text-white"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                         Approve
@@ -1200,7 +1200,7 @@ export function AdminDashboardPage() {
                           resolveVerification(ver.id, 'rejected', adminName);
                           pushToast(`Rejected ${ver.name}`);
                         }}
-                        className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-semibold border border-red-200 text-[#D92D20]"
+                        className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-semibold border border-red-200 text-[#DC2626]"
                       >
                         <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
                         Reject
@@ -1210,8 +1210,8 @@ export function AdminDashboardPage() {
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-bold capitalize ${
                         ver.status === 'approved'
-                          ? 'bg-[#0F5132]/12 text-[#0F5132]'
-                          : 'bg-red-50 text-[#D92D20]'
+                          ? 'bg-[#047857]/12 text-[#047857]'
+                          : 'bg-red-50 text-[#DC2626]'
                       }`}
                     >
                       {ver.status}
@@ -1223,18 +1223,18 @@ export function AdminDashboardPage() {
           )}
 
           {approvalsSubTab === 'payouts' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-3">
-              <h2 className="text-base font-bold text-[#14110F]">Payout Approval Queue</h2>
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-3">
+              <h2 className="text-base font-bold text-[#0F172A]">Payout Approval Queue</h2>
               {payouts.map((p) => (
                 <div
                   key={p.id}
-                  className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex flex-wrap items-center justify-between gap-3 text-xs"
+                  className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs"
                 >
                   <div>
-                    <p className="font-bold text-[#14110F]">
+                    <p className="font-bold text-[#0F172A]">
                       {p.payeeName} ({p.payeeType})
                     </p>
-                    <p className="text-[#6B645E] uppercase">
+                    <p className="text-[#475569] uppercase">
                       {p.id} · {p.method} · {p.accountMask}
                     </p>
                   </div>
@@ -1247,12 +1247,12 @@ export function AdminDashboardPage() {
                           updatePayoutStatus(p.id, 'paid', adminName);
                           pushToast(`Marked payout ${p.id} as Paid`, 'success');
                         }}
-                        className="px-4 py-1.5 rounded-full font-semibold bg-[#0F5132] text-white"
+                        className="px-4 py-1.5 rounded-full font-semibold bg-[#047857] text-white"
                       >
                         Approve & Pay
                       </button>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full bg-[#0F5132]/12 text-[#0F5132] font-semibold capitalize">
+                      <span className="px-2.5 py-1 rounded-full bg-[#047857]/12 text-[#047857] font-semibold capitalize">
                         {p.status}
                       </span>
                     )}
@@ -1264,8 +1264,8 @@ export function AdminDashboardPage() {
 
           {approvalsSubTab === 'moderation' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-6 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-3">
-                <h2 className="text-base font-bold text-[#14110F]">Reviews Moderation</h2>
+              <div className="lg:col-span-6 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-3">
+                <h2 className="text-base font-bold text-[#0F172A]">Reviews Moderation</h2>
                 {REVIEWS.slice(0, 6).map((r) => {
                   const hidden = hiddenReviewIds.includes(r.id);
                   return (
@@ -1274,14 +1274,14 @@ export function AdminDashboardPage() {
                       className={`p-3.5 rounded-xl border text-xs flex items-start justify-between gap-3 ${
                         hidden
                           ? 'bg-neutral-50 border-neutral-200 opacity-65'
-                          : 'bg-[#FAF8F5] border-[#E8E2DA]'
+                          : 'bg-[#F8FAFC] border-[#E2E8F0]'
                       }`}
                     >
                       <div>
-                        <p className="font-bold text-[#14110F]">
+                        <p className="font-bold text-[#0F172A]">
                           {r.customerName} ({r.customerArea}) · {r.rating}★
                         </p>
-                        <p className="text-[#6B645E] mt-0.5">{r.comment}</p>
+                        <p className="text-[#475569] mt-0.5">{r.comment}</p>
                       </div>
                       <button
                         type="button"
@@ -1289,7 +1289,7 @@ export function AdminDashboardPage() {
                           toggleReviewHidden(r.id, adminName);
                           pushToast(hidden ? 'Review restored' : 'Review hidden');
                         }}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#E8E2DA] bg-white font-semibold shrink-0"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#E2E8F0] bg-white font-semibold shrink-0"
                       >
                         {hidden ? (
                           <Eye className="w-3.5 h-3.5" />
@@ -1303,28 +1303,28 @@ export function AdminDashboardPage() {
                 })}
               </div>
 
-              <div className="lg:col-span-6 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-3">
-                <h2 className="text-base font-bold text-[#14110F]">
+              <div className="lg:col-span-6 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-3">
+                <h2 className="text-base font-bold text-[#0F172A]">
                   Audit Log ({auditLogs.length})
                 </h2>
                 <div className="space-y-2.5 max-h-[480px] overflow-y-auto pr-1">
                   {auditLogs.map((entry) => (
                     <div
                       key={entry.id}
-                      className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs"
+                      className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono font-bold text-[#14110F]">{entry.action}</span>
-                        <span className="text-[11px] text-[#6B645E] tabular-nums">
+                        <span className="font-mono font-bold text-[#0F172A]">{entry.action}</span>
+                        <span className="text-[11px] text-[#475569] tabular-nums">
                           {new Date(entry.at).toLocaleString('en-GB', {
                             dateStyle: 'short',
                             timeStyle: 'short',
                           })}
                         </span>
                       </div>
-                      <p className="font-semibold text-[#F2542D] mt-0.5">{entry.target}</p>
-                      <p className="text-[#6B645E] mt-0.5">{entry.detail}</p>
-                      <p className="text-[11px] text-[#6B645E] mt-1">By: {entry.actorName}</p>
+                      <p className="font-semibold text-[#2563EB] mt-0.5">{entry.target}</p>
+                      <p className="text-[#475569] mt-0.5">{entry.detail}</p>
+                      <p className="text-[11px] text-[#475569] mt-1">By: {entry.actorName}</p>
                     </div>
                   ))}
                 </div>
@@ -1348,9 +1348,9 @@ export function AdminDashboardPage() {
           />
 
           {settingsSubTab === 'rules' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 max-w-xl space-y-4">
-              <h2 className="text-base font-bold text-[#14110F] flex items-center gap-2">
-                <Settings className="w-4 h-4 text-[#F2542D]" aria-hidden="true" />
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 max-w-xl space-y-4">
+              <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+                <Settings className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
                 Commission & Dispatch Rules
               </h2>
               <div>
@@ -1366,7 +1366,7 @@ export function AdminDashboardPage() {
                   onChange={(e) =>
                     updatePlatformSettings({ commissionRate: Number(e.target.value) || 18 }, adminName)
                   }
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
                 />
               </div>
               <div>
@@ -1382,7 +1382,7 @@ export function AdminDashboardPage() {
                   onChange={(e) =>
                     updatePlatformSettings({ searchRadiusKm: Number(e.target.value) || 6 }, adminName)
                   }
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
                 />
               </div>
               <div>
@@ -1401,13 +1401,13 @@ export function AdminDashboardPage() {
                       adminName,
                     )
                   }
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-sm tabular-nums"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
                 />
               </div>
-              <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs cursor-pointer">
+              <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs cursor-pointer">
                 <div>
-                  <p className="font-bold text-[#14110F]">Peak Demand Surge (1.15×)</p>
-                  <p className="text-[#6B645E]">Apply seasonal surge pricing during peak hours</p>
+                  <p className="font-bold text-[#0F172A]">Peak Demand Surge (1.15×)</p>
+                  <p className="text-[#475569]">Apply seasonal surge pricing during peak hours</p>
                 </div>
                 <input
                   type="checkbox"
@@ -1415,15 +1415,15 @@ export function AdminDashboardPage() {
                   onChange={(e) =>
                     updatePlatformSettings({ surgeEnabled: e.target.checked }, adminName)
                   }
-                  className="w-4 h-4 accent-[#F2542D]"
+                  className="w-4 h-4 accent-[#2563EB]"
                 />
               </label>
             </div>
           )}
 
           {settingsSubTab === 'rates' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6">
-              <h2 className="text-base font-bold text-[#14110F] mb-4">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6">
+              <h2 className="text-base font-bold text-[#0F172A] mb-4">
                 Service Price Limits (BDT ৳)
               </h2>
               <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
@@ -1436,11 +1436,11 @@ export function AdminDashboardPage() {
                   return (
                     <div
                       key={svc.id}
-                      className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex flex-wrap items-center justify-between gap-3 text-xs"
+                      className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs"
                     >
-                      <p className="font-bold text-[#14110F] min-w-[160px]">{svc.name}</p>
+                      <p className="font-bold text-[#0F172A] min-w-[160px]">{svc.name}</p>
                       <div className="flex items-center gap-2 tabular-nums">
-                        <label className="text-[#6B645E]">
+                        <label className="text-[#475569]">
                           Visit
                           <input
                             type="number"
@@ -1452,10 +1452,10 @@ export function AdminDashboardPage() {
                                 adminName,
                               )
                             }
-                            className="ml-1 w-16 px-2 py-1 rounded-lg border border-[#E8E2DA] bg-white font-bold"
+                            className="ml-1 w-16 px-2 py-1 rounded-lg border border-[#E2E8F0] bg-white font-bold"
                           />
                         </label>
-                        <label className="text-[#6B645E]">
+                        <label className="text-[#475569]">
                           Min
                           <input
                             type="number"
@@ -1467,10 +1467,10 @@ export function AdminDashboardPage() {
                                 adminName,
                               )
                             }
-                            className="ml-1 w-20 px-2 py-1 rounded-lg border border-[#E8E2DA] bg-white font-bold"
+                            className="ml-1 w-20 px-2 py-1 rounded-lg border border-[#E2E8F0] bg-white font-bold"
                           />
                         </label>
-                        <label className="text-[#6B645E]">
+                        <label className="text-[#475569]">
                           Max
                           <input
                             type="number"
@@ -1482,7 +1482,7 @@ export function AdminDashboardPage() {
                                 adminName,
                               )
                             }
-                            className="ml-1 w-20 px-2 py-1 rounded-lg border border-[#E8E2DA] bg-white font-bold"
+                            className="ml-1 w-20 px-2 py-1 rounded-lg border border-[#E2E8F0] bg-white font-bold"
                           />
                         </label>
                       </div>
@@ -1494,8 +1494,8 @@ export function AdminDashboardPage() {
           )}
 
           {settingsSubTab === 'coupons' && (
-            <div className="bg-white rounded-2xl border border-[#E8E2DA] p-6 max-w-2xl space-y-4">
-              <h2 className="text-base font-bold text-[#14110F]">Promo Coupons</h2>
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 max-w-2xl space-y-4">
+              <h2 className="text-base font-bold text-[#0F172A]">Promo Coupons</h2>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -1524,13 +1524,13 @@ export function AdminDashboardPage() {
                   onChange={(e) => setNewCouponCode(e.target.value)}
                   placeholder="CODE200"
                   aria-label="New coupon code"
-                  className="px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-xs uppercase"
+                  className="px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase"
                 />
                 <select
                   value={newCouponType}
                   aria-label="Coupon type"
                   onChange={(e) => setNewCouponType(e.target.value as 'fixed' | 'percent')}
-                  className="px-2 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-xs"
+                  className="px-2 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs"
                 >
                   <option value="fixed">৳ Fixed</option>
                   <option value="percent">% Off</option>
@@ -1540,11 +1540,11 @@ export function AdminDashboardPage() {
                   value={newCouponVal}
                   onChange={(e) => setNewCouponVal(e.target.value)}
                   aria-label="Coupon value"
-                  className="px-3 py-2 rounded-xl border border-[#E8E2DA] bg-[#FAF8F5] text-xs tabular-nums"
+                  className="px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs tabular-nums"
                 />
                 <button
                   type="submit"
-                  className="px-3 py-2 rounded-xl text-xs font-semibold bg-[#F2542D] text-white"
+                  className="px-3 py-2 rounded-xl text-xs font-semibold bg-[#2563EB] text-white"
                 >
                   Create Coupon
                 </button>
@@ -1553,13 +1553,13 @@ export function AdminDashboardPage() {
                 {coupons.map((c) => (
                   <div
                     key={c.id}
-                    className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] flex items-center justify-between text-xs"
+                    className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between text-xs"
                   >
                     <div>
-                      <p className="font-bold text-[#14110F]">
+                      <p className="font-bold text-[#0F172A]">
                         {c.code} · {c.type === 'fixed' ? formatBdt(c.value) : `${c.value}%`} off
                       </p>
-                      <p className="text-[#6B645E] tabular-nums">
+                      <p className="text-[#475569] tabular-nums">
                         Used {c.usedCount}/{c.usageLimit}
                       </p>
                     </div>
@@ -1568,8 +1568,8 @@ export function AdminDashboardPage() {
                       onClick={() => toggleCoupon(c.id, adminName)}
                       className={`px-3 py-1 rounded-full font-semibold ${
                         c.isActive
-                          ? 'bg-[#0F5132]/12 text-[#0F5132]'
-                          : 'bg-neutral-200 text-[#6B645E]'
+                          ? 'bg-[#047857]/12 text-[#047857]'
+                          : 'bg-neutral-200 text-[#475569]'
                       }`}
                     >
                       {c.isActive ? 'Active' : 'Paused'}

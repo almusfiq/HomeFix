@@ -14,15 +14,15 @@ function PolicyShell({
   return (
     <div className="py-10 lg:py-14">
       <div className="hf-container max-w-3xl">
-        <p className="text-xs font-semibold text-[#F2542D] mb-2">{kicker}</p>
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#14110F]">{title}</h1>
-        <p className="text-xs text-[#6B645E] mt-2">Last updated: {updated}</p>
+        <p className="text-xs font-semibold text-[#2563EB] mb-2">{kicker}</p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">{title}</h1>
+        <p className="text-xs text-[#475569] mt-2">Last updated: {updated}</p>
 
         <div className="mt-8 hf-card p-6 sm:p-9 space-y-7">
           {sections.map((s) => (
             <section key={s.heading}>
-              <h2 className="text-lg font-bold text-[#14110F]">{s.heading}</h2>
-              <p className="text-sm text-[#6B645E] mt-2 leading-relaxed">{s.body}</p>
+              <h2 className="text-lg font-bold text-[#0F172A]">{s.heading}</h2>
+              <p className="text-sm text-[#475569] mt-2 leading-relaxed">{s.body}</p>
             </section>
           ))}
         </div>
@@ -115,21 +115,21 @@ export function NotFoundPage() {
   return (
     <div className="py-20">
       <div className="hf-container max-w-xl text-center">
-        <p className="text-sm font-bold text-[#F2542D] tabular-nums">404</p>
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#14110F] mt-2">Page not found</h1>
-        <p className="text-sm sm:text-base text-[#6B645E] mt-3">
+        <p className="text-sm font-bold text-[#2563EB] tabular-nums">404</p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A] mt-2">Page not found</h1>
+        <p className="text-sm sm:text-base text-[#475569] mt-3">
           The technician profile, service, or page you’re looking for may have moved. Explore our verified Dhaka directory instead.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#F2542D] hover:bg-[#D94323]"
+            className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8]"
           >
             Back to Home
           </Link>
           <Link
             to="/explore"
-            className="px-6 py-3 rounded-full text-sm font-semibold text-[#14110F] border border-[#E8E2DA] bg-white hover:border-[#14110F]/40"
+            className="px-6 py-3 rounded-full text-sm font-semibold text-[#0F172A] border border-[#E2E8F0] bg-white hover:border-[#0F172A]/40"
           >
             Explore Experts
           </Link>

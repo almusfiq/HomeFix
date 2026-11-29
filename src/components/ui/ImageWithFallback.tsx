@@ -19,13 +19,13 @@ export function ImageWithFallback({
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#F3E9DC] text-[#6B645E] p-4 ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#EEF2F7] text-[#475569] p-4 ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Wrench className="w-7 h-7 text-[#F2542D] mb-2" aria-hidden="true" />
+        <Wrench className="w-7 h-7 text-[#2563EB] mb-2" aria-hidden="true" />
         {fallbackLabel && (
-          <span className="text-xs font-medium text-center text-[#14110F] line-clamp-2">
+          <span className="text-xs font-medium text-center text-[#0F172A] line-clamp-2">
             {fallbackLabel}
           </span>
         )}

@@ -28,16 +28,16 @@ export function AreasPage() {
       <div className="hf-container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#F2542D] mb-2">18 DHAKA NEIGHBORHOODS</p>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#14110F]">Service Areas Across Dhaka</h1>
-            <p className="text-sm sm:text-base text-[#6B645E] mt-2">
+            <p className="text-xs font-semibold text-[#2563EB] mb-2">18 DHAKA NEIGHBORHOODS</p>
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">Service Areas Across Dhaka</h1>
+            <p className="text-sm sm:text-base text-[#475569] mt-2">
               Browse verified local technicians and repair shops stationed near your neighborhood for faster arrivals.
             </p>
           </div>
 
           <div className="relative w-full md:w-72">
             <Search
-              className="w-4 h-4 text-[#6B645E] absolute left-3.5 top-1/2 -translate-y-1/2"
+              className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2"
               aria-hidden="true"
             />
             <input
@@ -46,7 +46,7 @@ export function AreasPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search area (e.g. Uttara)"
               aria-label="Search Dhaka areas"
-              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#E8E2DA] bg-white text-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#E2E8F0] bg-white text-sm"
             />
           </div>
         </div>
@@ -59,8 +59,8 @@ export function AreasPage() {
               onClick={() => setZone(z)}
               className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
                 zone === z
-                  ? 'bg-[#14110F] text-white'
-                  : 'bg-white border border-[#E8E2DA] text-[#6B645E] hover:text-[#14110F]'
+                  ? 'bg-[#0F172A] text-white'
+                  : 'bg-white border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               {z === 'All' ? 'All Zones' : `${z} Dhaka`}
@@ -80,24 +80,24 @@ export function AreasPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B645E]">
-                      <MapPin className="w-3.5 h-3.5 text-[#F2542D]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+                      <MapPin className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
                       {area.zone} Dhaka
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#6B645E] group-hover:text-[#F2542D]" aria-hidden="true" />
+                    <ArrowUpRight className="w-4 h-4 text-[#475569] group-hover:text-[#2563EB]" aria-hidden="true" />
                   </div>
-                  <h2 className="text-xl font-bold text-[#14110F] group-hover:text-[#F2542D] transition-colors">
+                  <h2 className="text-xl font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                     {lang === 'bn' ? area.nameBn : area.name}
-                    <span className="text-sm font-normal text-[#6B645E] ml-2">
+                    <span className="text-sm font-normal text-[#475569] ml-2">
                       {lang === 'bn' ? area.name : area.nameBn}
                     </span>
                   </h2>
-                  <p className="text-sm text-[#6B645E] mt-2 leading-relaxed">
+                  <p className="text-sm text-[#475569] mt-2 leading-relaxed">
                     {lang === 'bn' ? area.descriptionBn : area.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#E8E2DA] text-xs font-medium text-[#14110F] tabular-nums">
+                <div className="pt-3 border-t border-[#E2E8F0] text-xs font-medium text-[#0F172A] tabular-nums">
                   {techCount} technicians · {shopCount} repair shops
                 </div>
               </Link>
