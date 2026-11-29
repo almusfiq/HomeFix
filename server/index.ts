@@ -164,6 +164,16 @@ async function addNotification(
   });
 }
 
+function setAuthCookie(res: Response, token: string) {
+  res.cookie('homefix_token', token, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: Boolean(process.env.VERCEL),
+    path: '/',
+    maxAge: 7 * 86400000,
+  });
+}
+
 function normalizePhone(raw: string): string {
   return raw.replace(/[\s-]/g, '').trim();
 }
@@ -438,7 +448,7 @@ app.post('/api/auth/register', async (req, res) => {
 
     const user = sanitizeUser(userDoc.toObject());
     const token = signToken(user.uid, user.role);
-    res.cookie('homefix_token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 86400000 });
+    setAuthCookie(res, token);
     res.status(201).json({ token, user });
   } catch (err) {
     console.error('Register error:', err);
@@ -491,7 +501,7 @@ app.post('/api/auth/login', async (req, res) => {
 
     const user = sanitizeUser(userDoc as Record<string, any>);
     const token = signToken(user.uid, user.role);
-    res.cookie('homefix_token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 86400000 });
+    setAuthCookie(res, token);
     res.json({ token, user });
   } catch (err) {
     console.error('Login error:', err);
@@ -530,7 +540,7 @@ app.post('/api/auth/admin-login', async (req, res) => {
 
     const user = sanitizeUser(adminDoc as Record<string, any>);
     const token = signToken(user.uid, 'admin');
-    res.cookie('homefix_token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 86400000 });
+    setAuthCookie(res, token);
     res.json({ token, user });
   } catch (err) {
     console.error('Admin login error:', err);
@@ -596,7 +606,7 @@ app.patch('/api/auth/profile', requireAuth(), async (req: AuthedRequest, res) =>
 });
 
 app.post('/api/auth/logout', (_req, res) => {
-  res.clearCookie('homefix_token');
+  res.clearCookie('homefix_token', { path: '/' });
   res.json({ ok: true });
 });
 
@@ -1735,7 +1745,7 @@ app.post('/api/ops/notifications/read', requireAuth(), async (req: AuthedRequest
       if (!globalCache.__homefixDbReady) {
         globalCache.__homefixDbReady = (async () => {
           if (mongoose.connection.readyState !== 1) {
-            await mongoose.connect(MONGODB_URI);
+            await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
             console.log('Connected to MongoDB Atlas');
           }
           await seedDatabaseIfEmpty(false);
