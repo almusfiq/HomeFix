@@ -512,9 +512,9 @@ app.post('/api/auth/admin-login', async (req, res) => {
       rawId === 'admin'
         ? { role: 'admin' }
         : {
-            role: 'admin',
-            $or: [{ email: rawId }, { uid: rawId }, { phone: normalizePhone(rawId) }],
-          };
+          role: 'admin',
+          $or: [{ email: rawId }, { uid: rawId }, { phone: normalizePhone(rawId) }],
+        };
 
     const adminDoc = await UserModel.findOne(adminQuery).lean();
     if (!adminDoc) {
@@ -582,23 +582,23 @@ app.get('/api/ops/bootstrap', requireAuth(), async (req: AuthedRequest, res) => 
 
     const platformSettings = settingsDoc
       ? {
-          commissionRate: (settingsDoc as any).commissionRate,
-          searchRadiusKm: (settingsDoc as any).searchRadiusKm,
-          offerTimeoutSec: (settingsDoc as any).offerTimeoutSec,
-          maxWaves: (settingsDoc as any).maxWaves,
-          taxRate: (settingsDoc as any).taxRate,
-          surgeEnabled: (settingsDoc as any).surgeEnabled,
-          surgeMultiplier: (settingsDoc as any).surgeMultiplier,
-        }
+        commissionRate: (settingsDoc as any).commissionRate,
+        searchRadiusKm: (settingsDoc as any).searchRadiusKm,
+        offerTimeoutSec: (settingsDoc as any).offerTimeoutSec,
+        maxWaves: (settingsDoc as any).maxWaves,
+        taxRate: (settingsDoc as any).taxRate,
+        surgeEnabled: (settingsDoc as any).surgeEnabled,
+        surgeMultiplier: (settingsDoc as any).surgeMultiplier,
+      }
       : {
-          commissionRate: 18,
-          searchRadiusKm: 6,
-          offerTimeoutSec: 90,
-          maxWaves: 3,
-          taxRate: 0,
-          surgeEnabled: false,
-          surgeMultiplier: 1.15,
-        };
+        commissionRate: 18,
+        searchRadiusKm: 6,
+        offerTimeoutSec: 90,
+        maxWaves: 3,
+        taxRate: 0,
+        surgeEnabled: false,
+        surgeMultiplier: 1.15,
+      };
 
     const techOnlineOverrides: Record<string, boolean> = {};
     const techAreaOverrides: Record<string, string[]> = {};
@@ -1004,11 +1004,11 @@ app.post('/api/ops/bookings/:id/quote', requireAuth(['technician', 'shop', 'admi
 
     const nextBooking = canTransitionStatus((booking as any).status, 'QUOTE_SENT')
       ? transitionBookingStatus(
-          booking as any,
-          'QUOTE_SENT',
-          req.authUser!.name,
-          `Itemized quote sent: ৳${pricing.total.toLocaleString('en-US')}`,
-        )
+        booking as any,
+        'QUOTE_SENT',
+        req.authUser!.name,
+        `Itemized quote sent: ৳${pricing.total.toLocaleString('en-US')}`,
+      )
       : { ...(booking as any) };
 
     nextBooking.pricing = pricing;
@@ -1259,11 +1259,11 @@ app.post('/api/ops/shop/assign', requireAuth(['shop', 'admin']), async (req: Aut
   const staffName = (tech as any)?.name ?? technicianId;
   const next = canTransitionStatus((booking as any).status, 'ASSIGNED')
     ? transitionBookingStatus(
-        booking as any,
-        'ASSIGNED',
-        req.authUser!.name,
-        `Assigned to staff technician ${staffName}.`,
-      )
+      booking as any,
+      'ASSIGNED',
+      req.authUser!.name,
+      `Assigned to staff technician ${staffName}.`,
+    )
     : { ...(booking as any) };
   next.technicianId = technicianId;
   next.etaMinutes = 20;
@@ -1348,23 +1348,23 @@ app.post('/api/ops/admin/assign', requireAuth(['admin']), async (req: AuthedRequ
   }
   const next = canTransitionStatus((booking as any).status, 'ASSIGNED')
     ? transitionBookingStatus(
-        booking as any,
-        'ASSIGNED',
-        req.authUser!.name,
-        `Manually assigned to ${(tech as any).name}.`,
-      )
+      booking as any,
+      'ASSIGNED',
+      req.authUser!.name,
+      `Manually assigned to ${(tech as any).name}.`,
+    )
     : {
-        ...(booking as any),
-        timeline: [
-          ...((booking as any).timeline || []),
-          {
-            status: 'ASSIGNED',
-            at: new Date().toISOString(),
-            by: req.authUser!.name,
-            note: `Reassigned to ${(tech as any).name}.`,
-          },
-        ],
-      };
+      ...(booking as any),
+      timeline: [
+        ...((booking as any).timeline || []),
+        {
+          status: 'ASSIGNED',
+          at: new Date().toISOString(),
+          by: req.authUser!.name,
+          note: `Reassigned to ${(tech as any).name}.`,
+        },
+      ],
+    };
   next.technicianId = (tech as any).id;
   next.shopId = (tech as any).shopId ?? next.shopId;
   next.etaMinutes = 25;
@@ -1584,34 +1584,55 @@ app.post('/api/ops/notifications/read', requireAuth(), async (req: AuthedRequest
   res.json({ ok: true });
 });
 
-// Serve production frontend if built
-const distDir = path.resolve(import.meta.dirname, '..', 'dist');
-if (fs.existsSync(distDir)) {
-  app.use(express.static(distDir));
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api')) {
-      next();
-      return;
-    }
-    res.sendFile(path.join(distDir, 'index.html'));
-  });
-}
-
-async function startServer() {
-  if (!MONGODB_URI) {
-    throw new Error('MONGODB_URI is missing in environment variables (.env).');
+  // Serve production frontend if built (non-Vercel local/VPS server)
+  const distDir = path.resolve(process.cwd(), 'dist');
+  if (!process.env.VERCEL && fs.existsSync(distDir)) {
+    app.use(express.static(distDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) {
+        next();
+        return;
+      }
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
   }
-  await mongoose.connect(MONGODB_URI);
-  console.log('Connected to MongoDB Atlas');
-  await seedDatabaseIfEmpty(false);
-  console.log('MongoDB seed check complete');
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`HomeFix API server listening on http://localhost:${PORT}`);
-  });
-}
+    const globalCache = globalThis as unknown as {
+      __homefixDbReady?: Promise<void>;
+    };
 
-startServer().catch((err) => {
-  console.error('Failed to start HomeFix backend:', err);
-  process.exit(1);
-});
+    export async function ensureDbReady(): Promise<void> {
+      if (!MONGODB_URI) {
+        throw new Error('MONGODB_URI is missing in environment variables.');
+      }
+      if (!globalCache.__homefixDbReady) {
+        globalCache.__homefixDbReady = (async () => {
+          if (mongoose.connection.readyState !== 1) {
+            await mongoose.connect(MONGODB_URI);
+            console.log('Connected to MongoDB Atlas');
+          }
+          await seedDatabaseIfEmpty(false);
+          console.log('MongoDB seed check complete');
+        })().catch((err) => {
+          globalCache.__homefixDbReady = undefined;
+          throw err;
+        });
+      }
+      return globalCache.__homefixDbReady;
+    }
+
+    export { app };
+
+    async function startServer() {
+      await ensureDbReady();
+      app.listen(PORT, '0.0.0.0', () => {
+        console.log(`HomeFix API server listening on http://localhost:${PORT}`);
+      });
+    }
+
+    if (!process.env.VERCEL) {
+      startServer().catch((err) => {
+        console.error('Failed to start HomeFix backend:', err);
+        process.exit(1);
+      });
+    }
