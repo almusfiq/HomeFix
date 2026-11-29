@@ -14,6 +14,7 @@ import {
   Users,
 } from 'lucide-react';
 import { DashboardShell, type DashboardNavItem } from '../../components/dashboard/DashboardShell';
+import { ProfileEditorCard } from '../../components/dashboard/ProfileEditorCard';
 import {
   BookingStatusBadge,
   SectionTabs,
@@ -27,7 +28,7 @@ import { directoryService } from '../../services/directoryService';
 import { formatBdt } from '../../utils/directoryFilters';
 
 export function ShopDashboardPage() {
-  const { user } = useAuth();
+  const { user, updateProfile } = useAuth();
   const {
     bookings,
     payouts,
@@ -87,7 +88,7 @@ export function ShopDashboardPage() {
   );
 
   const [activeTab, setActiveTab] = useState('overview');
-  const [teamSubTab, setTeamSubTab] = useState<'staff' | 'parts'>('staff');
+  const [teamSubTab, setTeamSubTab] = useState<'staff' | 'parts' | 'profile'>('staff');
   const [selectedStaffByBooking, setSelectedStaffByBooking] = useState<Record<string, string>>({});
 
   // Invite Staff Form
@@ -182,6 +183,10 @@ export function ShopDashboardPage() {
       activeTab={activeTab}
       onTabChange={setActiveTab}
       navItems={navItems}
+      onOpenProfile={() => {
+        setTeamSubTab('profile');
+        setActiveTab('team');
+      }}
       headerAction={
         <Link
           to={`/shops/${shop.slug}`}
@@ -443,6 +448,7 @@ export function ShopDashboardPage() {
             tabs={[
               { id: 'staff', label: 'Staff Roster', badge: baseStaff.length + extraStaff.length },
               { id: 'parts', label: 'Spare Parts Stock', badge: myParts.length },
+              { id: 'profile', label: 'Profile & Photo' },
             ]}
           />
 
@@ -665,6 +671,28 @@ export function ShopDashboardPage() {
                 </button>
               </form>
             </div>
+          )}
+
+          {teamSubTab === 'profile' && (
+            <ProfileEditorCard
+              title="Shop Manager Name & Photo"
+              subtitle="Update your display name, contact number, primary area, and profile picture."
+              initialValues={{
+                name: user?.name ?? shop.name,
+                phone: user?.phone ?? '',
+                areaId: user?.areaId ?? shop.primaryAreaId,
+                photoUrl: user?.photoUrl ?? '',
+              }}
+              onSave={async (values) => {
+                await updateProfile({
+                  name: values.name,
+                  phone: values.phone,
+                  areaId: values.areaId,
+                  photoUrl: values.photoUrl,
+                });
+                pushToast('Shop profile updated', 'success');
+              }}
+            />
           )}
         </div>
       )}

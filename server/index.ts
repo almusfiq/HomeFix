@@ -169,7 +169,7 @@ function normalizePhone(raw: string): string {
 }
 
 const app = express();
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '5mb' }));
 
 // Health check
 app.get('/api/health', (_req, res) => {
@@ -544,17 +544,49 @@ app.get('/api/auth/me', requireAuth(), (req: AuthedRequest, res) => {
 
 app.patch('/api/auth/profile', requireAuth(), async (req: AuthedRequest, res) => {
   try {
-    const { name, phone, areaId } = req.body ?? {};
+    const { name, phone, areaId, photoUrl } = req.body ?? {};
     const patch: Record<string, string> = {};
-    if (name && String(name).trim()) patch.name = String(name).trim();
+    if (name && String(name).trim()) {
+      patch.name = String(name).trim();
+      patch.nameBn = String(name).trim();
+    }
     if (phone && String(phone).trim()) patch.phone = normalizePhone(String(phone));
     if (areaId && String(areaId).trim()) patch.areaId = String(areaId).trim();
+    if (typeof photoUrl === 'string') {
+      const cleanedUrl = photoUrl.trim();
+      if (
+        cleanedUrl === '' ||
+        cleanedUrl.startsWith('data:image/') ||
+        cleanedUrl.startsWith('http://') ||
+        cleanedUrl.startsWith('https://') ||
+        cleanedUrl.startsWith('/')
+      ) {
+        patch.photoUrl = cleanedUrl;
+      }
+    }
 
     const updated = await UserModel.findOneAndUpdate(
       { uid: req.authUser!.uid },
       { $set: patch },
       { new: true },
     ).lean();
+
+    if (req.authUser!.role === 'technician' && req.authUser!.technicianId) {
+      const techPatch: Record<string, string> = {};
+      if (patch.name) {
+        techPatch.name = patch.name;
+        techPatch.nameBn = patch.name;
+      }
+      if (typeof patch.photoUrl === 'string') {
+        techPatch.photoUrl = patch.photoUrl;
+      }
+      if (Object.keys(techPatch).length > 0) {
+        await TechnicianModel.updateOne(
+          { id: req.authUser!.technicianId },
+          { $set: techPatch },
+        );
+      }
+    }
 
     res.json({ user: sanitizeUser(updated as Record<string, any>) });
   } catch (err) {
@@ -1568,6 +1600,101 @@ app.patch('/api/ops/admin/technicians/:id/toggle-verify', requireAuth(['admin'])
     `${tech.isVerified ? 'Verified' : 'Unverified'} technician ${tech.id}.`,
   );
   res.json({ isVerified: tech.isVerified });
+});
+
+app.patch('/api/ops/admin/users/:uid', requireAuth(['admin']), async (req: AuthedRequest, res) => {
+  try {
+    const { name, phone, areaId, photoUrl } = req.body ?? {};
+    const patch: Record<string, string> = {};
+    if (name && String(name).trim()) {
+      patch.name = String(name).trim();
+      patch.nameBn = String(name).trim();
+    }
+    if (phone && String(phone).trim()) patch.phone = normalizePhone(String(phone));
+    if (areaId && String(areaId).trim()) patch.areaId = String(areaId).trim();
+    if (typeof photoUrl === 'string') patch.photoUrl = photoUrl.trim();
+
+    const updated = await UserModel.findOneAndUpdate(
+      { uid: req.params.uid },
+      { $set: patch },
+      { new: true },
+    ).lean();
+
+    if (!updated) {
+      res.status(404).json({ error: 'User not found.' });
+      return;
+    }
+
+    if ((updated as any).technicianId) {
+      const techPatch: Record<string, string> = {};
+      if (patch.name) {
+        techPatch.name = patch.name;
+        techPatch.nameBn = patch.name;
+      }
+      if (typeof patch.photoUrl === 'string') techPatch.photoUrl = patch.photoUrl;
+      if (Object.keys(techPatch).length > 0) {
+        await TechnicianModel.updateOne({ id: (updated as any).technicianId }, { $set: techPatch });
+      }
+    }
+
+    await addAuditLog(
+      req.authUser!.name,
+      'admin',
+      'USER_PROFILE_UPDATED',
+      (updated as any).name,
+      `Updated profile for ${(updated as any).uid}.`,
+    );
+    res.json({ user: sanitizeUser(updated as Record<string, any>) });
+  } catch (err) {
+    console.error('Admin update user error:', err);
+    res.status(500).json({ error: 'Could not update user profile.' });
+  }
+});
+
+app.patch('/api/ops/admin/technicians/:id', requireAuth(['admin']), async (req: AuthedRequest, res) => {
+  try {
+    const { name, photoUrl, specialty } = req.body ?? {};
+    const techPatch: Record<string, string> = {};
+    if (name && String(name).trim()) {
+      techPatch.name = String(name).trim();
+      techPatch.nameBn = String(name).trim();
+    }
+    if (typeof photoUrl === 'string') techPatch.photoUrl = photoUrl.trim();
+    if (specialty && String(specialty).trim()) techPatch.specialty = String(specialty).trim();
+
+    const updatedTech = await TechnicianModel.findOneAndUpdate(
+      { id: req.params.id },
+      { $set: techPatch },
+      { new: true },
+    ).lean();
+
+    if (!updatedTech) {
+      res.status(404).json({ error: 'Technician not found.' });
+      return;
+    }
+
+    const userPatch: Record<string, string> = {};
+    if (techPatch.name) {
+      userPatch.name = techPatch.name;
+      userPatch.nameBn = techPatch.name;
+    }
+    if (typeof techPatch.photoUrl === 'string') userPatch.photoUrl = techPatch.photoUrl;
+    if (Object.keys(userPatch).length > 0) {
+      await UserModel.updateMany({ technicianId: req.params.id }, { $set: userPatch });
+    }
+
+    await addAuditLog(
+      req.authUser!.name,
+      'admin',
+      'TECH_PROFILE_UPDATED',
+      (updatedTech as any).name || req.params.id,
+      `Updated technician profile ${req.params.id}.`,
+    );
+    res.json({ technician: updatedTech });
+  } catch (err) {
+    console.error('Admin update technician error:', err);
+    res.status(500).json({ error: 'Could not update technician.' });
+  }
 });
 
 app.post('/api/ops/admin/reset-demo', requireAuth(['admin']), async (_req, res) => {

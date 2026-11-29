@@ -13,6 +13,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useAppData } from '../../context/AppDataContext';
 import { useI18n } from '../../context/I18nContext';
 import { useDirectory } from '../../context/DirectoryContext';
+import { UserAvatar } from './ProfileEditorCard';
 
 export interface DashboardNavItem {
   id: string;
@@ -29,6 +30,7 @@ interface DashboardShellProps {
   onTabChange: (tabId: string) => void;
   navItems: DashboardNavItem[];
   headerAction?: React.ReactNode;
+  onOpenProfile?: () => void;
   children: React.ReactNode;
 }
 
@@ -99,6 +101,7 @@ export function DashboardShell({
   onTabChange,
   navItems,
   headerAction,
+  onOpenProfile,
   children,
 }: DashboardShellProps) {
   const { user, logout } = useAuth();
@@ -154,13 +157,30 @@ export function DashboardShell({
         </span>
       </div>
 
-      <div className={`px-4 py-3.5 border-b ${theme.sidebarBorder}`}>
-        <p className={`text-xs font-bold truncate ${theme.sidebarText}`}>
-          {user?.name ?? roleTitle}
-        </p>
-        <p className={`text-[11px] truncate mt-0.5 tabular-nums ${theme.sidebarMuted}`}>
-          {user?.email || user?.phone}
-        </p>
+      <div
+        onClick={() => {
+          if (onOpenProfile) {
+            onOpenProfile();
+            setMobileMenuOpen(false);
+          }
+        }}
+        className={`px-4 py-3.5 border-b ${theme.sidebarBorder} flex items-center gap-3 ${
+          onOpenProfile ? 'cursor-pointer hover:opacity-85 transition-opacity' : ''
+        }`}
+      >
+        <UserAvatar
+          name={user?.name ?? roleTitle}
+          photoUrl={user?.photoUrl}
+          sizeClass="w-9 h-9 text-xs"
+        />
+        <div className="min-w-0">
+          <p className={`text-xs font-bold truncate ${theme.sidebarText}`}>
+            {user?.name ?? roleTitle}
+          </p>
+          <p className={`text-[11px] truncate mt-0.5 tabular-nums ${theme.sidebarMuted}`}>
+            {onOpenProfile ? 'Edit profile & photo' : user?.email || user?.phone}
+          </p>
+        </div>
       </div>
 
       <nav aria-label={`${roleTitle} navigation`} className="flex-1 overflow-y-auto p-3 space-y-1">

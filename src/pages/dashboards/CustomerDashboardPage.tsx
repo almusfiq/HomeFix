@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CheckCircle2,
   ClipboardList,
   Home,
   LifeBuoy,
@@ -16,6 +15,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { DashboardShell, type DashboardNavItem } from '../../components/dashboard/DashboardShell';
+import { ProfileEditorCard } from '../../components/dashboard/ProfileEditorCard';
 import {
   BookingProgressBar,
   BookingStatusBadge,
@@ -155,10 +155,6 @@ export function CustomerDashboardPage() {
   >('Service Quality');
   const [ticketSubject, setTicketSubject] = useState('');
   const [ticketMessage, setTicketMessage] = useState('');
-
-  // Settings Form
-  const [profileName, setProfileName] = useState(user?.name ?? '');
-  const [profilePhone, setProfilePhone] = useState(user?.phone ?? '');
 
   const selectedBooking: Booking | undefined =
     myBookings.find((b) => b.id === selectedBookingId) ?? myBookings[0];
@@ -432,6 +428,10 @@ export function CustomerDashboardPage() {
       activeTab={activeTab}
       onTabChange={setActiveTab}
       navItems={navItems}
+      onOpenProfile={() => {
+        setHelpSubTab('settings');
+        setActiveTab('help');
+      }}
       headerAction={
         <button
           type="button"
@@ -1736,50 +1736,25 @@ export function CustomerDashboardPage() {
           )}
 
           {helpSubTab === 'settings' && (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                updateProfile({ name: profileName, phone: profilePhone });
+            <ProfileEditorCard
+              title="Your Profile & Photo"
+              subtitle="Update your name, mobile number, primary Dhaka area, and profile picture."
+              initialValues={{
+                name: user?.name ?? '',
+                phone: user?.phone ?? '',
+                areaId: user?.areaId ?? 'gulshan',
+                photoUrl: user?.photoUrl ?? '',
+              }}
+              onSave={async (values) => {
+                await updateProfile({
+                  name: values.name,
+                  phone: values.phone,
+                  areaId: values.areaId,
+                  photoUrl: values.photoUrl,
+                });
                 pushToast('Profile updated', 'success');
               }}
-              className="bg-white rounded-2xl border border-[#E2E8F0] p-6 max-w-xl space-y-4"
-            >
-              <h2 className="text-base font-bold text-[#0F172A]">Your Contact Details</h2>
-              <div>
-                <label htmlFor="cust-name" className="block text-xs font-semibold text-[#0F172A] mb-1">
-                  Full Name
-                </label>
-                <input
-                  id="cust-name"
-                  type="text"
-                  value={profileName}
-                  onChange={(e) => setProfileName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
-                />
-              </div>
-              <div>
-                <label htmlFor="cust-phone" className="block text-xs font-semibold text-[#0F172A] mb-1">
-                  Mobile Number
-                </label>
-                <input
-                  id="cust-phone"
-                  type="tel"
-                  value={profilePhone}
-                  onChange={(e) => setProfilePhone(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm tabular-nums"
-                />
-              </div>
-              <div className="flex items-center gap-2 text-xs text-[#047857]">
-                <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                SMS & booking alerts enabled
-              </div>
-              <button
-                type="submit"
-                className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#2563EB] text-white"
-              >
-                Save Changes
-              </button>
-            </form>
+            />
           )}
         </div>
       )}

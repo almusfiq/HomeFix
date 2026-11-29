@@ -176,6 +176,14 @@ interface AppDataContextValue extends OpsStoreState {
   createCoupon: (coupon: Omit<Coupon, 'id' | 'usedCount'>, adminName: string) => Promise<void>;
   toggleReviewHidden: (reviewId: string, adminName: string) => Promise<void>;
   toggleTechnicianVerified: (techId: string) => Promise<void>;
+  adminUpdateUserProfile: (
+    uid: string,
+    patch: { name?: string; phone?: string; areaId?: string; photoUrl?: string },
+  ) => Promise<void>;
+  adminUpdateTechnicianProfile: (
+    techId: string,
+    patch: { name?: string; photoUrl?: string; specialty?: string },
+  ) => Promise<void>;
   replyToReview: (reviewId: string, replyText: string) => Promise<void>;
   markNotificationsRead: (role: UserRole) => Promise<void>;
   resetDemoData: () => Promise<void>;
@@ -618,6 +626,28 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     await Promise.all([refreshData(), directoryService.refreshFromApi()]);
   };
 
+  const adminUpdateUserProfile: AppDataContextValue['adminUpdateUserProfile'] = async (
+    uid,
+    patch,
+  ) => {
+    await apiRequest(`/api/ops/admin/users/${uid}`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+    });
+    await Promise.all([refreshData(), directoryService.refreshFromApi()]);
+  };
+
+  const adminUpdateTechnicianProfile: AppDataContextValue['adminUpdateTechnicianProfile'] = async (
+    techId,
+    patch,
+  ) => {
+    await apiRequest(`/api/ops/admin/technicians/${techId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+    });
+    await Promise.all([refreshData(), directoryService.refreshFromApi()]);
+  };
+
   const replyToReview: AppDataContextValue['replyToReview'] = async (reviewId, replyText) => {
     if (!replyText.trim()) return;
     await apiRequest(`/api/ops/reviews/${reviewId}/reply`, {
@@ -685,6 +715,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       createCoupon,
       toggleReviewHidden,
       toggleTechnicianVerified,
+      adminUpdateUserProfile,
+      adminUpdateTechnicianProfile,
       replyToReview,
       markNotificationsRead,
       resetDemoData,

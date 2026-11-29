@@ -16,6 +16,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { DashboardShell, type DashboardNavItem } from '../../components/dashboard/DashboardShell';
+import { ProfileEditorCard } from '../../components/dashboard/ProfileEditorCard';
 import {
   BookingProgressBar,
   BookingStatusBadge,
@@ -32,7 +33,7 @@ import type { BookingStatus, QuoteLineItem } from '../../types/dashboard';
 import { formatBdt } from '../../utils/directoryFilters';
 
 export function TechnicianDashboardPage() {
-  const { user } = useAuth();
+  const { user, updateProfile } = useAuth();
   const {
     bookings,
     offers,
@@ -84,7 +85,7 @@ export function TechnicianDashboardPage() {
 
   const [activeTab, setActiveTab] = useState('overview');
   const [jobSubTab, setJobSubTab] = useState<'details' | 'quote' | 'chat'>('details');
-  const [moreSubTab, setMoreSubTab] = useState<'earnings' | 'schedule' | 'setup'>('earnings');
+  const [moreSubTab, setMoreSubTab] = useState<'earnings' | 'schedule' | 'setup' | 'profile'>('earnings');
   const [selectedJobId, setSelectedJobId] = useState<string>(activeJobs[0]?.id ?? myBookings[0]?.id ?? '');
   const [nowMs, setNowMs] = useState(() => Date.now());
 
@@ -202,6 +203,10 @@ export function TechnicianDashboardPage() {
       activeTab={activeTab}
       onTabChange={setActiveTab}
       navItems={navItems}
+      onOpenProfile={() => {
+        setMoreSubTab('profile');
+        setActiveTab('earnings');
+      }}
       headerAction={
         <button
           type="button"
@@ -765,6 +770,7 @@ export function TechnicianDashboardPage() {
               { id: 'earnings', label: 'Earnings & Withdraw' },
               { id: 'schedule', label: 'Schedule & History', badge: myBookings.length },
               { id: 'setup', label: 'My Rates & Areas' },
+              { id: 'profile', label: 'Profile & Photo' },
             ]}
           />
 
@@ -1010,6 +1016,28 @@ export function TechnicianDashboardPage() {
                 </div>
               </div>
             </div>
+          )}
+
+          {moreSubTab === 'profile' && (
+            <ProfileEditorCard
+              title="Technician Name & Profile Photo"
+              subtitle="Updates your account and public Dhaka technician listing."
+              initialValues={{
+                name: user?.name ?? techProfile.name,
+                phone: user?.phone ?? '',
+                areaId: user?.areaId ?? techProfile.primaryAreaId,
+                photoUrl: user?.photoUrl ?? techProfile.photoUrl ?? '',
+              }}
+              onSave={async (values) => {
+                await updateProfile({
+                  name: values.name,
+                  phone: values.phone,
+                  areaId: values.areaId,
+                  photoUrl: values.photoUrl,
+                });
+                pushToast('Technician profile updated', 'success');
+              }}
+            />
           )}
         </div>
       )}

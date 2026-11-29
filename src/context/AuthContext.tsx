@@ -28,7 +28,9 @@ interface AuthContextValue {
   }) => Promise<DemoAccount>;
   registerAccount: (payload: RegisterAccountPayload) => Promise<DemoAccount>;
   loginAdmin: (params: { identifier: string; password: string }) => Promise<DemoAccount>;
-  updateProfile: (patch: Partial<Pick<DemoAccount, 'name' | 'phone' | 'areaId'>>) => Promise<void>;
+  updateProfile: (
+    patch: Partial<Pick<DemoAccount, 'name' | 'phone' | 'areaId' | 'photoUrl'>>,
+  ) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -102,6 +104,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       body: JSON.stringify(patch),
     });
     setUser(res.user);
+    if (res.user.role === 'technician' || res.user.role === 'shop') {
+      await directoryService.refreshFromApi();
+    }
   };
 
   const logout = async () => {

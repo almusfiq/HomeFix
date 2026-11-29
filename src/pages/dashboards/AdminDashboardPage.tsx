@@ -8,6 +8,7 @@ import {
   EyeOff,
   Home,
   MapPin,
+  Pencil,
   Radio,
   RotateCcw,
   Settings,
@@ -18,6 +19,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { DashboardShell, type DashboardNavItem } from '../../components/dashboard/DashboardShell';
+import { ProfileEditorCard, UserAvatar } from '../../components/dashboard/ProfileEditorCard';
 import {
   BookingStatusBadge,
   SectionTabs,
@@ -32,7 +34,7 @@ import type { BookingStatus } from '../../types/dashboard';
 import { formatBdt } from '../../utils/directoryFilters';
 
 export function AdminDashboardPage() {
-  const { user } = useAuth();
+  const { user, updateProfile } = useAuth();
   const {
     bookings,
     addresses,
@@ -60,6 +62,8 @@ export function AdminDashboardPage() {
     createCoupon,
     toggleReviewHidden,
     toggleTechnicianVerified,
+    adminUpdateUserProfile,
+    adminUpdateTechnicianProfile,
     resetDemoData,
   } = useAppData();
   const { pushToast, directoryVersion } = useDirectory();
@@ -82,9 +86,11 @@ export function AdminDashboardPage() {
   const [techFilter, setTechFilter] = useState<'all' | 'online' | 'verified' | 'unverified'>('all');
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
   const [selectedTechId, setSelectedTechId] = useState<string | null>(null);
+  const [editingCustomer, setEditingCustomer] = useState(false);
+  const [editingTech, setEditingTech] = useState(false);
   const [bookingsSubTab, setBookingsSubTab] = useState<'all' | 'warranty' | 'tickets'>('all');
   const [approvalsSubTab, setApprovalsSubTab] = useState<'verifications' | 'payouts' | 'moderation'>('verifications');
-  const [settingsSubTab, setSettingsSubTab] = useState<'rules' | 'rates' | 'coupons'>('rules');
+  const [settingsSubTab, setSettingsSubTab] = useState<'rules' | 'rates' | 'coupons' | 'profile'>('rules');
 
   const [bookingSearch, setBookingSearch] = useState('');
   const [bookingStatusFilter, setBookingStatusFilter] = useState<'all' | BookingStatus>('all');
@@ -286,6 +292,10 @@ export function AdminDashboardPage() {
       activeTab={activeTab}
       onTabChange={setActiveTab}
       navItems={navItems}
+      onOpenProfile={() => {
+        setSettingsSubTab('profile');
+        setActiveTab('settings');
+      }}
       headerAction={
         <button
           type="button"
@@ -719,8 +729,17 @@ export function AdminDashboardPage() {
                               className={`hover:bg-[#F8FAFC]/70 ${isSelected ? 'bg-[#EEF2F7]/40' : ''}`}
                             >
                               <td className="py-3 px-4">
-                                <p className="font-bold text-[#0F172A]">{cust.name}</p>
-                                <p className="text-[11px] text-[#475569] font-mono">{cust.uid}</p>
+                                <div className="flex items-center gap-2.5">
+                                  <UserAvatar
+                                    name={cust.name}
+                                    photoUrl={cust.photoUrl}
+                                    sizeClass="w-8 h-8 text-[11px]"
+                                  />
+                                  <div className="min-w-0">
+                                    <p className="font-bold text-[#0F172A] truncate">{cust.name}</p>
+                                    <p className="text-[11px] text-[#475569] font-mono">{cust.uid}</p>
+                                  </div>
+                                </div>
                               </td>
                               <td className="py-3 px-4">
                                 <p className="font-medium tabular-nums">{cust.phone}</p>
@@ -738,7 +757,10 @@ export function AdminDashboardPage() {
                               <td className="py-3 px-4 text-right">
                                 <button
                                   type="button"
-                                  onClick={() => setSelectedCustomerId(cust.uid)}
+                                  onClick={() => {
+                                    setSelectedCustomerId(cust.uid);
+                                    setEditingCustomer(false);
+                                  }}
                                   className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0F172A] text-white hover:bg-[#2563EB]"
                                 >
                                   View
@@ -756,26 +778,69 @@ export function AdminDashboardPage() {
               {selectedCustomer && (
                 <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5">
                   <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
-                    <div>
-                      <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#2563EB]/12 text-[#1D4ED8]">
-                        Customer Profile
-                      </span>
-                      <h3 className="text-lg font-bold text-[#0F172A] mt-1.5">
-                        {selectedCustomer.name}
-                      </h3>
-                      <p className="text-xs text-[#475569] tabular-nums">
-                        {selectedCustomer.phone} · {selectedCustomer.email}
-                      </p>
+                    <div className="flex items-start gap-3 min-w-0">
+                      <UserAvatar
+                        name={selectedCustomer.name}
+                        photoUrl={selectedCustomer.photoUrl}
+                        sizeClass="w-11 h-11 text-sm"
+                      />
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#2563EB]/12 text-[#1D4ED8]">
+                          Customer Profile
+                        </span>
+                        <h3 className="text-lg font-bold text-[#0F172A] mt-1.5 truncate">
+                          {selectedCustomer.name}
+                        </h3>
+                        <p className="text-xs text-[#475569] tabular-nums truncate">
+                          {selectedCustomer.phone} · {selectedCustomer.email}
+                        </p>
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCustomerId(null)}
-                      aria-label="Close customer details"
-                      className="p-1.5 rounded-full border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setEditingCustomer((prev) => !prev)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[#E2E8F0] text-[11px] font-semibold text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB]"
+                      >
+                        <Pencil className="w-3 h-3" aria-hidden="true" />
+                        {editingCustomer ? 'Cancel' : 'Edit'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCustomerId(null);
+                          setEditingCustomer(false);
+                        }}
+                        aria-label="Close customer details"
+                        className="p-1.5 rounded-full border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
+
+                  {editingCustomer && (
+                    <ProfileEditorCard
+                      key={selectedCustomer.uid}
+                      title="Edit Customer Name & Picture"
+                      initialValues={{
+                        name: selectedCustomer.name,
+                        phone: selectedCustomer.phone,
+                        areaId: selectedCustomer.areaId,
+                        photoUrl: selectedCustomer.photoUrl ?? '',
+                      }}
+                      onSave={async (values) => {
+                        await adminUpdateUserProfile(selectedCustomer.uid, {
+                          name: values.name,
+                          phone: values.phone,
+                          areaId: values.areaId,
+                          photoUrl: values.photoUrl,
+                        });
+                        setEditingCustomer(false);
+                        pushToast(`Updated ${values.name}`, 'success');
+                      }}
+                    />
+                  )}
 
                   <div className="grid grid-cols-3 gap-2 text-xs bg-[#F8FAFC] rounded-xl p-3 border border-[#E2E8F0] tabular-nums">
                     <div>
@@ -940,8 +1005,17 @@ export function AdminDashboardPage() {
                             className={`hover:bg-[#F8FAFC]/70 ${isSelected ? 'bg-[#EEF2F7]/40' : ''}`}
                           >
                             <td className="py-3 px-4">
-                              <p className="font-bold text-[#0F172A]">{tech.name}</p>
-                              <p className="text-[11px] text-[#475569]">{tech.specialty}</p>
+                              <div className="flex items-center gap-2.5">
+                                <UserAvatar
+                                  name={tech.name}
+                                  photoUrl={tech.photoUrl}
+                                  sizeClass="w-8 h-8 text-[11px]"
+                                />
+                                <div className="min-w-0">
+                                  <p className="font-bold text-[#0F172A] truncate">{tech.name}</p>
+                                  <p className="text-[11px] text-[#475569] truncate">{tech.specialty}</p>
+                                </div>
+                              </div>
                             </td>
                             <td className="py-3 px-4">
                               <p className="font-medium">
@@ -994,7 +1068,10 @@ export function AdminDashboardPage() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => setSelectedTechId(tech.id)}
+                                  onClick={() => {
+                                    setSelectedTechId(tech.id);
+                                    setEditingTech(false);
+                                  }}
                                   className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0F172A] text-white hover:bg-[#2563EB]"
                                 >
                                   View
@@ -1014,30 +1091,74 @@ export function AdminDashboardPage() {
                 const techBookings = bookings.filter((b) => b.technicianId === selectedTech.id);
                 return (
                   <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5">
-                    <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
-                      <div>
+                  <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <UserAvatar
+                        name={selectedTech.name}
+                        photoUrl={selectedTech.photoUrl}
+                        sizeClass="w-11 h-11 text-sm"
+                      />
+                      <div className="min-w-0">
                         <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#047857]/12 text-[#047857]">
                           {selectedTech.tier} Technician
                         </span>
-                        <h3 className="text-lg font-bold text-[#0F172A] mt-1.5">
+                        <h3 className="text-lg font-bold text-[#0F172A] mt-1.5 truncate">
                           {selectedTech.name}
                         </h3>
-                        <p className="text-xs text-[#475569]">{selectedTech.specialty}</p>
+                        <p className="text-xs text-[#475569] truncate">{selectedTech.specialty}</p>
                         {linkedUser && (
-                          <p className="text-xs text-[#047857] font-medium mt-1 tabular-nums">
+                          <p className="text-xs text-[#047857] font-medium mt-1 tabular-nums truncate">
                             Account: {linkedUser.phone} · {linkedUser.email}
                           </p>
                         )}
                       </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
-                        onClick={() => setSelectedTechId(null)}
+                        onClick={() => setEditingTech((prev) => !prev)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[#E2E8F0] text-[11px] font-semibold text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB]"
+                      >
+                        <Pencil className="w-3 h-3" aria-hidden="true" />
+                        {editingTech ? 'Cancel' : 'Edit'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedTechId(null);
+                          setEditingTech(false);
+                        }}
                         aria-label="Close technician details"
                         className="p-1.5 rounded-full border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]"
                       >
                         <X className="w-4 h-4" />
                       </button>
                     </div>
+                  </div>
+
+                  {editingTech && (
+                    <ProfileEditorCard
+                      key={selectedTech.id}
+                      title="Edit Technician Name & Picture"
+                      showPhone={false}
+                      showArea={false}
+                      showSpecialty
+                      initialValues={{
+                        name: selectedTech.name,
+                        photoUrl: selectedTech.photoUrl ?? '',
+                        specialty: selectedTech.specialty,
+                      }}
+                      onSave={async (values) => {
+                        await adminUpdateTechnicianProfile(selectedTech.id, {
+                          name: values.name,
+                          photoUrl: values.photoUrl,
+                          specialty: values.specialty,
+                        });
+                        setEditingTech(false);
+                        pushToast(`Updated ${values.name}`, 'success');
+                      }}
+                    />
+                  )}
 
                     <p className="text-xs text-[#475569] leading-relaxed">{selectedTech.bio}</p>
 
@@ -1344,6 +1465,7 @@ export function AdminDashboardPage() {
               { id: 'rules', label: 'Dispatch & Commission' },
               { id: 'rates', label: 'Service Price Bounds' },
               { id: 'coupons', label: 'Promo Coupons', badge: coupons.length },
+              { id: 'profile', label: 'Admin Profile' },
             ]}
           />
 
@@ -1578,6 +1700,28 @@ export function AdminDashboardPage() {
                 ))}
               </div>
             </div>
+          )}
+
+          {settingsSubTab === 'profile' && (
+            <ProfileEditorCard
+              title="Admin Name & Profile Picture"
+              subtitle="Update your administrator display name, phone, area, and profile photo."
+              initialValues={{
+                name: user?.name ?? adminName,
+                phone: user?.phone ?? '',
+                areaId: user?.areaId ?? 'gulshan',
+                photoUrl: user?.photoUrl ?? '',
+              }}
+              onSave={async (values) => {
+                await updateProfile({
+                  name: values.name,
+                  phone: values.phone,
+                  areaId: values.areaId,
+                  photoUrl: values.photoUrl,
+                });
+                pushToast('Admin profile updated', 'success');
+              }}
+            />
           )}
         </div>
       )}
