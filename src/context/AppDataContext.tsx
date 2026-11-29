@@ -9,6 +9,7 @@ import type {
   Coupon,
   CustomerAddress,
   CustomerAppliance,
+  DemoAccount,
   DispatchOffer,
   NotificationItem,
   PaymentMethod,
@@ -49,6 +50,7 @@ interface OpsStoreState {
   hiddenReviewIds: string[];
   reviewReplies: Record<string, string>;
   servicePriceLimits: Record<string, { minPrice: number; maxPrice: number; visitFee: number }>;
+  users: DemoAccount[];
 }
 
 function createEmptyStore(): OpsStoreState {
@@ -73,6 +75,7 @@ function createEmptyStore(): OpsStoreState {
     hiddenReviewIds: [],
     reviewReplies: {},
     servicePriceLimits: {},
+    users: [],
   };
 }
 
@@ -172,6 +175,7 @@ interface AppDataContextValue extends OpsStoreState {
   toggleCoupon: (couponId: string, adminName: string) => Promise<void>;
   createCoupon: (coupon: Omit<Coupon, 'id' | 'usedCount'>, adminName: string) => Promise<void>;
   toggleReviewHidden: (reviewId: string, adminName: string) => Promise<void>;
+  toggleTechnicianVerified: (techId: string) => Promise<void>;
   replyToReview: (reviewId: string, replyText: string) => Promise<void>;
   markNotificationsRead: (role: UserRole) => Promise<void>;
   resetDemoData: () => Promise<void>;
@@ -607,6 +611,13 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     await Promise.all([refreshData(), directoryService.refreshFromApi()]);
   };
 
+  const toggleTechnicianVerified: AppDataContextValue['toggleTechnicianVerified'] = async (
+    techId,
+  ) => {
+    await apiRequest(`/api/ops/admin/technicians/${techId}/toggle-verify`, { method: 'PATCH' });
+    await Promise.all([refreshData(), directoryService.refreshFromApi()]);
+  };
+
   const replyToReview: AppDataContextValue['replyToReview'] = async (reviewId, replyText) => {
     if (!replyText.trim()) return;
     await apiRequest(`/api/ops/reviews/${reviewId}/reply`, {
@@ -673,6 +684,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       toggleCoupon,
       createCoupon,
       toggleReviewHidden,
+      toggleTechnicianVerified,
       replyToReview,
       markNotificationsRead,
       resetDemoData,

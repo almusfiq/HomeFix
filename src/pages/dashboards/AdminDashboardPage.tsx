@@ -13,6 +13,8 @@ import {
   Settings,
   ShieldCheck,
   Sliders,
+  Users,
+  X,
   XCircle,
 } from 'lucide-react';
 import { DashboardShell, type DashboardNavItem } from '../../components/dashboard/DashboardShell';
@@ -33,6 +35,8 @@ export function AdminDashboardPage() {
   const { user } = useAuth();
   const {
     bookings,
+    addresses,
+    appliances,
     payouts,
     coupons,
     warrantyClaims,
@@ -42,6 +46,7 @@ export function AdminDashboardPage() {
     platformSettings,
     hiddenReviewIds,
     servicePriceLimits,
+    users,
     isTechnicianOnline,
     manualAssignBooking,
     cancelBooking,
@@ -54,6 +59,7 @@ export function AdminDashboardPage() {
     toggleCoupon,
     createCoupon,
     toggleReviewHidden,
+    toggleTechnicianVerified,
     resetDemoData,
   } = useAppData();
   const { pushToast, directoryVersion } = useDirectory();
@@ -70,6 +76,12 @@ export function AdminDashboardPage() {
   const adminName = user?.name ?? 'Nusrat Jahan';
 
   const [activeTab, setActiveTab] = useState('overview');
+  const [directorySubTab, setDirectorySubTab] = useState<'customers' | 'technicians' | 'shops'>('customers');
+  const [customerSearch, setCustomerSearch] = useState('');
+  const [techSearch, setTechSearch] = useState('');
+  const [techFilter, setTechFilter] = useState<'all' | 'online' | 'verified' | 'unverified'>('all');
+  const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
+  const [selectedTechId, setSelectedTechId] = useState<string | null>(null);
   const [bookingsSubTab, setBookingsSubTab] = useState<'all' | 'warranty' | 'tickets'>('all');
   const [approvalsSubTab, setApprovalsSubTab] = useState<'verifications' | 'payouts' | 'moderation'>('verifications');
   const [settingsSubTab, setSettingsSubTab] = useState<'rules' | 'rates' | 'coupons'>('rules');
@@ -101,6 +113,47 @@ export function AdminDashboardPage() {
       .reduce((sum, b) => sum + b.pricing.total, 0) + 284500;
   const commissionEarned = Math.round((totalGmv * platformSettings.commissionRate) / 100);
 
+  const customerUsers = useMemo(
+    () => users.filter((u) => u.role === 'customer'),
+    [users],
+  );
+  const filteredCustomers = useMemo(() => {
+    const q = customerSearch.trim().toLowerCase();
+    if (!q) return customerUsers;
+    return customerUsers.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.email.toLowerCase().includes(q) ||
+        c.phone.toLowerCase().includes(q) ||
+        (areasById[c.areaId]?.name ?? '').toLowerCase().includes(q),
+    );
+  }, [customerUsers, customerSearch, areasById]);
+
+  const filteredTechnicians = useMemo(() => {
+    const q = techSearch.trim().toLowerCase();
+    return TECHNICIANS.filter((t) => {
+      const online = isTechnicianOnline(t.id, t.isOnline);
+      if (techFilter === 'online' && !online) return false;
+      if (techFilter === 'verified' && !t.isVerified) return false;
+      if (techFilter === 'unverified' && t.isVerified) return false;
+      if (!q) return true;
+      return (
+        t.name.toLowerCase().includes(q) ||
+        t.specialty.toLowerCase().includes(q) ||
+        (areasById[t.primaryAreaId]?.name ?? '').toLowerCase().includes(q)
+      );
+    });
+  }, [TECHNICIANS, techSearch, techFilter, isTechnicianOnline, areasById]);
+
+  const selectedCustomer = useMemo(
+    () => customerUsers.find((c) => c.uid === selectedCustomerId) ?? null,
+    [customerUsers, selectedCustomerId],
+  );
+  const selectedTech = useMemo(
+    () => TECHNICIANS.find((t) => t.id === selectedTechId) ?? null,
+    [TECHNICIANS, selectedTechId],
+  );
+
   const navItems: DashboardNavItem[] = [
     {
       id: 'overview',
@@ -121,6 +174,13 @@ export function AdminDashboardPage() {
       subtitle: 'Search orders, handle warranty revisits, and close tickets',
       icon: <ClipboardList className="w-4 h-4" />,
       badge: openClaimsCount + openTicketsCount,
+    },
+    {
+      id: 'directory',
+      label: 'Customers & Techs',
+      subtitle: 'View every registered customer, technician, and repair shop',
+      icon: <Users className="w-4 h-4" />,
+      badge: customerUsers.length + TECHNICIANS.length,
     },
     {
       id: 'approvals',
@@ -587,7 +647,503 @@ export function AdminDashboardPage() {
         </div>
       )}
 
-      {/* 4. APPROVALS & TRUST */}
+      {/* 4. CUSTOMERS, TECHNICIANS & SHOPS */}
+      {activeTab === 'directory' && (
+        <div className="space-y-6">
+          <SectionTabs
+            value={directorySubTab}
+            onChange={(tab) => {
+              setDirectorySubTab(tab);
+              setSelectedCustomerId(null);
+              setSelectedTechId(null);
+            }}
+            tabs={[
+              { id: 'customers', label: 'All Customers', badge: customerUsers.length },
+              { id: 'technicians', label: 'All Technicians', badge: TECHNICIANS.length },
+              { id: 'shops', label: 'Repair Shops', badge: SHOPS.length },
+            ]}
+          />
+
+          {/* ALL CUSTOMERS */}
+          {directorySubTab === 'customers' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div
+                className={`${
+                  selectedCustomer ? 'lg:col-span-7' : 'lg:col-span-12'
+                } bg-white rounded-2xl border border-[#E8E2DA] overflow-hidden`}
+              >
+                <div className="p-4 border-b border-[#E8E2DA] flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-base font-bold text-[#14110F]">
+                      Registered Customers ({filteredCustomers.length})
+                    </h2>
+                    <p className="text-xs text-[#6B645E]">
+                      Click View on any customer to inspect their bookings, addresses, and appliances
+                    </p>
+                  </div>
+                  <input
+                    type="search"
+                    value={customerSearch}
+                    onChange={(e) => setCustomerSearch(e.target.value)}
+                    placeholder="Search name, phone, email, or area..."
+                    aria-label="Search customers"
+                    className="w-full sm:w-72 px-3.5 py-2 rounded-full border border-[#E8E2DA] bg-[#FAF8F5] text-xs"
+                  />
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-[#FAF8F5] text-[#6B645E] border-b border-[#E8E2DA]">
+                      <tr>
+                        <th className="py-3 px-4 font-semibold">Customer</th>
+                        <th className="py-3 px-4 font-semibold">Contact</th>
+                        <th className="py-3 px-4 font-semibold">Area</th>
+                        <th className="py-3 px-4 font-semibold text-right">Bookings</th>
+                        <th className="py-3 px-4 font-semibold text-right">Wallet</th>
+                        <th className="py-3 px-4 font-semibold text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E8E2DA]">
+                      {filteredCustomers.length === 0 ? (
+                        <tr>
+                          <td colSpan={6} className="py-8 text-center text-[#6B645E]">
+                            No customers match your search.
+                          </td>
+                        </tr>
+                      ) : (
+                        filteredCustomers.map((cust) => {
+                          const custBookings = bookings.filter((b) => b.customerId === cust.uid);
+                          const isSelected = selectedCustomer?.uid === cust.uid;
+                          return (
+                            <tr
+                              key={cust.uid}
+                              className={`hover:bg-[#FAF8F5]/70 ${isSelected ? 'bg-[#F3E9DC]/40' : ''}`}
+                            >
+                              <td className="py-3 px-4">
+                                <p className="font-bold text-[#14110F]">{cust.name}</p>
+                                <p className="text-[11px] text-[#6B645E] font-mono">{cust.uid}</p>
+                              </td>
+                              <td className="py-3 px-4">
+                                <p className="font-medium tabular-nums">{cust.phone}</p>
+                                <p className="text-[11px] text-[#6B645E]">{cust.email}</p>
+                              </td>
+                              <td className="py-3 px-4">
+                                {areasById[cust.areaId]?.name ?? cust.areaId}
+                              </td>
+                              <td className="py-3 px-4 text-right font-bold tabular-nums">
+                                {custBookings.length}
+                              </td>
+                              <td className="py-3 px-4 text-right font-semibold tabular-nums">
+                                {formatBdt(cust.walletBalance)}
+                              </td>
+                              <td className="py-3 px-4 text-right">
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedCustomerId(cust.uid)}
+                                  className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#14110F] text-white hover:bg-[#F2542D]"
+                                >
+                                  View
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {selectedCustomer && (
+                <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-5">
+                  <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E8E2DA]">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#F2542D]/12 text-[#D94323]">
+                        Customer Profile
+                      </span>
+                      <h3 className="text-lg font-bold text-[#14110F] mt-1.5">
+                        {selectedCustomer.name}
+                      </h3>
+                      <p className="text-xs text-[#6B645E] tabular-nums">
+                        {selectedCustomer.phone} · {selectedCustomer.email}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCustomerId(null)}
+                      aria-label="Close customer details"
+                      className="p-1.5 rounded-full border border-[#E8E2DA] text-[#6B645E] hover:text-[#14110F]"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 text-xs bg-[#FAF8F5] rounded-xl p-3 border border-[#E8E2DA] tabular-nums">
+                    <div>
+                      <span className="text-[#6B645E] block">Area</span>
+                      <strong>{areasById[selectedCustomer.areaId]?.name ?? selectedCustomer.areaId}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[#6B645E] block">Wallet</span>
+                      <strong>{formatBdt(selectedCustomer.walletBalance)}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[#6B645E] block">Ref Code</span>
+                      <strong>{selectedCustomer.referralCode || '—'}</strong>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-bold text-[#14110F] mb-2">
+                      Saved Addresses ({addresses.filter((a) => a.userId === selectedCustomer.uid).length})
+                    </h4>
+                    <div className="space-y-1.5">
+                      {addresses.filter((a) => a.userId === selectedCustomer.uid).length === 0 ? (
+                        <p className="text-xs text-[#6B645E]">No saved addresses.</p>
+                      ) : (
+                        addresses
+                          .filter((a) => a.userId === selectedCustomer.uid)
+                          .map((addr) => (
+                            <div
+                              key={addr.id}
+                              className="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs"
+                            >
+                              <p className="font-semibold text-[#14110F]">{addr.label}</p>
+                              <p className="text-[#6B645E]">{addr.line}</p>
+                            </div>
+                          ))
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-bold text-[#14110F] mb-2">
+                      Appliances ({appliances.filter((a) => a.userId === selectedCustomer.uid).length})
+                    </h4>
+                    <div className="space-y-1.5">
+                      {appliances.filter((a) => a.userId === selectedCustomer.uid).length === 0 ? (
+                        <p className="text-xs text-[#6B645E]">No appliances tracked.</p>
+                      ) : (
+                        appliances
+                          .filter((a) => a.userId === selectedCustomer.uid)
+                          .map((app) => (
+                            <div
+                              key={app.id}
+                              className="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs flex justify-between"
+                            >
+                              <span>
+                                <strong>{app.brand}</strong> {app.type}
+                              </span>
+                              <span className="text-[#0F5132] font-semibold">
+                                {app.amcActive ? 'AMC' : 'Standard'}
+                              </span>
+                            </div>
+                          ))
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-bold text-[#14110F] mb-2">
+                      Bookings ({bookings.filter((b) => b.customerId === selectedCustomer.uid).length})
+                    </h4>
+                    <div className="space-y-2 max-h-56 overflow-y-auto">
+                      {bookings.filter((b) => b.customerId === selectedCustomer.uid).length === 0 ? (
+                        <p className="text-xs text-[#6B645E]">No bookings yet.</p>
+                      ) : (
+                        bookings
+                          .filter((b) => b.customerId === selectedCustomer.uid)
+                          .map((b) => (
+                            <div
+                              key={b.id}
+                              className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs flex items-center justify-between gap-2"
+                            >
+                              <div>
+                                <div className="flex items-center gap-2">
+                                  <span className="font-bold tabular-nums">{b.id}</span>
+                                  <BookingStatusBadge status={b.status} />
+                                </div>
+                                <p className="text-[#6B645E] mt-0.5">
+                                  {servicesById[b.serviceId]?.name} · {b.applianceLabel}
+                                </p>
+                              </div>
+                              <strong className="tabular-nums">{formatBdt(b.pricing.total)}</strong>
+                            </div>
+                          ))
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ALL TECHNICIANS */}
+          {directorySubTab === 'technicians' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div
+                className={`${
+                  selectedTech ? 'lg:col-span-7' : 'lg:col-span-12'
+                } bg-white rounded-2xl border border-[#E8E2DA] overflow-hidden`}
+              >
+                <div className="p-4 border-b border-[#E8E2DA] flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-base font-bold text-[#14110F]">
+                      All Technicians ({filteredTechnicians.length})
+                    </h2>
+                    <p className="text-xs text-[#6B645E]">
+                      Inspect technician details, assigned jobs, and verify or unverify profiles
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      type="search"
+                      value={techSearch}
+                      onChange={(e) => setTechSearch(e.target.value)}
+                      placeholder="Search technician, skill, or area..."
+                      aria-label="Search technicians"
+                      className="w-56 px-3.5 py-2 rounded-full border border-[#E8E2DA] bg-[#FAF8F5] text-xs"
+                    />
+                    <select
+                      value={techFilter}
+                      aria-label="Filter technicians"
+                      onChange={(e) =>
+                        setTechFilter(e.target.value as 'all' | 'online' | 'verified' | 'unverified')
+                      }
+                      className="px-3 py-2 rounded-full border border-[#E8E2DA] bg-[#FAF8F5] text-xs font-semibold"
+                    >
+                      <option value="all">All ({TECHNICIANS.length})</option>
+                      <option value="online">Online Only</option>
+                      <option value="verified">Verified</option>
+                      <option value="unverified">Pending Verification</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-[#FAF8F5] text-[#6B645E] border-b border-[#E8E2DA]">
+                      <tr>
+                        <th className="py-3 px-4 font-semibold">Technician</th>
+                        <th className="py-3 px-4 font-semibold">Area & Tier</th>
+                        <th className="py-3 px-4 font-semibold">Status</th>
+                        <th className="py-3 px-4 font-semibold text-right">Rating / Jobs</th>
+                        <th className="py-3 px-4 font-semibold text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E8E2DA]">
+                      {filteredTechnicians.map((tech) => {
+                        const online = isTechnicianOnline(tech.id, tech.isOnline);
+                        const isSelected = selectedTech?.id === tech.id;
+                        return (
+                          <tr
+                            key={tech.id}
+                            className={`hover:bg-[#FAF8F5]/70 ${isSelected ? 'bg-[#F3E9DC]/40' : ''}`}
+                          >
+                            <td className="py-3 px-4">
+                              <p className="font-bold text-[#14110F]">{tech.name}</p>
+                              <p className="text-[11px] text-[#6B645E]">{tech.specialty}</p>
+                            </td>
+                            <td className="py-3 px-4">
+                              <p className="font-medium">
+                                {areasById[tech.primaryAreaId]?.name ?? tech.primaryAreaId}
+                              </p>
+                              <p className="text-[11px] text-[#6B645E]">{tech.tier} Tier</p>
+                            </td>
+                            <td className="py-3 px-4">
+                              <div className="flex flex-wrap gap-1">
+                                <span
+                                  className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                                    online
+                                      ? 'bg-[#0F5132]/12 text-[#0F5132]'
+                                      : 'bg-neutral-100 text-[#6B645E]'
+                                  }`}
+                                >
+                                  {online ? 'Online' : 'Offline'}
+                                </span>
+                                <span
+                                  className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                                    tech.isVerified
+                                      ? 'bg-emerald-50 text-[#0F5132]'
+                                      : 'bg-amber-50 text-amber-800'
+                                  }`}
+                                >
+                                  {tech.isVerified ? 'Verified' : 'Unverified'}
+                                </span>
+                              </div>
+                            </td>
+                            <td className="py-3 px-4 text-right tabular-nums">
+                              <p className="font-bold">{tech.rating.toFixed(1)}★</p>
+                              <p className="text-[11px] text-[#6B645E]">{tech.jobsCompleted} jobs</p>
+                            </td>
+                            <td className="py-3 px-4 text-right">
+                              <div className="inline-flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    await toggleTechnicianVerified(tech.id);
+                                    pushToast(
+                                      tech.isVerified
+                                        ? `Unverified ${tech.name}`
+                                        : `Verified ${tech.name}`,
+                                      'success',
+                                    );
+                                  }}
+                                  className="px-2.5 py-1.5 rounded-full text-[11px] font-semibold border border-[#E8E2DA] bg-white hover:border-[#14110F]/40"
+                                >
+                                  {tech.isVerified ? 'Unverify' : 'Verify'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedTechId(tech.id)}
+                                  className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#14110F] text-white hover:bg-[#F2542D]"
+                                >
+                                  View
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {selectedTech && (() => {
+                const linkedUser = users.find((u) => u.technicianId === selectedTech.id);
+                const techBookings = bookings.filter((b) => b.technicianId === selectedTech.id);
+                return (
+                  <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2DA] p-6 space-y-5">
+                    <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E8E2DA]">
+                      <div>
+                        <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#0F5132]/12 text-[#0F5132]">
+                          {selectedTech.tier} Technician
+                        </span>
+                        <h3 className="text-lg font-bold text-[#14110F] mt-1.5">
+                          {selectedTech.name}
+                        </h3>
+                        <p className="text-xs text-[#6B645E]">{selectedTech.specialty}</p>
+                        {linkedUser && (
+                          <p className="text-xs text-[#0F5132] font-medium mt-1 tabular-nums">
+                            Account: {linkedUser.phone} · {linkedUser.email}
+                          </p>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedTechId(null)}
+                        aria-label="Close technician details"
+                        className="p-1.5 rounded-full border border-[#E8E2DA] text-[#6B645E] hover:text-[#14110F]"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <p className="text-xs text-[#6B645E] leading-relaxed">{selectedTech.bio}</p>
+
+                    <div className="grid grid-cols-3 gap-2 text-xs bg-[#FAF8F5] rounded-xl p-3 border border-[#E8E2DA] tabular-nums">
+                      <div>
+                        <span className="text-[#6B645E] block">Rating</span>
+                        <strong>{selectedTech.rating.toFixed(1)}★ ({selectedTech.ratingCount})</strong>
+                      </div>
+                      <div>
+                        <span className="text-[#6B645E] block">Accept Rate</span>
+                        <strong>{selectedTech.acceptanceRate}%</strong>
+                      </div>
+                      <div>
+                        <span className="text-[#6B645E] block">Experience</span>
+                        <strong>{selectedTech.experienceYears} yrs</strong>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 className="text-xs font-bold text-[#14110F] mb-2">Covered Dhaka Areas</h4>
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedTech.areaIds.map((aId) => (
+                          <span
+                            key={aId}
+                            className="px-2.5 py-1 rounded-full bg-[#FAF8F5] border border-[#E8E2DA] text-[11px] font-medium"
+                          >
+                            {areasById[aId]?.name ?? aId}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 className="text-xs font-bold text-[#14110F] mb-2">
+                        Assigned Jobs ({techBookings.length})
+                      </h4>
+                      <div className="space-y-2 max-h-52 overflow-y-auto">
+                        {techBookings.length === 0 ? (
+                          <p className="text-xs text-[#6B645E]">No assigned bookings yet.</p>
+                        ) : (
+                          techBookings.map((b) => (
+                            <div
+                              key={b.id}
+                              className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2DA] text-xs flex items-center justify-between gap-2"
+                            >
+                              <div>
+                                <div className="flex items-center gap-2">
+                                  <span className="font-bold tabular-nums">{b.id}</span>
+                                  <BookingStatusBadge status={b.status} />
+                                </div>
+                                <p className="text-[#6B645E] mt-0.5">
+                                  {b.customerName} · {areasById[b.address.areaId]?.name}
+                                </p>
+                              </div>
+                              <strong className="tabular-nums">{formatBdt(b.pricing.total)}</strong>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
+          {/* ALL SHOPS */}
+          {directorySubTab === 'shops' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {SHOPS.map((shop) => (
+                <div
+                  key={shop.id}
+                  className="bg-white rounded-2xl border border-[#E8E2DA] p-5 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-[#334155]">
+                      {areasById[shop.primaryAreaId]?.name ?? shop.primaryAreaId}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                        shop.isVerified
+                          ? 'bg-[#0F5132]/12 text-[#0F5132]'
+                          : 'bg-amber-50 text-amber-800'
+                      }`}
+                    >
+                      {shop.isVerified ? 'Verified' : 'Pending'}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-[#14110F]">{shop.name}</h3>
+                  <p className="text-xs text-[#6B645E]">{shop.address}</p>
+                  <div className="pt-2 border-t border-[#E8E2DA] flex items-center justify-between text-xs tabular-nums">
+                    <span>
+                      ★ {shop.rating.toFixed(1)} ({shop.ratingCount})
+                    </span>
+                    <span className="text-[#6B645E]">
+                      {shop.staffIds.length} staff · {shop.jobsCompleted} jobs
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 5. APPROVALS & TRUST */}
       {activeTab === 'approvals' && (
         <div className="space-y-6">
           <SectionTabs

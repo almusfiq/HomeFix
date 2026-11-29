@@ -1552,6 +1552,24 @@ app.patch('/api/ops/admin/reviews/:id/toggle-hide', requireAuth(['admin']), asyn
   res.json({ hidden: rev.hidden });
 });
 
+app.patch('/api/ops/admin/technicians/:id/toggle-verify', requireAuth(['admin']), async (req: AuthedRequest, res) => {
+  const tech = await TechnicianModel.findOne({ id: req.params.id });
+  if (!tech) {
+    res.status(404).json({ error: 'Technician not found.' });
+    return;
+  }
+  tech.isVerified = !tech.isVerified;
+  await tech.save();
+  await addAuditLog(
+    req.authUser!.name,
+    'admin',
+    tech.isVerified ? 'TECH_VERIFIED' : 'TECH_UNVERIFIED',
+    tech.name || tech.id,
+    `${tech.isVerified ? 'Verified' : 'Unverified'} technician ${tech.id}.`,
+  );
+  res.json({ isVerified: tech.isVerified });
+});
+
 app.post('/api/ops/admin/reset-demo', requireAuth(['admin']), async (_req, res) => {
   await seedDatabaseIfEmpty(true);
   res.json({ ok: true });
