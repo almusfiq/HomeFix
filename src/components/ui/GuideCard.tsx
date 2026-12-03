@@ -25,7 +25,7 @@ export function GuideCard({ guide }: GuideCardProps) {
   return (
     <Link
       to={`/guides/${guide.slug}`}
-      className="group hf-card overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5"
+      className="group hf-card hf-lift h-full overflow-hidden flex flex-col"
     >
       {guide.coverUrl ? (
         <div className="aspect-[16/10] bg-[#EEF2F7] overflow-hidden">

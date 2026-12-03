@@ -1,16 +1,20 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Request, Response } from 'express';
-import { app, ensureDbReady } from '../server/index';
+import { app, ensureDbReady } from '../server/index.js';
 
-function normalizeApiUrl(req: Request): void {
-  const rawUrl = req.url || '/api';
-  const parsed = new URL(rawUrl, 'http://localhost');
+/**
+ * Restores the original /api/... URL. vercel.json rewrites /api/<path> to
+ * /api?__vpath=<path>; depending on the runtime, req.url is either that
+ * rewritten form or the original path, so both are handled.
+ */
+function normalizeApiUrl(req: IncomingMessage): void {
+  const parsed = new URL(req.url || '/api', 'http://localhost');
   const vpath = parsed.searchParams.get('__vpath');
 
   if (vpath !== null) {
     parsed.searchParams.delete('__vpath');
     const qs = parsed.searchParams.toString();
-    const cleanedPath = vpath.replace(/^\/+/, '');
-    req.url = `/api/${cleanedPath}${qs ? `?${qs}` : ''}`;
+    req.url = `/api/${vpath.replace(/^\/+/, '')}${qs ? `?${qs}` : ''}`;
     return;
   }
 
@@ -20,7 +24,15 @@ function normalizeApiUrl(req: Request): void {
   }
 }
 
-export async function handleVercelApi(req: Request, res: Response): Promise<void> {
+/** Plain Node response helper: works whether or not the runtime adds Express-style helpers. */
+function sendJson(res: ServerResponse, status: number, body: unknown): void {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify(body));
+}
+
+export async function handleVercelApi(req: IncomingMessage, res: ServerResponse): Promise<void> {
   normalizeApiUrl(req);
 
   try {
@@ -28,14 +40,13 @@ export async function handleVercelApi(req: Request, res: Response): Promise<void
   } catch (err: any) {
     const message =
       err?.message || 'Database connection failed. Check MONGODB_URI and MongoDB Atlas Network Access.';
-    console.error('Vercel API DB error:', err);
+    console.error('API startup error:', message);
 
     if (req.url?.startsWith('/api/health')) {
-      res.status(200).json({ ok: false, dbState: 'disconnected', error: message });
+      sendJson(res, 200, { ok: false, dbState: 'disconnected', error: message });
       return;
     }
-
-    res.status(500).json({ error: message });
+    sendJson(res, 503, { error: message });
     return;
   }
 
@@ -49,9 +60,9 @@ export async function handleVercelApi(req: Request, res: Response): Promise<void
     };
     res.once('finish', done);
     res.once('close', done);
-    app(req, res, () => {
+    app(req as Request, res as Response, () => {
       if (!res.headersSent) {
-        res.status(404).json({ error: `API route not found: ${req.method} ${req.url}` });
+        sendJson(res, 404, { error: `API route not found: ${req.method} ${req.url}` });
       }
       done();
     });

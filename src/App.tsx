@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { I18nProvider } from './context/I18nContext';
 import { DirectoryProvider } from './context/DirectoryContext';
@@ -7,34 +7,59 @@ import { AppDataProvider } from './context/AppDataContext';
 import { Layout } from './components/layout/Layout';
 import { RequireRole } from './components/auth/RequireRole';
 import { HomePage } from './pages/HomePage';
-import { ExplorePage } from './pages/ExplorePage';
-import { ServicesPage } from './pages/ServicesPage';
-import { ServiceDetailPage } from './pages/ServiceDetailPage';
-import { AreasPage } from './pages/AreasPage';
-import { AreaDetailPage } from './pages/AreaDetailPage';
-import { TechnicianProfilePage } from './pages/TechnicianProfilePage';
-import { ShopProfilePage } from './pages/ShopProfilePage';
-import { GuidesPage } from './pages/GuidesPage';
-import { GuideDetailPage } from './pages/GuideDetailPage';
-import { HowItWorksPage, PricingPage } from './pages/PricingAndHowItWorksPages';
-import {
-  ClaimProfilePage,
-  JoinTechnicianPage,
-  RegisterShopPage,
-} from './pages/PartnerPages';
-import { AboutPage, ContactPage, FaqPage } from './pages/InfoPages';
-import {
-  NotFoundPage,
-  PrivacyPage,
-  TermsPage,
-  WarrantyPolicyPage,
-} from './pages/LegalPages';
-import { LoginPage } from './pages/LoginPage';
-import { AdminLoginPage } from './pages/AdminLoginPage';
-import { CustomerDashboardPage } from './pages/dashboards/CustomerDashboardPage';
-import { TechnicianDashboardPage } from './pages/dashboards/TechnicianDashboardPage';
-import { ShopDashboardPage } from './pages/dashboards/ShopDashboardPage';
-import { AdminDashboardPage } from './pages/dashboards/AdminDashboardPage';
+import { PageLoader } from './components/ui/PageLoader';
+
+// Every page except Home is split into its own chunk, so first visits only
+// download what they need (the dashboards alone are ~5k lines).
+function lazyNamed<T extends Record<string, React.ComponentType<any>>, K extends keyof T>(
+  loader: () => Promise<T>,
+  name: K,
+) {
+  return lazy(() => loader().then((m) => ({ default: m[name] })));
+}
+
+const ExplorePage = lazyNamed(() => import('./pages/ExplorePage'), 'ExplorePage');
+const ServicesPage = lazyNamed(() => import('./pages/ServicesPage'), 'ServicesPage');
+const ServiceDetailPage = lazyNamed(() => import('./pages/ServiceDetailPage'), 'ServiceDetailPage');
+const AreasPage = lazyNamed(() => import('./pages/AreasPage'), 'AreasPage');
+const AreaDetailPage = lazyNamed(() => import('./pages/AreaDetailPage'), 'AreaDetailPage');
+const TechnicianProfilePage = lazyNamed(
+  () => import('./pages/TechnicianProfilePage'),
+  'TechnicianProfilePage',
+);
+const ShopProfilePage = lazyNamed(() => import('./pages/ShopProfilePage'), 'ShopProfilePage');
+const GuidesPage = lazyNamed(() => import('./pages/GuidesPage'), 'GuidesPage');
+const GuideDetailPage = lazyNamed(() => import('./pages/GuideDetailPage'), 'GuideDetailPage');
+const HowItWorksPage = lazyNamed(() => import('./pages/PricingAndHowItWorksPages'), 'HowItWorksPage');
+const PricingPage = lazyNamed(() => import('./pages/PricingAndHowItWorksPages'), 'PricingPage');
+const ClaimProfilePage = lazyNamed(() => import('./pages/PartnerPages'), 'ClaimProfilePage');
+const JoinTechnicianPage = lazyNamed(() => import('./pages/PartnerPages'), 'JoinTechnicianPage');
+const RegisterShopPage = lazyNamed(() => import('./pages/PartnerPages'), 'RegisterShopPage');
+const AboutPage = lazyNamed(() => import('./pages/InfoPages'), 'AboutPage');
+const ContactPage = lazyNamed(() => import('./pages/InfoPages'), 'ContactPage');
+const FaqPage = lazyNamed(() => import('./pages/InfoPages'), 'FaqPage');
+const NotFoundPage = lazyNamed(() => import('./pages/LegalPages'), 'NotFoundPage');
+const PrivacyPage = lazyNamed(() => import('./pages/LegalPages'), 'PrivacyPage');
+const TermsPage = lazyNamed(() => import('./pages/LegalPages'), 'TermsPage');
+const WarrantyPolicyPage = lazyNamed(() => import('./pages/LegalPages'), 'WarrantyPolicyPage');
+const LoginPage = lazyNamed(() => import('./pages/LoginPage'), 'LoginPage');
+const AdminLoginPage = lazyNamed(() => import('./pages/AdminLoginPage'), 'AdminLoginPage');
+const CustomerDashboardPage = lazyNamed(
+  () => import('./pages/dashboards/CustomerDashboardPage'),
+  'CustomerDashboardPage',
+);
+const TechnicianDashboardPage = lazyNamed(
+  () => import('./pages/dashboards/TechnicianDashboardPage'),
+  'TechnicianDashboardPage',
+);
+const ShopDashboardPage = lazyNamed(
+  () => import('./pages/dashboards/ShopDashboardPage'),
+  'ShopDashboardPage',
+);
+const AdminDashboardPage = lazyNamed(
+  () => import('./pages/dashboards/AdminDashboardPage'),
+  'AdminDashboardPage',
+);
 
 export default function App() {
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
@@ -68,6 +93,7 @@ export default function App() {
                 </div>
               )}
               <Layout>
+                <Suspense fallback={<PageLoader />}>
                 <Routes>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/explore" element={<ExplorePage />} />
@@ -126,6 +152,7 @@ export default function App() {
                   />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
+                </Suspense>
               </Layout>
             </BrowserRouter>
           </DirectoryProvider>

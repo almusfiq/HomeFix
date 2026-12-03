@@ -18,7 +18,7 @@ export function ServiceCard({ service, technicianCount }: ServiceCardProps) {
   return (
     <Link
       to={`/services/${service.slug}`}
-      className="group hf-card p-5 flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#0F172A]/25"
+      className="group hf-card hf-lift h-full p-5 flex flex-col justify-between gap-4 hover:border-[#2563EB]/30"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="w-11 h-11 rounded-2xl bg-[#EEF2F7] text-[#0F172A] flex items-center justify-center shrink-0 group-hover:bg-[#2563EB] group-hover:text-white transition-colors">

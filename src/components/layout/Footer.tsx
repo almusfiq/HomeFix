@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../../context/I18nContext';
 import { useDirectory } from '../../context/DirectoryContext';
 import { directoryService } from '../../services/directoryService';
+import { BrandLogo } from '../ui/BrandLogo';
 
 export function Footer() {
   const { t } = useI18n();
@@ -30,16 +31,7 @@ export function Footer() {
       <div className="hf-container py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#E2E8F0]">
           <div className="lg:col-span-4 space-y-4">
-            <Link
-              to="/"
-              className="text-xl font-bold tracking-tight text-[#0F172A] inline-flex items-center gap-2"
-            >
-              <span
-                className="inline-block w-2.5 h-2.5 rounded-sm bg-[#2563EB] rotate-45"
-                aria-hidden="true"
-              />
-              {t('brand')}
-            </Link>
+            <BrandLogo />
             <p className="text-sm text-[#475569] leading-relaxed max-w-sm">
               {t('footerBlurb')}
             </p>

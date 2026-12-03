@@ -1,14 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Globe, LayoutDashboard, LogIn, LogOut, Menu, X } from 'lucide-react';
 import { useI18n } from '../../context/I18nContext';
 import { useAuth } from '../../context/AuthContext';
+import { BrandLogo } from '../ui/BrandLogo';
 
 export function Navbar() {
   const { lang, toggleLang, t } = useI18n();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navItems = [
     { to: '/explore', label: t('navExplore') },
@@ -25,18 +34,15 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F8FAFC]/92 backdrop-blur-md border-b border-[#E2E8F0]">
+    <header
+      className={`sticky top-0 z-40 backdrop-blur-md border-b transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled
+          ? 'bg-white/90 border-[#E2E8F0] shadow-[0_4px_20px_rgba(15,23,42,0.06)]'
+          : 'bg-[#F8FAFC]/80 border-transparent'
+      }`}
+    >
       <div className="hf-container h-16 flex items-center justify-between gap-4">
-        <Link
-          to="/"
-          className="text-xl font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 flex items-center gap-2"
-        >
-          <span
-            className="inline-block w-2.5 h-2.5 rounded-sm bg-[#2563EB] rotate-45"
-            aria-hidden="true"
-          />
-          {t('brand')}
-        </Link>
+        <BrandLogo />
 
         <nav
           aria-label="Main navigation"

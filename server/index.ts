@@ -12,7 +12,7 @@ import {
   canTransitionStatus,
   rankTechniciansForDispatch,
   transitionBookingStatus,
-} from '../src/utils/bookingEngine';
+} from '../src/utils/bookingEngine.js';
 import {
   AreaModel,
   AuditLogModel,
@@ -34,12 +34,15 @@ import {
   TechnicianModel,
   UserModel,
   WarrantyClaimModel,
-} from './models';
-import { seedDatabaseIfEmpty } from './seed';
+} from './models.js';
+import { seedDatabaseIfEmpty } from './seed.js';
 
 const PORT = Number(process.env.PORT || 4000);
 const MONGODB_URI = process.env.MONGODB_URI || '';
-const JWT_SECRET = process.env.JWT_SECRET || 'homefix-dhaka-jwt-secret-key-2026';
+const IS_PRODUCTION = Boolean(process.env.VERCEL) || process.env.NODE_ENV === 'production';
+const DEV_JWT_SECRET = 'homefix-local-dev-only-secret';
+// In production a real secret is mandatory: a well-known fallback would let anyone forge admin tokens.
+const JWT_SECRET = process.env.JWT_SECRET || (IS_PRODUCTION ? '' : DEV_JWT_SECRET);
 
 interface JwtPayload {
   uid: string;
@@ -178,20 +181,120 @@ function normalizePhone(raw: string): string {
   return raw.replace(/[\s-]/g, '').trim();
 }
 
+type AuthUser = NonNullable<AuthedRequest['authUser']>;
+
+async function getShopStaffIds(shopId: string): Promise<Set<string>> {
+  const [shop, techs] = await Promise.all([
+    ShopModel.findOne({ id: shopId }).lean(),
+    TechnicianModel.find({ shopId }, { id: 1 }).lean(),
+  ]);
+  const ids = new Set<string>((shop as any)?.staffIds || []);
+  for (const t of techs as any[]) ids.add(t.id);
+  return ids;
+}
+
+/** Whether a signed-in user is a party to a booking (or an admin). */
+async function canAccessBooking(user: AuthUser, booking: any): Promise<boolean> {
+  if (!booking) return false;
+  switch (user.role) {
+    case 'admin':
+      return true;
+    case 'customer':
+      return booking.customerId === user.uid;
+    case 'technician': {
+      if (!user.technicianId) return false;
+      if (booking.technicianId === user.technicianId) return true;
+      return Boolean(
+        await DispatchOfferModel.exists({ bookingId: booking.id, technicianId: user.technicianId }),
+      );
+    }
+    case 'shop': {
+      if (!user.shopId) return false;
+      if (booking.shopId === user.shopId) return true;
+      if (!booking.technicianId) return false;
+      return (await getShopStaffIds(user.shopId)).has(booking.technicianId);
+    }
+    default:
+      return false;
+  }
+}
+
+/** Loads a booking the caller may act on; sends 404/403 and returns null otherwise. */
+async function loadAccessibleBooking(req: AuthedRequest, res: Response): Promise<any | null> {
+  const booking = await BookingModel.findOne({ id: req.params.id }).lean();
+  if (!booking) {
+    res.status(404).json({ error: 'Booking not found.' });
+    return null;
+  }
+  if (!(await canAccessBooking(req.authUser!, booking))) {
+    res.status(403).json({ error: 'You do not have access to this booking.' });
+    return null;
+  }
+  return booking;
+}
+
+/** Admins may act on any technician; technicians only on their own profile. */
+function resolveTechId(req: AuthedRequest): string | undefined {
+  const u = req.authUser!;
+  return u.role === 'admin' ? req.body?.techId || u.technicianId : u.technicianId;
+}
+
+/** Admins may act on any shop; shop owners only on their own shop. */
+function resolveShopId(req: AuthedRequest): string | undefined {
+  const u = req.authUser!;
+  return u.role === 'admin' ? req.body?.shopId || u.shopId : u.shopId;
+}
+
 const app = express();
-app.use(express.json({ limit: '5mb' }));
+app.disable('x-powered-by');
+
+// Express 4 does not catch rejected promises from async handlers; without this a
+// thrown DB error leaves the request hanging until the serverless timeout.
+function wrapAsync(fn: unknown) {
+  if (typeof fn !== 'function' || fn.length >= 4) return fn;
+  return (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = (fn as (...a: unknown[]) => unknown)(req, res, next);
+      if (result && typeof (result as Promise<unknown>).then === 'function') {
+        (result as Promise<unknown>).catch(next);
+      }
+    } catch (err) {
+      next(err);
+    }
+  };
+}
+for (const method of ['get', 'post', 'put', 'patch', 'delete'] as const) {
+  const original = (app[method] as (...a: unknown[]) => unknown).bind(app);
+  (app as any)[method] = (route: unknown, ...handlers: unknown[]) =>
+    handlers.length === 0 ? original(route) : original(route, ...handlers.map(wrapAsync));
+}
+
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  // API responses are per-user by default; public routes opt in to caching explicitly.
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
+// Vercel caps request bodies at 4.5 MB.
+app.use(express.json({ limit: '4mb' }));
 
 // Health check
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
     dbState: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+    jwtConfigured: Boolean(process.env.JWT_SECRET),
+    runtime: process.env.VERCEL ? 'vercel' : 'node',
+    time: new Date().toISOString(),
   });
 });
 
 // ==================== PUBLIC DIRECTORY ====================
 app.get('/api/directory', async (_req, res) => {
   try {
+    // Public catalogue: let Vercel's CDN serve it for a few seconds, then revalidate in the background.
+    res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=60');
     const [services, areas, technicians, shops, reviews] = await Promise.all([
       ServiceModel.find({ isActive: true }).lean(),
       AreaModel.find({ isActive: true }).lean(),
@@ -733,7 +836,7 @@ app.get('/api/ops/bootstrap', requireAuth(), async (req: AuthedRequest, res) => 
             .lean(),
         ]);
     } else if (u.role === 'technician') {
-      const techId = u.technicianId || 'tech-1';
+      const techId = u.technicianId || '__none__';
       [bookings, offers, payouts, notifications] = await Promise.all([
         BookingModel.find({ technicianId: techId }).sort({ createdAt: -1 }).lean(),
         DispatchOfferModel.find({ technicianId: techId, status: 'pending' })
@@ -746,7 +849,7 @@ app.get('/api/ops/bootstrap', requireAuth(), async (req: AuthedRequest, res) => 
           .lean(),
       ]);
     } else if (u.role === 'shop') {
-      const shopId = u.shopId || 'shop-1';
+      const shopId = u.shopId || '__none__';
       const myShop = (shops as any[]).find((s) => s.id === shopId);
       const staffIds = new Set<string>(myShop?.staffIds || []);
       for (const t of technicians as any[]) {
@@ -801,6 +904,10 @@ app.post('/api/ops/bookings', requireAuth(), async (req: AuthedRequest, res) => 
   try {
     const u = req.authUser!;
     const payload = req.body ?? {};
+    if (!payload.address || typeof payload.address !== 'object' || !payload.address.areaId) {
+      res.status(400).json({ error: 'Please choose a service address with an area.' });
+      return;
+    }
     const [services, areas, technicians, settingsDoc] = await Promise.all([
       ServiceModel.find().lean(),
       AreaModel.find().lean(),
@@ -948,6 +1055,13 @@ app.post('/api/ops/offers/:id/accept', requireAuth(['technician', 'admin']), asy
       res.status(404).json({ error: 'Offer is no longer available.' });
       return;
     }
+    if (
+      req.authUser!.role === 'technician' &&
+      (offer as any).technicianId !== req.authUser!.technicianId
+    ) {
+      res.status(403).json({ error: 'This offer was sent to a different technician.' });
+      return;
+    }
     const techName = req.body?.technicianName || req.authUser!.name;
     const booking = await BookingModel.findOne({ id: (offer as any).bookingId }).lean();
     if (!booking || !canTransitionStatus((booking as any).status, 'ASSIGNED')) {
@@ -986,19 +1100,18 @@ app.post('/api/ops/offers/:id/accept', requireAuth(['technician', 'admin']), asy
   }
 });
 
-app.post('/api/ops/offers/:id/decline', requireAuth(['technician', 'admin']), async (req, res) => {
-  await DispatchOfferModel.updateOne({ id: req.params.id }, { $set: { status: 'declined' } });
+app.post('/api/ops/offers/:id/decline', requireAuth(['technician', 'admin']), async (req: AuthedRequest, res) => {
+  const filter: Record<string, string> = { id: req.params.id };
+  if (req.authUser!.role === 'technician') filter.technicianId = req.authUser!.technicianId ?? '';
+  await DispatchOfferModel.updateOne(filter, { $set: { status: 'declined' } });
   res.json({ ok: true });
 });
 
 app.patch('/api/ops/bookings/:id/status', requireAuth(), async (req: AuthedRequest, res) => {
   try {
     const { nextStatus, note } = req.body ?? {};
-    const booking = await BookingModel.findOne({ id: req.params.id }).lean();
-    if (!booking) {
-      res.status(404).json({ error: 'Booking not found.' });
-      return;
-    }
+    const booking = await loadAccessibleBooking(req, res);
+    if (!booking) return;
     if (!canTransitionStatus((booking as any).status, nextStatus)) {
       res.status(400).json({ error: `Invalid transition from ${(booking as any).status} to ${nextStatus}.` });
       return;
@@ -1026,11 +1139,8 @@ app.patch('/api/ops/bookings/:id/status', requireAuth(), async (req: AuthedReque
 app.post('/api/ops/bookings/:id/quote', requireAuth(['technician', 'shop', 'admin']), async (req: AuthedRequest, res) => {
   try {
     const { labor = 0, parts = [] } = req.body ?? {};
-    const booking = await BookingModel.findOne({ id: req.params.id }).lean();
-    if (!booking) {
-      res.status(404).json({ error: 'Booking not found.' });
-      return;
-    }
+    const booking = await loadAccessibleBooking(req, res);
+    if (!booking) return;
     const settingsDoc = await PlatformSettingsModel.findOne({ key: 'global' }).lean();
     const coupon = (booking as any).pricing?.couponCode
       ? await CouponModel.findOne({ code: (booking as any).pricing.couponCode }).lean()
@@ -1072,8 +1182,9 @@ app.post('/api/ops/bookings/:id/quote', requireAuth(['technician', 'shop', 'admi
 
 app.post('/api/ops/bookings/:id/quote/approve', requireAuth(['customer', 'admin']), async (req: AuthedRequest, res) => {
   try {
-    const booking = await BookingModel.findOne({ id: req.params.id }).lean();
-    if (!booking || !canTransitionStatus((booking as any).status, 'QUOTE_APPROVED')) {
+    const booking = await loadAccessibleBooking(req, res);
+    if (!booking) return;
+    if (!canTransitionStatus((booking as any).status, 'QUOTE_APPROVED')) {
       res.status(400).json({ error: 'Quote cannot be approved right now.' });
       return;
     }
@@ -1101,11 +1212,8 @@ app.post('/api/ops/bookings/:id/quote/approve', requireAuth(['customer', 'admin'
 app.post('/api/ops/bookings/:id/pay', requireAuth(['customer', 'admin']), async (req: AuthedRequest, res) => {
   try {
     const method = req.body?.method || 'bkash';
-    const booking = await BookingModel.findOne({ id: req.params.id }).lean();
-    if (!booking) {
-      res.status(404).json({ error: 'Booking not found.' });
-      return;
-    }
+    const booking = await loadAccessibleBooking(req, res);
+    if (!booking) return;
     let next: any = { ...(booking as any) };
     if (canTransitionStatus(next.status, 'PAID')) {
       next = transitionBookingStatus(
@@ -1130,8 +1238,9 @@ app.post('/api/ops/bookings/:id/pay', requireAuth(['customer', 'admin']), async 
 
 app.post('/api/ops/bookings/:id/cancel', requireAuth(), async (req: AuthedRequest, res) => {
   try {
-    const booking = await BookingModel.findOne({ id: req.params.id }).lean();
-    if (!booking || !canTransitionStatus((booking as any).status, 'CANCELLED')) {
+    const booking = await loadAccessibleBooking(req, res);
+    if (!booking) return;
+    if (!canTransitionStatus((booking as any).status, 'CANCELLED')) {
       res.status(400).json({ error: 'Booking cannot be cancelled.' });
       return;
     }
@@ -1160,6 +1269,11 @@ app.post('/api/ops/bookings/:id/messages', requireAuth(), async (req: AuthedRequ
       res.status(400).json({ error: 'Message text required.' });
       return;
     }
+    if (text.length > 2000) {
+      res.status(400).json({ error: 'Message is too long (max 2000 characters).' });
+      return;
+    }
+    if (!(await loadAccessibleBooking(req, res))) return;
     const msg = {
       id: `msg-${Date.now()}`,
       senderId: req.authUser!.uid,
@@ -1221,7 +1335,7 @@ app.patch('/api/ops/appliances/:id/amc', requireAuth(), async (req: AuthedReques
 app.post('/api/ops/warranty-claims', requireAuth(), async (req: AuthedRequest, res) => {
   const doc = await WarrantyClaimModel.create({
     ...req.body,
-    id: `WC-${Math.floor(810 + Math.random() * 900)}`,
+    id: `WC-${Date.now().toString(36).toUpperCase()}`,
     customerId: req.authUser!.uid,
     customerName: req.authUser!.name,
     status: 'open',
@@ -1239,7 +1353,7 @@ app.post('/api/ops/warranty-claims', requireAuth(), async (req: AuthedRequest, r
 app.post('/api/ops/tickets', requireAuth(), async (req: AuthedRequest, res) => {
   const doc = await SupportTicketModel.create({
     ...req.body,
-    id: `TK-${Math.floor(310 + Math.random() * 900)}`,
+    id: `TK-${Date.now().toString(36).toUpperCase()}`,
     userId: req.authUser!.uid,
     userName: req.authUser!.name,
     userRole: req.authUser!.role,
@@ -1251,9 +1365,24 @@ app.post('/api/ops/tickets', requireAuth(), async (req: AuthedRequest, res) => {
 
 // ==================== TECHNICIAN & SHOP ====================
 app.post('/api/ops/payouts', requireAuth(['technician', 'shop', 'admin']), async (req: AuthedRequest, res) => {
+  const u = req.authUser!;
+  const amount = Number(req.body?.amount);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    res.status(400).json({ error: 'Enter a valid payout amount.' });
+    return;
+  }
+  // Non-admins can only request payouts to themselves.
+  const payeeOverride =
+    u.role === 'technician'
+      ? { payeeId: u.technicianId, payeeType: 'technician' }
+      : u.role === 'shop'
+        ? { payeeId: u.shopId, payeeType: 'shop' }
+        : {};
   const doc = await PayoutRequestModel.create({
     ...req.body,
-    id: `PO-${Math.floor(410 + Math.random() * 900)}`,
+    ...payeeOverride,
+    amount,
+    id: `PO-${Date.now().toString(36).toUpperCase()}`,
     status: 'pending',
     requestedAt: new Date().toISOString(),
   });
@@ -1267,21 +1396,33 @@ app.post('/api/ops/payouts', requireAuth(['technician', 'shop', 'admin']), async
 });
 
 app.patch('/api/ops/technician/online', requireAuth(['technician', 'admin']), async (req: AuthedRequest, res) => {
-  const techId = req.body?.techId || req.authUser!.technicianId;
+  const techId = resolveTechId(req);
+  if (!techId) {
+    res.status(400).json({ error: 'No technician profile linked to this account.' });
+    return;
+  }
   const isOnline = Boolean(req.body?.isOnline);
   await TechnicianModel.updateOne({ id: techId }, { $set: { isOnline } });
   res.json({ techId, isOnline });
 });
 
 app.patch('/api/ops/technician/areas', requireAuth(['technician', 'admin']), async (req: AuthedRequest, res) => {
-  const techId = req.body?.techId || req.authUser!.technicianId;
+  const techId = resolveTechId(req);
+  if (!techId) {
+    res.status(400).json({ error: 'No technician profile linked to this account.' });
+    return;
+  }
   const areaIds = Array.isArray(req.body?.areaIds) ? req.body.areaIds : [];
   await TechnicianModel.updateOne({ id: techId }, { $set: { areaIds } });
   res.json({ techId, areaIds });
 });
 
 app.patch('/api/ops/technician/price', requireAuth(['technician', 'admin']), async (req: AuthedRequest, res) => {
-  const techId = req.body?.techId || req.authUser!.technicianId;
+  const techId = resolveTechId(req);
+  if (!techId) {
+    res.status(400).json({ error: 'No technician profile linked to this account.' });
+    return;
+  }
   const { serviceId, price } = req.body ?? {};
   await TechnicianModel.updateOne(
     { id: techId },
@@ -1296,6 +1437,10 @@ app.post('/api/ops/shop/assign', requireAuth(['shop', 'admin']), async (req: Aut
   const booking = await BookingModel.findOne({ id: bookingId }).lean();
   if (!booking) {
     res.status(404).json({ error: 'Booking not found.' });
+    return;
+  }
+  if (!(await canAccessBooking(req.authUser!, booking))) {
+    res.status(403).json({ error: 'This booking does not belong to your shop.' });
     return;
   }
   const staffName = (tech as any)?.name ?? technicianId;
@@ -1328,14 +1473,14 @@ app.post('/api/ops/shop/parts', requireAuth(['shop', 'admin']), async (req: Auth
   const doc = await ShopPartModel.create({
     ...req.body,
     id: `sp-${Date.now()}`,
-    shopId: req.body?.shopId || req.authUser!.shopId,
+    shopId: resolveShopId(req),
   });
   res.status(201).json({ part: doc });
 });
 
-app.patch('/api/ops/shop/parts/:id', requireAuth(['shop', 'admin']), async (req, res) => {
+app.patch('/api/ops/shop/parts/:id', requireAuth(['shop', 'admin']), async (req: AuthedRequest, res) => {
   const part = await ShopPartModel.findOne({ id: req.params.id });
-  if (!part) {
+  if (!part || (req.authUser!.role === 'shop' && (part as any).shopId !== req.authUser!.shopId)) {
     res.status(404).json({ error: 'Part not found.' });
     return;
   }
@@ -1345,7 +1490,11 @@ app.patch('/api/ops/shop/parts/:id', requireAuth(['shop', 'admin']), async (req,
 });
 
 app.post('/api/ops/shop/staff', requireAuth(['shop', 'admin']), async (req: AuthedRequest, res) => {
-  const shopId = req.body?.shopId || req.authUser!.shopId;
+  const shopId = resolveShopId(req);
+  if (!shopId) {
+    res.status(400).json({ error: 'No shop linked to this account.' });
+    return;
+  }
   const member = {
     id: `staff-${Date.now()}`,
     name: String(req.body?.name || ''),
@@ -1358,7 +1507,11 @@ app.post('/api/ops/shop/staff', requireAuth(['shop', 'admin']), async (req: Auth
 });
 
 app.patch('/api/ops/shop/staff/:staffId/toggle', requireAuth(['shop', 'admin']), async (req: AuthedRequest, res) => {
-  const shopId = req.body?.shopId || req.authUser!.shopId;
+  const shopId = resolveShopId(req);
+  if (!shopId) {
+    res.status(400).json({ error: 'No shop linked to this account.' });
+    return;
+  }
   const shop = await ShopModel.findOne({ id: shopId });
   if (!shop) {
     res.status(404).json({ error: 'Shop not found.' });
@@ -1373,8 +1526,26 @@ app.patch('/api/ops/shop/staff/:staffId/toggle', requireAuth(['shop', 'admin']),
   res.json({ extraStaff: (shop as any).extraStaff });
 });
 
-app.post('/api/ops/reviews/:id/reply', requireAuth(['shop', 'technician', 'admin']), async (req, res) => {
-  const reply = String(req.body?.replyText || '').trim();
+app.post('/api/ops/reviews/:id/reply', requireAuth(['shop', 'technician', 'admin']), async (req: AuthedRequest, res) => {
+  const u = req.authUser!;
+  const reply = String(req.body?.replyText || '').trim().slice(0, 1000);
+  const review = await ReviewModel.findOne({ id: req.params.id }).lean();
+  if (!review) {
+    res.status(404).json({ error: 'Review not found.' });
+    return;
+  }
+  const r = review as any;
+  const ownsReview =
+    u.role === 'admin' ||
+    (u.role === 'technician' && Boolean(u.technicianId) && r.technicianId === u.technicianId) ||
+    (u.role === 'shop' &&
+      Boolean(u.shopId) &&
+      (r.shopId === u.shopId ||
+        (r.technicianId && (await getShopStaffIds(u.shopId!)).has(r.technicianId))));
+  if (!ownsReview) {
+    res.status(403).json({ error: 'You can only reply to reviews of your own profile.' });
+    return;
+  }
   await ReviewModel.updateOne({ id: req.params.id }, { $set: { reply } });
   res.json({ ok: true });
 });
@@ -1459,11 +1630,29 @@ app.patch('/api/ops/admin/verifications/:id', requireAuth(['admin']), async (req
 });
 
 app.patch('/api/ops/admin/settings', requireAuth(['admin']), async (req: AuthedRequest, res) => {
-  const patch = req.body ?? {};
+  const allowed = [
+    'commissionRate',
+    'searchRadiusKm',
+    'offerTimeoutSec',
+    'maxWaves',
+    'taxRate',
+    'surgeEnabled',
+    'surgeMultiplier',
+  ] as const;
+  const patch: Record<string, number | boolean> = {};
+  for (const key of allowed) {
+    const value = req.body?.[key];
+    if (value === undefined) continue;
+    patch[key] = key === 'surgeEnabled' ? Boolean(value) : Number(value);
+    if (typeof patch[key] === 'number' && !Number.isFinite(patch[key])) {
+      res.status(400).json({ error: `Invalid value for ${key}.` });
+      return;
+    }
+  }
   const updated = await PlatformSettingsModel.findOneAndUpdate(
     { key: 'global' },
     { $set: patch },
-    { new: true },
+    { new: true, upsert: true },
   ).lean();
   await addAuditLog(
     req.authUser!.name,
@@ -1721,55 +1910,85 @@ app.post('/api/ops/notifications/read', requireAuth(), async (req: AuthedRequest
   res.json({ ok: true });
 });
 
-  // Serve production frontend if built (non-Vercel local/VPS server)
-  const distDir = path.resolve(process.cwd(), 'dist');
-  if (!process.env.VERCEL && fs.existsSync(distDir)) {
-    app.use(express.static(distDir));
-    app.get('*', (req, res, next) => {
-      if (req.path.startsWith('/api')) {
-        next();
-        return;
+// Unknown API routes get a JSON 404 instead of falling through to the SPA.
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: `API route not found: ${req.method} ${req.originalUrl}` });
+});
+
+// Central JSON error handler (also catches errors forwarded by wrapAsync).
+app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+  if (err?.type === 'entity.parse.failed') {
+    res.status(400).json({ error: 'Malformed JSON body.' });
+    return;
+  }
+  if (err?.type === 'entity.too.large') {
+    res.status(413).json({ error: 'Upload is too large. Please use a smaller image (under 4 MB).' });
+    return;
+  }
+  if (err?.code === 11000) {
+    res.status(409).json({ error: 'That record already exists. Please try again.' });
+    return;
+  }
+  console.error('Unhandled API error:', err);
+  if (!res.headersSent) {
+    res.status(500).json({ error: 'Something went wrong on our side. Please try again.' });
+  }
+});
+
+// Serve the production frontend when running as a standalone Node server (not on Vercel).
+const distDir = path.resolve(process.cwd(), 'dist');
+if (!process.env.VERCEL && fs.existsSync(distDir)) {
+  app.use(express.static(distDir, { index: false, maxAge: '1h' }));
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
+
+const globalCache = globalThis as unknown as {
+  __homefixDbReady?: Promise<void>;
+};
+
+/** Connects to MongoDB once per process (re-used across warm serverless invocations). */
+export async function ensureDbReady(): Promise<void> {
+  if (!MONGODB_URI) {
+    throw new Error('MONGODB_URI is missing. Add it in your environment variables (Vercel → Settings → Environment Variables).');
+  }
+  if (!JWT_SECRET) {
+    throw new Error('JWT_SECRET is missing. Add a long random value in your environment variables before going live.');
+  }
+  if (!globalCache.__homefixDbReady) {
+    globalCache.__homefixDbReady = (async () => {
+      if (mongoose.connection.readyState !== 1) {
+        await mongoose.connect(MONGODB_URI, {
+          serverSelectionTimeoutMS: 8000,
+          maxPoolSize: 10,
+        });
+        console.log('Connected to MongoDB');
       }
-      res.sendFile(path.join(distDir, 'index.html'));
+      await seedDatabaseIfEmpty(false);
+    })().catch((err) => {
+      globalCache.__homefixDbReady = undefined;
+      throw err;
     });
   }
+  return globalCache.__homefixDbReady;
+}
 
-    const globalCache = globalThis as unknown as {
-      __homefixDbReady?: Promise<void>;
-    };
+export { app };
 
-    export async function ensureDbReady(): Promise<void> {
-      if (!MONGODB_URI) {
-        throw new Error('MONGODB_URI is missing in environment variables.');
-      }
-      if (!globalCache.__homefixDbReady) {
-        globalCache.__homefixDbReady = (async () => {
-          if (mongoose.connection.readyState !== 1) {
-            await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
-            console.log('Connected to MongoDB Atlas');
-          }
-          await seedDatabaseIfEmpty(false);
-          console.log('MongoDB seed check complete');
-        })().catch((err) => {
-          globalCache.__homefixDbReady = undefined;
-          throw err;
-        });
-      }
-      return globalCache.__homefixDbReady;
-    }
+async function startServer() {
+  if (!process.env.JWT_SECRET) {
+    console.warn('JWT_SECRET is not set: using an insecure local development secret.');
+  }
+  await ensureDbReady();
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`HomeFix API server listening on http://localhost:${PORT}`);
+  });
+}
 
-    export { app };
-
-    async function startServer() {
-      await ensureDbReady();
-      app.listen(PORT, '0.0.0.0', () => {
-        console.log(`HomeFix API server listening on http://localhost:${PORT}`);
-      });
-    }
-
-    if (!process.env.VERCEL) {
-      startServer().catch((err) => {
-        console.error('Failed to start HomeFix backend:', err);
-        process.exit(1);
-      });
-    }
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start HomeFix backend:', err);
+    process.exit(1);
+  });
+}

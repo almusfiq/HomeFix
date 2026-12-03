@@ -5,7 +5,7 @@ import {
   SERVICES,
   SHOPS,
   TECHNICIANS,
-} from '../src/data/seedData';
+} from '../src/data/seedData.js';
 import {
   DEFAULT_PLATFORM_SETTINGS,
   DEMO_ACCOUNTS,
@@ -21,7 +21,7 @@ import {
   SEED_SHOP_PARTS,
   SEED_TICKETS,
   SEED_WARRANTY_CLAIMS,
-} from '../src/data/dashboardSeed';
+} from '../src/data/dashboardSeed.js';
 import {
   AreaModel,
   AuditLogModel,
@@ -42,32 +42,44 @@ import {
   TechnicianModel,
   UserModel,
   WarrantyClaimModel,
-} from './models';
+} from './models.js';
 
+/** Inserts `docs` only when the collection is empty. */
+async function seedIfEmpty(model: any, docs: unknown[]): Promise<void> {
+  if (docs.length === 0) return;
+  if ((await model.estimatedDocumentCount()) === 0) {
+    try {
+      await model.insertMany(docs, { ordered: false });
+    } catch (err: any) {
+      // Two cold starts can race to seed; duplicate-key errors are harmless here.
+      if (err?.code !== 11000 && !err?.writeErrors?.every?.((e: any) => e?.code === 11000)) throw err;
+    }
+  }
+}
+
+/**
+ * Idempotent bootstrap run on every cold start. Collection checks run in parallel
+ * and passwords are only hashed when an account actually needs creating, so a
+ * warm, already-seeded database costs a handful of cheap count queries.
+ */
 export async function seedDatabaseIfEmpty(forceResetOperational = false): Promise<void> {
-  if ((await ServiceModel.countDocuments()) === 0) {
-    await ServiceModel.insertMany(SERVICES);
-  }
-  if ((await AreaModel.countDocuments()) === 0) {
-    await AreaModel.insertMany(AREAS);
-  }
-  if ((await TechnicianModel.countDocuments()) === 0) {
-    await TechnicianModel.insertMany(TECHNICIANS);
-  }
-  if ((await ShopModel.countDocuments()) === 0) {
-    await ShopModel.insertMany(SHOPS.map((s) => ({ ...s, extraStaff: [] })));
-  }
-  if ((await ReviewModel.countDocuments()) === 0) {
-    await ReviewModel.insertMany(REVIEWS.map((r) => ({ ...r, hidden: false })));
-  }
+  await Promise.all([
+    seedIfEmpty(ServiceModel, SERVICES),
+    seedIfEmpty(AreaModel, AREAS),
+    seedIfEmpty(TechnicianModel, TECHNICIANS),
+    seedIfEmpty(ShopModel, SHOPS.map((s) => ({ ...s, extraStaff: [] }))),
+    seedIfEmpty(ReviewModel, REVIEWS.map((r) => ({ ...r, hidden: false }))),
+  ]);
 
-  // Ensure demo users + admin account exist
+  // Ensure demo users + an admin account exist
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@homefixdhaka.com').toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@1234';
-  const demoPasswordHash = await bcrypt.hash('Demo@1234', 10);
-  const adminPasswordHash = await bcrypt.hash(adminPassword, 10);
 
-  if ((await UserModel.countDocuments()) === 0) {
+  if ((await UserModel.estimatedDocumentCount()) === 0) {
+    const [demoPasswordHash, adminPasswordHash] = await Promise.all([
+      bcrypt.hash('Demo@1234', 10),
+      bcrypt.hash(adminPassword, 10),
+    ]);
     const userDocs = DEMO_ACCOUNTS.map((acc) => ({
       uid: acc.uid,
       name: acc.name,
@@ -84,22 +96,19 @@ export async function seedDatabaseIfEmpty(forceResetOperational = false): Promis
       referralCode: acc.referralCode,
     }));
     await UserModel.insertMany(userDocs);
-  } else {
-    const existingAdmin = await UserModel.findOne({ role: 'admin' });
-    if (!existingAdmin) {
-      await UserModel.create({
-        uid: 'user-admin',
-        name: 'Nusrat Jahan',
-        nameBn: 'নুসরাত জাহান',
-        email: adminEmail,
-        phone: '+8801911000001',
-        passwordHash: adminPasswordHash,
-        role: 'admin',
-        areaId: 'banani',
-        walletBalance: 0,
-        referralCode: 'HFADMIN',
-      });
-    }
+  } else if (!(await UserModel.exists({ role: 'admin' }))) {
+    await UserModel.create({
+      uid: 'user-admin',
+      name: 'Nusrat Jahan',
+      nameBn: 'নুসরাত জাহান',
+      email: adminEmail,
+      phone: '+8801911000001',
+      passwordHash: await bcrypt.hash(adminPassword, 10),
+      role: 'admin',
+      areaId: 'banani',
+      walletBalance: 0,
+      referralCode: 'HFADMIN',
+    });
   }
 
   if (forceResetOperational) {
@@ -120,43 +129,19 @@ export async function seedDatabaseIfEmpty(forceResetOperational = false): Promis
     ]);
   }
 
-  if ((await PlatformSettingsModel.countDocuments()) === 0) {
-    await PlatformSettingsModel.create({ key: 'global', ...DEFAULT_PLATFORM_SETTINGS });
-  }
-  if ((await BookingModel.countDocuments()) === 0) {
-    await BookingModel.insertMany(SEED_BOOKINGS);
-  }
-  if ((await DispatchOfferModel.countDocuments()) === 0) {
-    await DispatchOfferModel.insertMany(SEED_OFFERS);
-  }
-  if ((await CustomerAddressModel.countDocuments()) === 0) {
-    await CustomerAddressModel.insertMany(SEED_ADDRESSES);
-  }
-  if ((await CustomerApplianceModel.countDocuments()) === 0) {
-    await CustomerApplianceModel.insertMany(SEED_APPLIANCES);
-  }
-  if ((await CouponModel.countDocuments()) === 0) {
-    await CouponModel.insertMany(SEED_COUPONS);
-  }
-  if ((await PayoutRequestModel.countDocuments()) === 0) {
-    await PayoutRequestModel.insertMany(SEED_PAYOUTS);
-  }
-  if ((await WarrantyClaimModel.countDocuments()) === 0) {
-    await WarrantyClaimModel.insertMany(SEED_WARRANTY_CLAIMS);
-  }
-  if ((await SupportTicketModel.countDocuments()) === 0) {
-    await SupportTicketModel.insertMany(SEED_TICKETS);
-  }
-  if ((await NotificationModel.countDocuments()) === 0) {
-    await NotificationModel.insertMany(SEED_NOTIFICATIONS);
-  }
-  if ((await AuditLogModel.countDocuments()) === 0) {
-    await AuditLogModel.insertMany(SEED_AUDIT_LOGS);
-  }
-  if ((await ShopPartModel.countDocuments()) === 0) {
-    await ShopPartModel.insertMany(SEED_SHOP_PARTS);
-  }
-  if ((await PendingVerificationModel.countDocuments()) === 0) {
-    await PendingVerificationModel.insertMany(SEED_PENDING_VERIFICATIONS);
-  }
+  await Promise.all([
+    seedIfEmpty(PlatformSettingsModel, [{ key: 'global', ...DEFAULT_PLATFORM_SETTINGS }]),
+    seedIfEmpty(BookingModel, SEED_BOOKINGS),
+    seedIfEmpty(DispatchOfferModel, SEED_OFFERS),
+    seedIfEmpty(CustomerAddressModel, SEED_ADDRESSES),
+    seedIfEmpty(CustomerApplianceModel, SEED_APPLIANCES),
+    seedIfEmpty(CouponModel, SEED_COUPONS),
+    seedIfEmpty(PayoutRequestModel, SEED_PAYOUTS),
+    seedIfEmpty(WarrantyClaimModel, SEED_WARRANTY_CLAIMS),
+    seedIfEmpty(SupportTicketModel, SEED_TICKETS),
+    seedIfEmpty(NotificationModel, SEED_NOTIFICATIONS),
+    seedIfEmpty(AuditLogModel, SEED_AUDIT_LOGS),
+    seedIfEmpty(ShopPartModel, SEED_SHOP_PARTS),
+    seedIfEmpty(PendingVerificationModel, SEED_PENDING_VERIFICATIONS),
+  ]);
 }

@@ -169,7 +169,7 @@ export function ExpertCard({ item, layout = 'grid' }: ExpertCardProps) {
   }
 
   return (
-    <article className="hf-card overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5">
+    <article className="hf-card hf-lift h-full overflow-hidden flex flex-col">
       <Link to={profilePath} className="relative block aspect-[4/3] bg-[#EEF2F7] overflow-hidden">
         <ImageWithFallback
           src={item.photoUrl}

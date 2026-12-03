@@ -81,6 +81,95 @@
   }
 }
 
+/* ---------- Enrichment utilities ---------- */
+
+/* Soft brand glow + faint grid used behind hero sections */
+.hf-hero-bg {
+  position: relative;
+  isolation: isolate;
+}
+.hf-hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 55% at 12% 0%, rgba(37, 99, 235, 0.10), transparent 70%),
+    radial-gradient(ellipse 45% 50% at 95% 30%, rgba(4, 120, 87, 0.08), transparent 70%);
+}
+.hf-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 10%, #000 30%, transparent 75%);
+}
+
+/* Gentle hover lift for interactive cards */
+.hf-lift {
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+.hf-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.10);
+}
+
+/* Scroll reveal: elements start slightly lowered and fade in once visible */
+.hf-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms ease, transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--hf-reveal-delay, 0ms);
+}
+.hf-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hf-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.hf-float {
+  animation: hf-float 5s ease-in-out infinite;
+}
+
+@keyframes hf-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.hf-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #10B981;
+}
+.hf-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: hf-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes hf-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -1,6 +1,11 @@
-import type { Request, Response } from 'express';
-import { handleVercelApi } from './_handler';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { handleVercelApi } from './_handler.js';
 
-export default async function handler(req: Request, res: Response) {
+/**
+ * Single Vercel serverless function for the whole API.
+ * vercel.json rewrites every /api/<path> request here as /api?__vpath=<path>,
+ * and _handler.ts restores the original URL before handing it to Express.
+ */
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
   return handleVercelApi(req, res);
 }
